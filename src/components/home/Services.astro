@@ -96,7 +96,7 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		overflow: clip;
 		display: flex;
 		flex-direction: column;
-		min-height: 650px;
+		min-height: 589px;
 		border-radius: 20px;
 		background: var(--peach);
 		--title: #844f2f;
@@ -112,17 +112,22 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 	.body {
 		display: flex;
 		flex-direction: column;
-		padding: 44px 32px 28px;
+		padding: 43px 32px 28px;
 	}
 
 	h3 {
+		/* Narrow enough to break every title in two lines. */
+		width: 100%;
+		max-width: 240px;
+		margin-inline: auto;
 		color: var(--title);
-		font: 700 clamp(28px, 2.7vw, 36px) / 1.195 var(--font-title);
+		font: 700 24px/30px var(--font-title);
+		text-align: center;
 		text-wrap: balance;
 	}
 
 	.summary {
-		margin-top: 16px;
+		margin-top: 23px;
 		font-size: 15px;
 		letter-spacing: 0.02em;
 		line-height: 1.65;
@@ -172,7 +177,7 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		flex-wrap: wrap;
 		gap: 6px 8px;
 		margin-top: auto;
-		padding-top: 18px;
+		padding-top: 17px;
 	}
 
 	/* The growing sides center the pill, or leave it on the left when open. */
@@ -234,19 +239,12 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 	/* With a mouse, cards stay closed until the cursor or the keyboard reaches them. */
 	@media (hover: hover) and (min-width: 1001px) {
 		.body {
-			min-height: 340px;
-		}
-
-		/* Titles of two and three lines rest on the same line, so every summary starts level. */
-		h3 {
-			display: grid;
-			align-items: end;
-			min-height: calc(3 * 1.195em);
+			min-height: 277px;
 		}
 
 		article:not(:hover, :focus-within) {
 			.body {
-				padding-bottom: 40px;
+				padding-bottom: 41px;
 			}
 
 			.more {
@@ -323,11 +321,18 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		}
 
 		article {
-			min-height: 700px;
+			min-height: 650px;
 		}
 
 		.body {
 			padding-inline: 24px;
+		}
+	}
+
+	/* Room for a fourth line of summary, so the photos stay level. */
+	@media (min-width: 1001px) and (max-width: 1100px) {
+		.body {
+			min-height: 302px;
 		}
 	}
 
@@ -347,6 +352,18 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 
 		.photo {
 			flex-basis: 300px;
+		}
+	}
+
+	/* One wide card per row: the title lines up with its text. */
+	@media (min-width: 701px) and (max-width: 1000px) {
+		h3 {
+			max-width: none;
+			text-align: left;
+		}
+
+		.summary {
+			margin-top: 12px;
 		}
 	}
 
