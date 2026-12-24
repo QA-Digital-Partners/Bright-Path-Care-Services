@@ -136,6 +136,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		font-weight: 800;
 		line-height: 1;
 		text-decoration: none;
+		transition: background 0.3s;
 		white-space: nowrap;
 	}
 
@@ -146,8 +147,8 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 	}
 
 
-	.call:hover {
-		background: var(--ink);
+	.call:is(:hover, :focus-visible) {
+		background: var(--green);
 	}
 
 	button {
