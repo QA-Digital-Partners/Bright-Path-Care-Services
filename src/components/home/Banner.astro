@@ -10,7 +10,7 @@ import Respect from '../../assets/values/respect.svg';
 import Button from '../Button.astro';
 
 /** Shared by the three photos of the banner. */
-const size = { widths: [640, 960, 1376], sizes: '(max-width: 700px) 150vw, 1240px', quality: 'high' };
+const size = { widths: [640, 960, 1376, 1920, 2560], sizes: '(max-width: 700px) 150vw, 1240px', quality: 'high' };
 
 const values = [
 	{ title: 'Compassion', text: 'We care deeply about the individuals and families we serve.', Icon: Compassion },
@@ -130,29 +130,29 @@ const values = [
 	}
 
 	/*
-	 * A new photo every 2 seconds, with a 0.8 second fade. The first one stays underneath, so the
+	 * A new photo every 3 seconds, with a 0.8 second fade. The first one stays underneath, so the
 	 * fades never let the background through. It starts once all of them have loaded (see script).
 	 */
 	@media (prefers-reduced-motion: no-preference) {
 		.photos.ready .second {
-			animation: second 6s 2s linear infinite;
+			animation: second 9s 3s linear infinite;
 		}
 
 		.photos.ready .third {
-			animation: third 6s 2s linear infinite;
+			animation: third 9s 3s linear infinite;
 		}
 	}
 
 	@keyframes second {
 		0% { opacity: 0; animation-timing-function: ease-in-out; }
-		13.33%, 46.66% { opacity: 1; }
-		46.67%, 100% { opacity: 0; }
+		8.89%, 42.22% { opacity: 1; }
+		42.23%, 100% { opacity: 0; }
 	}
 
 	@keyframes third {
 		0%, 33.33% { opacity: 0; animation-timing-function: ease-in-out; }
-		46.66%, 66.67% { opacity: 1; animation-timing-function: ease-in-out; }
-		80%, 100% { opacity: 0; }
+		42.22%, 66.67% { opacity: 1; animation-timing-function: ease-in-out; }
+		75.56%, 100% { opacity: 0; }
 	}
 
 	.intro {
