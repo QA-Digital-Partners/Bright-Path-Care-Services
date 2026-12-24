@@ -25,40 +25,75 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		<div class="cards">
 			{
 				services.map(({ title, text, teaser, listTitle, items, prices, image, cta, href }) => (
-					<article>
-						<div class="body">
-							<h3>{title}</h3>
-							{/* Closed cards show the teaser and "…"; the rest stays available to screen readers. */}
-							<p class="summary">
-								{teaser}<span class="more" aria-hidden="true">…</span><span class="rest">{text.slice(teaser.length)}</span>
-							</p>
-							<div class="list">
-								<div>
-									<p>{listTitle}</p>
-									<ul>{items.map((item) => <li>{item}</li>)}</ul>
+					<div class="service">
+						<article>
+							<div class="body">
+								<h3>{title}</h3>
+								{/* Closed cards show the teaser and "…"; the rest stays available to screen readers. */}
+								<div class="summary">
+									<p>
+										{teaser}<span class="more" aria-hidden="true">…</span><span class="rest">{text.slice(teaser.length)}</span>
+									</p>
 								</div>
+								<div class="list">
+									<div>
+										<p>{listTitle}</p>
+										<ul>{items.map((item, i) => <li style={`--i: ${i}`}>{item}</li>)}</ul>
+									</div>
+								</div>
+								<ul class="prices">
+									{prices.map((price) => (
+										<li>
+											<span>{price.split(amount).map((part, i) => (i % 2 ? <b>{part}</b> : part))}</span>
+										</li>
+									))}
+								</ul>
 							</div>
-							<ul class="prices">
-								{prices.map((price) => (
-									<li>
-										<span>{price.split(amount).map((part, i) => (i % 2 ? <b>{part}</b> : part))}</span>
-									</li>
-								))}
-							</ul>
-						</div>
-						<div class="photo">
-							<Image src={image} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 420px" />
-							<a href={href} aria-label={`${cta}: ${title}`}>
-								{cta}
-								<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff" /><path d="M8 13h10m-4-4 4 4-4 4" fill="none" stroke="#2b2b2b" stroke-width="1.8" /></svg>
-							</a>
-						</div>
-					</article>
+							<div class="photo">
+								<div class="frame">
+									<Image src={image} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 420px" />
+								</div>
+								<a href={href} aria-label={`${cta}: ${title}`}>
+									{cta}
+									<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff" /><path d="M8 13h10m-4-4 4 4-4 4" fill="none" stroke="#2b2b2b" stroke-width="1.8" /></svg>
+								</a>
+							</div>
+						</article>
+					</div>
 				))
 			}
 		</div>
 	</div>
 </section>
+
+<script>
+	// Cards below the fold rise into place, one after another, the first time they are seen.
+	const cards = [...document.querySelectorAll<HTMLElement>('#services .service')];
+	if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+		const seen = new IntersectionObserver(
+			(entries) => {
+				const arriving = entries.filter((entry) => entry.isIntersecting);
+				arriving.forEach(({ target }, i) => {
+					const card = target as HTMLElement;
+					card.style.transitionDelay = `${i * 140}ms`;
+					card.classList.replace('waiting', 'arriving');
+					card.addEventListener('transitionend', (event) => {
+						if (event.target !== card) return;
+						card.classList.remove('arriving');
+						card.style.transitionDelay = '';
+					});
+					seen.unobserve(card);
+				});
+			},
+			{ threshold: 0.15 },
+		);
+		for (const card of cards) {
+			if (card.getBoundingClientRect().top < innerHeight) continue;
+			card.classList.add('waiting');
+			seen.observe(card);
+		}
+	}
+</script>
 
 <style>
 	/* Same three columns as the cards: the text sits above the last one. */
@@ -90,20 +125,38 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		gap: 56px;
 	}
 
+	.service {
+		display: grid;
+		--height: 589px;
+		--text: 277px;
+		--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@media screen {
+		.waiting {
+			opacity: 0;
+			transform: translateY(48px);
+		}
+	}
+
+	.arriving {
+		transition: opacity 0.7s ease-out, transform 0.9s var(--ease);
+	}
+
 	/* The photo takes the height the text leaves free. */
 	article {
 		position: relative;
 		overflow: clip;
 		display: flex;
 		flex-direction: column;
-		min-height: 589px;
+		min-height: var(--height);
 		border-radius: 20px;
 		background: var(--peach);
 		--title: #844f2f;
 		--pill: var(--orange-bright);
 	}
 
-	article:nth-child(2) {
+	.service:nth-child(2) article {
 		--title: #153526;
 		--pill: var(--green);
 		background: #dcefe3;
@@ -131,6 +184,10 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		font-size: 15px;
 		letter-spacing: 0.02em;
 		line-height: 1.65;
+	}
+
+	.summary p {
+		overflow: hidden;
 		text-wrap: wrap;
 	}
 
@@ -225,13 +282,17 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		flex: 1 0 150px;
 	}
 
-	img {
+	.frame {
 		position: absolute;
 		inset: 0;
+		overflow: clip;
+		border-radius: 20px;
+	}
+
+	img {
 		display: block;
 		width: 100%;
 		height: 100%;
-		border-radius: 20px;
 		object-fit: cover;
 		object-position: center 25%;
 	}
@@ -239,28 +300,64 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 	/* With a mouse, cards stay closed until the cursor or the keyboard reaches them. */
 	@media (hover: hover) and (min-width: 1001px) {
 		.body {
-			min-height: 277px;
+			min-height: var(--text);
 		}
 
-		article:not(:hover, :focus-within) {
+		/* As tall as in the closed card, so the text pushes the photo down without resizing it. */
+		img {
+			height: max(100%, calc(var(--height) - var(--text)));
+			transform-origin: 50% 30%;
+		}
+
+		.summary {
+			display: grid;
+			grid-template-rows: 1fr;
+		}
+
+		/* Closed cards keep three lines; the text after the teaser is there, but transparent. */
+		.summary p {
+			min-height: calc(3 * 1.65em);
+		}
+
+		.more {
+			display: inline;
+			position: absolute;
+			opacity: 0;
+		}
+
+		/* The wrapper stays still, so the raised card never slips away from the cursor. */
+		.service:is(:hover, :focus-within) {
+			article {
+				transform: translateY(-8px);
+				box-shadow: 0 22px 40px -14px rgb(43 43 43 / 0.28);
+			}
+
+			img {
+				transform: translateY(-4%) scale(1.06);
+			}
+		}
+
+		.service:not(:hover, :focus-within) {
 			.body {
 				padding-bottom: 41px;
 			}
 
+			.summary,
+			.list {
+				grid-template-rows: 0fr;
+			}
+
 			.more {
-				display: inline;
+				opacity: 1;
 			}
 
 			.rest {
-				position: absolute;
-				width: 1px;
-				height: 1px;
-				overflow: hidden;
-				clip-path: inset(50%);
+				opacity: 0;
 			}
 
-			.list {
-				grid-template-rows: 0fr;
+			.list :is(p, li) {
+				opacity: 0;
+				transform: translateY(14px);
 			}
 
 			.prices li::before {
@@ -269,16 +366,54 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 
 			a {
 				opacity: 0;
+				transform: translateY(14px);
 			}
 		}
 
 		@media (prefers-reduced-motion: no-preference) {
+			article,
+			img,
 			.body,
+			.summary,
 			.list,
+			.list :is(p, li),
+			.more,
+			.rest,
 			.prices li::before,
 			a {
-				transition: 0.35s ease;
-				transition-property: padding, grid-template-rows, flex-grow, opacity;
+				transition: 0.6s var(--ease);
+				transition-property: transform, box-shadow, padding, grid-template-rows, flex-grow, opacity, background;
+			}
+
+			img {
+				transition-duration: 0.9s;
+			}
+
+			.more {
+				transition-duration: 0.15s;
+			}
+
+			/* On the way in, the lines follow one another; on the way out they leave together. */
+			.service:is(:hover, :focus-within) {
+				.rest {
+					transition-delay: 0.06s;
+				}
+
+				.list p {
+					transition-delay: 0.08s;
+				}
+
+				.list li {
+					transition-delay: calc(0.13s + var(--i) * 0.05s);
+				}
+
+				a {
+					transition-delay: 0.2s;
+				}
+			}
+
+			.service:not(:hover, :focus-within) :is(.rest, .list p, .list li, a) {
+				transition-duration: 0.25s;
 			}
 		}
 	}
@@ -307,7 +442,7 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		inset: -2000px -1000px -20px -24px;
 	}
 
-	article:hover a {
+	.service:hover a {
 		background: var(--green);
 	}
 
@@ -320,8 +455,8 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 			gap: 24px;
 		}
 
-		article {
-			min-height: 650px;
+		.service {
+			--height: 650px;
 		}
 
 		.body {
@@ -331,8 +466,12 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 
 	/* Room for a fourth line of summary, so the photos stay level. */
 	@media (min-width: 1001px) and (max-width: 1100px) {
-		.body {
-			min-height: 302px;
+		.service {
+			--text: 302px;
+		}
+
+		.service:nth-child(3) .summary p {
+			min-height: calc(4 * 1.65em);
 		}
 	}
 
