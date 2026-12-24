@@ -6,6 +6,9 @@
 	--green-deep: #00432a;
 	--orange-bright: #f99253;
 	--peach: #fff0e6;
+	--cream: #f9f6ee;
+	--soft-ink: #2b2b2b;
+	--orange-line: #ffa553;
 	--ink: #111;
 	--white: #fff;
 	--muted: #777771;
@@ -25,6 +28,10 @@
 	/* Redesign: the home page, the header and the footer. The logo is set in Vidaloka too. */
 	--font-brand: 'Vidaloka', 'Playfair Display Variable', serif;
 	--font-read: 'Figtree Variable', sans-serif;
+
+	/* Header and home banner */
+	--font-title: 'Nunito Sans Variable', sans-serif;
+	--font-text: 'Inter Variable', sans-serif;
 
 	/* 1360px of content plus the gutters */
 	--container: 1288px;

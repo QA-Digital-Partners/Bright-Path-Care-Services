@@ -51,17 +51,26 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 	header {
 		position: relative;
 		z-index: 10;
-		background: var(--white);
-		font: 600 17px/1.2 var(--font-read);
+		background: var(--cream);
+		color: var(--soft-ink);
+		font: 500 17px/1.2 var(--font-title);
 	}
 
 	.container {
+		position: relative;
 		display: flex;
 		align-items: center;
-		gap: 24px;
-		max-width: 1288px;
-		min-height: 132px;
-		padding-inline: 24px;
+		gap: 16px;
+		min-height: 112px;
+	}
+
+	/* Rule under the header, as wide as the content */
+	.container::after {
+		content: '';
+		position: absolute;
+		inset: auto 24px 0;
+		height: 1px;
+		background: #8b8983;
 	}
 
 	nav {
@@ -69,13 +78,20 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 	}
 
 	.logo {
-		order: -1;
-		width: 128px;
+		position: absolute;
+		left: 50%;
+		width: 96px;
+		translate: -50%;
 	}
 
 	.menu {
 		display: flex;
-		justify-content: flex-end;
+		margin-left: -12px;
+	}
+
+	/* The logo sits in the middle: four links before it, the rest after it. */
+	.menu > li:nth-child(5) {
+		margin-left: auto;
 	}
 
 	.menu > li {
@@ -91,11 +107,8 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 
 	.menu a:hover,
 	.menu a.active {
-		color: var(--green);
-		text-decoration: underline;
-		text-decoration-color: var(--orange-bright);
-		text-decoration-thickness: 3px;
-		text-underline-offset: 8px;
+		color: var(--orange-bright);
+		font-weight: 800;
 	}
 
 	.arrow {
@@ -112,11 +125,12 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		min-height: 52px;
-		padding: 12px 22px;
+		min-height: 44px;
+		padding: 8px 22px;
 		border-radius: 30px;
-		background: var(--green);
+		background: var(--orange-bright);
 		color: var(--white);
+		font-weight: 800;
 		text-decoration: none;
 		white-space: nowrap;
 	}
@@ -136,8 +150,8 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			left: 0;
 			min-width: 100%;
 			padding: 10px;
-			border-radius: 16px;
-			background: var(--white);
+			border-radius: 12px;
+			background: var(--cream);
 			box-shadow: 0 10px 30px rgb(0 67 42 / 0.2);
 			visibility: hidden;
 			opacity: 0;
@@ -160,7 +174,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		button {
 			display: grid;
 			place-items: center;
-			order: 2;
+			order: 3;
 			width: 52px;
 			height: 52px;
 			padding: 0;
@@ -171,8 +185,10 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		}
 
 		.logo {
-			width: 100px;
+			position: static;
+			width: 88px;
 			margin-right: auto;
+			translate: none;
 		}
 
 		nav {
@@ -182,7 +198,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			max-height: calc(100vh - 104px);
 			overflow-y: auto;
 			padding-block: 8px 16px;
-			background: var(--white);
+			background: var(--cream);
 			box-shadow: 0 20px 30px rgb(0 67 42 / 0.2);
 			font-size: 19px;
 		}
@@ -193,6 +209,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 
 		.menu {
 			display: block;
+			margin-left: 0;
 		}
 
 		.menu a {
