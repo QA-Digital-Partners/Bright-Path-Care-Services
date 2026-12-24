@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import bbb from '../assets/brand/bbb-accredited.png';
+import virginia211 from '../assets/brand/211-virginia.png';
+import logo from '../assets/brand/logo.jpeg';
+import { newsletterFields } from '../data/forms';
+import { nav, site } from '../data/site';
+import ContactDetails from './ContactDetails.astro';
+import Form from './Form.astro';
+import Icon from './Icon.astro';
+
+const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
+---
+
+<iframe src={site.mapEmbed} title={`Map: ${site.address}`} loading="lazy"></iframe>
+
+<footer>
+	<div class="container">
+		<section class="newsletter">
+			<div>
+				<h2>Get Your Free Newsletter</h2>
+				<p class="text">Discover more about our services, learn useful tips, and stay updated with our latest news.</p>
+			</div>
+			<Form id="newsletter" label="Newsletter" fields={newsletterFields} submit="Subscribe" />
+		</section>
+
+		<div class="columns">
+			<div class="about">
+				<a href="/"><Image src={logo} alt={site.name} width={414} /></a>
+				<p>{site.tagline}</p>
+			</div>
+			<nav class="panel" aria-label="Quick links">
+				<h2 class="heading">Quick Links</h2>
+				<ul>
+					{links.map(({ label, href }) => <li><a href={href}><Icon name="caret-right" size={14} />{label}</a></li>)}
+				</ul>
+			</nav>
+			<div class="panel">
+				<h2 class="heading">Contact Info</h2>
+				<ContactDetails addressIcon="pin" divided />
+				<ul class="social">
+					{
+						site.social.map(({ icon, label, href, color }) => (
+							<li><a href={href} aria-label={label} style={`background: ${color}`}><Icon name={icon} size={15} /></a></li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+
+		<div class="badges">
+			<Image src={bbb} alt="BBB Accredited Business" width={183} />
+			<Image src={virginia211} alt="2-1-1 Virginia" width={318} class="badge-211" />
+		</div>
+	</div>
+	<p class="copyright">© {new Date().getFullYear()} {site.name} | Designed by <a href="https://wephics.com">Wephics</a></p>
+</footer>
+
+<style>
+	iframe {
+		width: 100%;
+		height: 275px;
+		border: 0;
+	}
+
+	.container {
+		padding-block: 50px;
+	}
+
+	.newsletter {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 40px;
+		margin-inline: calc(10px - var(--gutter));
+		padding: 31px;
+		border-radius: 25px;
+		background: var(--orange-soft);
+	}
+
+	.newsletter h2 {
+		margin-bottom: 20px;
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 25px;
+	}
+
+	.columns {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+		margin-top: 29px;
+	}
+
+	.about {
+		padding: 10px;
+	}
+
+	.about a {
+		display: block;
+		width: 207px;
+		margin-bottom: 20px;
+	}
+
+	.columns .panel {
+		padding: 25px;
+	}
+
+	.heading {
+		margin-bottom: 20px;
+		font-size: 17px;
+		font-weight: 600;
+		line-height: 22px;
+	}
+
+	nav a {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding-left: 8px;
+		line-height: 26.4px;
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: var(--green);
+	}
+
+	nav li:not(:last-child) {
+		border-bottom: 1px solid var(--border);
+	}
+
+	.social {
+		display: flex;
+		gap: 5px;
+		margin-top: 18px;
+	}
+
+	.social a {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		color: var(--white);
+	}
+
+	.badges {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		place-items: center;
+		margin-top: 55px;
+	}
+
+	.badge-211 {
+		width: 159px;
+		height: auto;
+	}
+
+	.copyright {
+		padding: 21px 20px;
+		background: var(--green);
+		color: var(--white);
+		text-align: center;
+	}
+
+	.copyright a {
+		text-decoration: none;
+	}
+
+	@media (max-width: 767px) {
+		.newsletter,
+		.columns,
+		.badges {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.newsletter {
+			gap: 30px;
+			padding: 25px;
+		}
+
+		.about {
+			text-align: center;
+		}
+
+		.about a {
+			margin-inline: auto;
+		}
+
+		.badges {
+			gap: 50px;
+		}
+	}
+</style>

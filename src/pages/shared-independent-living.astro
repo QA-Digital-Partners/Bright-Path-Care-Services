@@ -1,0 +1,144 @@
+---
+import consultation from '../assets/photos/housing-consultation.jpg';
+import heroImage from '../assets/photos/shared-living.png';
+import Availability from '../components/Availability.astro';
+import BackgroundImage from '../components/BackgroundImage.astro';
+import Button from '../components/Button.astro';
+import CheckList from '../components/CheckList.astro';
+import HousingGallery from '../components/HousingGallery.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+
+const benefits = [
+	{ title: 'Community Environment', text: 'Residents enjoy companionship and community support.' },
+	{ title: 'Safe Living Spaces', text: 'Homes are designed to provide comfort, safety, and stability.' },
+	{ title: 'Supportive Structure', text: 'Residents maintain independence while having guidance available when needed.' },
+];
+---
+
+<Layout title="Shared Independent Living">
+	<PageHero title="Shared Independent Living" image={heroImage} />
+
+	<div class="container intro">
+		<div class="panel text strong">
+			<p>
+				Bright Path Care Services offers shared independent living options for individuals who want the benefits of community living while
+				maintaining independence.
+			</p>
+			<p>Our housing environments provide safety, structure, and support while encouraging residents to live active and fulfilling lives.</p>
+		</div>
+	</div>
+
+	<h2 class="title-display state">Virginia</h2>
+	<HousingGallery state="virginia" label="Virginia homes" />
+	<h2 class="title-display state orange">Missouri</h2>
+	<HousingGallery state="missouri" label="Missouri homes" />
+
+	<div class="container availability-section">
+		<Availability />
+		<p class="apply"><Button href={site.applyHousing}>Apply for housing</Button></p>
+	</div>
+
+	<div class="container grid-2 details">
+		<section class="panel orange">
+			<h2 class="title-display sm">Affordable Living</h2>
+			<p class="text strong">Shared housing options help make supportive living more accessible.</p>
+			{
+				benefits.map(({ title, text }) => (
+					<article>
+						<h3>{title}</h3>
+						<p>{text}</p>
+					</article>
+				))
+			}
+		</section>
+		<section class="panel green">
+			<h2 class="title-display sm">Who This Is For</h2>
+			<p class="text strong">Shared independent living may be ideal for:</p>
+			<CheckList
+				color="var(--ink)"
+				items={[
+					'Veterans',
+					'Seniors',
+					'Adults with Disabilities',
+					'Adults seeking supportive community housing',
+					'Individuals needing a structured living environment',
+					'Returning Citizens',
+				]}
+			/>
+		</section>
+	</div>
+
+	<section class="contact">
+		<BackgroundImage src={consultation} overlay="rgb(17 17 17 / 0.7)" />
+		<div class="container">
+			<h2 class="title-display">Contact Us to Learn About Availability</h2>
+			<a href="/contact/">Schedule a housing consultation today.</a>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.intro {
+		padding-block: 50px;
+	}
+
+	.state {
+		padding: 10px;
+		background: var(--green);
+		color: var(--white);
+		text-align: center;
+	}
+
+	.state.orange {
+		background: var(--orange);
+	}
+
+	.availability-section {
+		padding-block: 32px 50px;
+	}
+
+	.apply {
+		margin-top: 50px;
+		font-family: var(--font-text);
+		text-align: center;
+	}
+
+	.details {
+		padding-bottom: 50px;
+		font-family: var(--font-ui);
+	}
+
+	.details .panel {
+		display: grid;
+		gap: 20px;
+		align-content: start;
+	}
+
+	article {
+		padding: 10px;
+		border-left: 3px solid var(--orange);
+		background: rgb(255 165 114 / 0.25);
+		font-weight: 400;
+	}
+
+	h3 {
+		font: 600 22px/29px var(--font-display);
+	}
+
+	.contact {
+		position: relative;
+		isolation: isolate;
+		padding-block: 135px;
+		color: var(--white);
+		text-align: center;
+	}
+
+	.contact a {
+		display: inline-block;
+		margin-top: 20px;
+		font: 500 16px/21px var(--font-ui);
+		letter-spacing: 1px;
+	}
+</style>

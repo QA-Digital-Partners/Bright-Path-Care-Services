@@ -1,0 +1,63 @@
+---
+import careHands from '../assets/photos/care-hands-green.jpg';
+import friends from '../assets/photos/friends-laughing.jpg';
+import BackgroundImage from '../components/BackgroundImage.astro';
+import Form from '../components/Form.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { helpFields } from '../data/forms';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Our Services">
+	<PageHero title="Our Services" image={friends} />
+	<section class="container services" aria-label="Services"><ServiceCards /></section>
+	<section class="help">
+		<BackgroundImage src={careHands} overlay="rgb(0 104 55 / 0.6)" />
+		<div class="container">
+			<div class="box">
+				<h2>Get Help Today!</h2>
+				<Form id="help" label="Get help today" fields={helpFields} />
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.services {
+		padding-block: 75px 110px;
+	}
+
+	.help {
+		position: relative;
+		isolation: isolate;
+		padding-block: 50px;
+	}
+
+	.box {
+		padding: 35px;
+		background: rgb(255 255 255 / 0.8);
+	}
+
+	h2 {
+		margin: 0 0 20px 15px;
+		font-size: 35px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	@media (max-width: 767px) {
+		.services {
+			padding-block: 40px;
+		}
+
+		.box {
+			padding: 20px;
+		}
+
+		h2 {
+			margin-left: 0;
+			font-size: 28px;
+		}
+	}
+</style>

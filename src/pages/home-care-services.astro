@@ -1,0 +1,115 @@
+---
+import companion from '../assets/photos/companion-care.jpg';
+import heroImage from '../assets/photos/home-healthcare.webp';
+import housekeeping from '../assets/photos/light-housekeeping.jpg';
+import personal from '../assets/photos/personal-care.jpg';
+import respite from '../assets/photos/respite-care.jpg';
+import BackgroundImage from '../components/BackgroundImage.astro';
+import Button from '../components/Button.astro';
+import CheckList from '../components/CheckList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import Layout from '../layouts/Layout.astro';
+
+const care = [
+	{
+		title: 'Companion Care',
+		text: 'Friendly companionship that helps reduce loneliness and promotes emotional well-being.',
+		listTitle: 'Includes:',
+		items: ['Conversation and companionship', 'Recreational activities', 'Errands and transportation', 'Meal companionship'],
+		image: companion,
+	},
+	{
+		title: 'Personal Care Assistance',
+		text: 'Support with essential daily activities while maintaining dignity and respect.',
+		listTitle: 'Includes:',
+		items: ['Bathing and grooming', 'Dressing assistance', 'Mobility assistance', 'Toileting support'],
+		image: personal,
+	},
+	{
+		title: 'Light Housekeeping',
+		text: 'Maintaining a clean, safe living environment.',
+		listTitle: 'Includes:',
+		items: ['Laundry/folding/ironing', 'Dishwashing', 'Tidying and organization', 'General cleaning and vacuuming', 'Dusting'],
+		image: housekeeping,
+	},
+	{
+		title: 'Respite Care',
+		text: 'Temporary relief for family caregivers.',
+		listTitle: 'Benefits:',
+		items: ['Prevent caregiver burnout', 'Flexible scheduling', 'Peace of mind for families'],
+		image: respite,
+	},
+];
+---
+
+<Layout title="Home Care Services">
+	<PageHero title="Home Care Services" image={heroImage} />
+	<div class="container body">
+		<section class="panel">
+			<h2 class="title-display sm">Non-Medical Home Care Services</h2>
+			<p class="text strong">
+				Bright Path Care Services provides professional non-medical home care services designed to help individuals remain safe, comfortable, and
+				independent in their own homes.
+			</p>
+			<p class="text strong">
+				Our caregivers provide compassionate assistance with daily living activities while respecting each individual’s independence and personal
+				preferences.
+			</p>
+		</section>
+		<div class="grid-4">
+			{
+				care.map(({ title, text, listTitle, items, image }) => (
+					<article>
+						<BackgroundImage src={image} overlay="rgb(17 17 17 / 0.5)" sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 720px" />
+						<h3 class="title-display">{title}</h3>
+						<p class="text strong">{text}</p>
+						<p class="text strong">{listTitle}</p>
+						<CheckList items={items} color="var(--white)" />
+					</article>
+				))
+			}
+		</div>
+	</div>
+	<CtaBand><Button href="/contact/" variant="white">Contact Us</Button></CtaBand>
+</Layout>
+
+<style>
+	.body {
+		display: grid;
+		gap: 100px;
+		padding-block: 50px;
+	}
+
+	.panel h2 {
+		margin-bottom: 20px;
+	}
+
+	article {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		min-height: 478px;
+		padding: 20px;
+		color: var(--white);
+		font-family: var(--font-ui);
+	}
+
+	article h3 {
+		margin-bottom: 20px;
+		font-size: 20px;
+		line-height: 24px;
+	}
+
+	article :global(ul) {
+		margin-top: 20px;
+	}
+
+	@media (max-width: 767px) {
+		.body {
+			gap: 50px;
+		}
+	}
+</style>

@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+	items: string[];
+	icon?: IconName;
+	color?: string;
+	divided?: boolean;
+}
+
+const { items, icon = 'check', color = 'var(--orange)', divided = false } = Astro.props;
+---
+
+<ul class:list={{ divided }} style={`--icon: ${color}`}>
+	{items.map((item) => <li><Icon name={icon} size={14} /><span>{item}</span></li>)}
+</ul>
+
+<style>
+	li {
+		display: flex;
+		gap: 8px;
+		line-height: 26.4px;
+	}
+
+	li :global(svg) {
+		margin-top: 6px;
+		color: var(--icon);
+	}
+
+	.divided li:not(:last-child) {
+		border-bottom: 1px solid var(--border);
+	}
+</style>

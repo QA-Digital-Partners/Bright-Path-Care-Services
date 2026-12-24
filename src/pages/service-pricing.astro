@@ -1,0 +1,157 @@
+---
+import CheckList from '../components/CheckList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Service Pricing">
+	<div class="container intro">
+		<h1 class="title-display">Cost of Services</h1>
+		<div class="card text">
+			<p>
+				Understanding the cost of care is one of the most common questions families ask — and it’s an important part of planning for long‑term
+				support. At Bright Path Care Services, we believe in transparent, easy‑to‑understand pricing so you can choose the right services for your
+				needs and budget.
+			</p>
+		</div>
+		<h2 class="title-display">How Care Costs Work?</h2>
+		<div class="card text">
+			<p>
+				The cost of care depends on the type of service you choose and the level of support required. Below is a clear breakdown of our pricing so
+				you can compare options and plan accordingly.
+			</p>
+			<p>We recommend contacting us for a personalized care plan and exact quote based on your unique situation.</p>
+		</div>
+	</div>
+
+	<div class="prices">
+		<div class="container grid-2">
+			<section class="card">
+				<h3 class="title">Non‑Medical Services — Personalized Support at Home</h3>
+				<p>Our non‑medical services help with daily living activities, companionship, transportation, meal preparation, medication reminders, and more.</p>
+				<p><strong>Pricing:</strong></p>
+				<CheckList icon="arrow-circle" items={['$30 – $60 per hour']} />
+				<p>depending on the level and complexity of care needed.</p>
+				<p class="note">
+					<strong>Non‑Medical Services are billed hourly and give you flexibility — whether you need a few hours a week or daily support.</strong>
+				</p>
+			</section>
+			<section class="card">
+				<h3 class="title">Shared Independent Living — Supportive Housing Options</h3>
+				<p>
+					Our Shared Independent Living program offers a comfortable, community‑focused living environment with access to support when you need it.
+				</p>
+				<p><strong>Housing Pricing:</strong></p>
+				<CheckList icon="arrow-circle" items={['Semi-private: starting at $1,400', 'Private: starting at $2,000']} />
+				<p>
+					<strong>
+						These rates include access to communal living spaces, social engagement opportunities, and supportive services tailored to residents.
+					</strong>
+				</p>
+				<p class="aid">
+					We do partner with non-profit organizations that will assist with supplemental financial assistance to qualifying low-income individuals.
+				</p>
+			</section>
+		</div>
+	</div>
+
+	<div class="container plans">
+		<h2 class="title-display">ComfortLine — Ongoing Support Plans</h2>
+		<div class="card text">
+			<p>ComfortLine is our subscription‑based support service, designed to provide consistent check‑ins, guidance, and wellbeing support through scheduled calls.</p>
+		</div>
+		<section class="card">
+			<h3 class="title">ComfortLine Plans:</h3>
+			<CheckList
+				icon="arrow-circle"
+				divided
+				items={[
+					'ComfortLine Core — $79/month Includes 2 scheduled calls per month (30 minutes each)',
+					'ComfortLine Plus — $149/month Includes 4 scheduled calls per month (30 minutes each)',
+					'ComfortLine Premium — $219/month Includes 6 scheduled calls per month (30 minutes each)',
+					'Additional 15‑minute call — $20 per call',
+				]}
+			/>
+		</section>
+		<div class="card text">
+			<p>
+				ComfortLine plans are ideal for ongoing emotional support, accountability, and connection — whether you’re living independently or need
+				occasional check‑ins.
+			</p>
+		</div>
+		<section class="card">
+			<h3 class="title">Ways to Pay</h3>
+			<p>Bright Path Care Services accepts multiple payment types. Depending on your situation, care may be funded through:</p>
+			<CheckList items={['Private pay', 'Long‑term care insurance', 'Veterans Aid & Attendance benefits', 'Other financial resources or plans']} />
+			<p>Contact our care team to discuss payment options and what may work best for you.</p>
+		</section>
+		<section class="card">
+			<h3 class="title">Why Transparent Pricing Matters?</h3>
+			<p>At Bright Path Care Services we:</p>
+			<CheckList
+				items={[
+					'Provide upfront pricing — no hidden fees',
+					'Offer flexible care options that grow with your needs',
+					'Tailor services based on your goals and budget',
+					'Support you through scheduling, billing, and care coordination',
+				]}
+			/>
+			<p>Our goal is to help you choose the right care confidently.</p>
+		</section>
+	</div>
+
+	<CtaBand>
+		<h2 class="title-display">Ready to Get Started?</h2>
+		<p class="ready">
+			To discuss your care needs and receive a custom care plan with exact pricing, <a href="/contact/">contact us today</a> or{' '}
+			<a href="/appointment/">schedule a consultation</a>. We’re here to help guide you every step of the way.
+		</p>
+	</CtaBand>
+</Layout>
+
+<style>
+	.intro,
+	.plans {
+		display: grid;
+		gap: 20px;
+		padding-block: 50px;
+	}
+
+	.intro > h1,
+	.plans > h2,
+	.intro > h2 {
+		text-align: center;
+	}
+
+	.prices {
+		padding-block: 70px;
+		background: var(--green);
+	}
+
+	h3 {
+		margin-bottom: 10px;
+	}
+
+	strong {
+		font-weight: 700;
+	}
+
+	.card :global(ul) {
+		margin-block: 20px 10px;
+	}
+
+	.ready {
+		margin-top: 10px;
+	}
+
+	.note {
+		margin-top: 25px;
+	}
+
+	.aid {
+		margin-top: 20px;
+		padding: 10px;
+		border-left: 3px solid var(--orange);
+		background: var(--orange-soft);
+	}
+</style>

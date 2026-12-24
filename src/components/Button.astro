@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+	href: string;
+	variant?: 'green' | 'orange' | 'white';
+	square?: boolean;
+}
+
+const { href, variant = 'green', square = false } = Astro.props;
+---
+
+<a class:list={['btn', variant, { square }]} href={href}><slot /><Icon name="angle-right" size={14} /></a>
+
+<style>
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 12px 24px;
+		border-radius: 30px;
+		background: var(--green);
+		color: var(--white);
+		font-weight: 400;
+		text-decoration: none;
+		transition: background 0.3s, color 0.3s;
+	}
+
+	.orange { background: var(--orange); }
+	.white { background: var(--white); color: var(--ink); }
+	.square { border-radius: 3px; }
+
+	.btn:hover { background: var(--orange); color: var(--white); }
+	.btn.orange:hover { background: var(--green); }
+</style>

@@ -1,15 +1,246 @@
 ---
+import { Image } from 'astro:assets';
+import conversation from '../assets/photos/caregiver-conversation.jpg';
+import gardening from '../assets/photos/community-gardening.jpg';
+import pattern from '../assets/photos/pattern.avif';
+import hands from '../assets/photos/supporting-hands.jpg';
+import community from '../assets/values/community.png';
+import compassion from '../assets/values/compassion.png';
+import integrity from '../assets/values/integrity.png';
+import respect from '../assets/values/respect.png';
+import BackgroundImage from '../components/BackgroundImage.astro';
+import Button from '../components/Button.astro';
+import CheckList from '../components/CheckList.astro';
+import ContactSection from '../components/ContactSection.astro';
+import HomeHero from '../components/HomeHero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { site } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+
+const values = [
+	{ title: 'Compassion', text: 'We care deeply about the individuals and families we serve.', icon: compassion },
+	{ title: 'Respect', text: 'Every individual deserves dignity and understanding.', icon: respect },
+	{ title: 'Integrity', text: 'We operate with honesty and accountability.', icon: integrity },
+	{ title: 'Community', text: 'Connection and belonging are essential for well-being.', icon: community },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Bright Path Care Services</title>
-	</head>
-	<body>
-		<h1>Bright Path Care Services</h1>
-	</body>
-</html>
+<Layout>
+	<HomeHero />
+
+	<section class="container values grid-4" aria-label="Our values">
+		{
+			values.map(({ title, text, icon }) => (
+				<article>
+					<Image src={icon} alt="" width={70} densities={[1, 2]} />
+					<h2>{title}</h2>
+					<p>{text}</p>
+				</article>
+			))
+		}
+	</section>
+
+	<section class="mission" style={`--pattern: url(${pattern.src})`}>
+		<div class="container">
+			<div class="statements">
+				<h2 class="title">Our Mission</h2>
+				<p class="text">
+					At Bright Path Care Services, our mission is to provide compassionate support services that empower individuals to live with dignity,
+					independence, and connection.
+				</p>
+				<h2 class="title">Our Vision</h2>
+				<p class="vision">
+					We envision communities where individuals receive the support they need to thrive while maintaining independence and personal choice.
+				</p>
+				<Button href="/about-us/">Learn more</Button>
+			</div>
+			<Image class="photo" src={conversation} alt="A caregiver talking with a client on a sofa" widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 501px" />
+			<div class="serve">
+				<BackgroundImage src={hands} overlay="rgb(17 17 17 / 0.55)" sizes="(max-width: 767px) 100vw, 600px" />
+				<h2 class="title">Who We Serve</h2>
+				<p>Bright Path Care Services proudly supports:</p>
+				<CheckList
+					items={[
+						'Seniors aging in place',
+						'Individuals with disabilities',
+						'Adults needing supportive living',
+						'Families seeking caregiver relief',
+						'Individuals needing emotional peer support',
+					]}
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section class="container services">
+		<h2>Care That Meets You Where You Are</h2>
+		<ServiceCards />
+	</section>
+
+	<section class="cta">
+		<BackgroundImage src={gardening} overlay="rgb(17 17 17 / 0.6)" />
+		<div class="container">
+			<h2>Need Support for Yourself or a Loved One?</h2>
+			<p>Contact our team today to learn how Bright Path Care Services can help.</p>
+			<p>Schedule a Consultation</p>
+			<Button href={site.phoneHref} variant="orange">Call Us Today</Button>
+		</div>
+	</section>
+
+	<ContactSection />
+</Layout>
+
+<style>
+	.values {
+		position: relative;
+		margin-top: -26px;
+	}
+
+	.values article {
+		padding: 20px;
+		border-radius: 20px;
+		background: var(--white);
+		box-shadow: var(--shadow);
+		text-align: center;
+	}
+
+	.values img {
+		margin: 0 auto 8px;
+	}
+
+	.values h2 {
+		margin-bottom: 7px;
+		font: 700 20px/26px var(--font-display);
+	}
+
+	.values p,
+	.vision {
+		font-family: var(--font-ui);
+		font-weight: 400;
+		line-height: 26.4px;
+	}
+
+	.mission {
+		margin-top: 56px;
+		padding-block: 120px 60px;
+		background: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.9)), var(--pattern) center;
+	}
+
+	.mission .container {
+		display: grid;
+		grid-template-columns: 501fr 501fr 318fr;
+		gap: var(--gap);
+		align-items: stretch;
+	}
+
+	.statements {
+		padding-block: 10px;
+	}
+
+	.statements p {
+		margin: 10px 0 20px;
+	}
+
+	.photo {
+		width: 100%;
+		height: 100%;
+		min-height: 390px;
+		object-fit: cover;
+	}
+
+	.serve {
+		position: relative;
+		isolation: isolate;
+		padding: 20px;
+		color: var(--white);
+	}
+
+	.serve p {
+		margin-block: 20px;
+		font-weight: 400;
+	}
+
+	.services {
+		padding-block: 75px 110px;
+	}
+
+	.services > h2 {
+		margin-bottom: 45px;
+		font-size: 25px;
+		font-weight: 500;
+		line-height: 26px;
+		text-align: center;
+	}
+
+	.cta {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: flex-end;
+		min-height: 463px;
+		padding-block: 60px;
+		color: var(--white);
+	}
+
+	.cta h2 {
+		margin-bottom: 20px;
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.cta p {
+		margin-bottom: 10px;
+		font-weight: 400;
+	}
+
+	.cta p + p {
+		margin-bottom: 20px;
+	}
+
+	@media (max-width: 1024px) {
+		.mission .container {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.statements {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.values {
+			margin-top: -45px;
+		}
+
+		.mission .container {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.statements {
+			order: 1;
+		}
+
+		.mission {
+			padding-block: 60px;
+		}
+
+		.photo {
+			min-height: 0;
+			height: 320px;
+		}
+
+		.services {
+			padding-block: 40px;
+		}
+
+		.services > h2 {
+			margin-bottom: 20px;
+			text-align: left;
+		}
+
+		.cta h2 {
+			font-size: 25px;
+		}
+	}
+</style>

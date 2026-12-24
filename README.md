@@ -13,5 +13,15 @@ Sitio web construido con [Astro](https://astro.build). Requiere Node.js 22.23.4 
 
 ## Estructura
 
-- `src/pages/`: cada archivo `.astro` o `.md` es una ruta del sitio.
-- `public/`: archivos estáticos que se sirven tal cual.
+- `src/pages/`: una página por archivo, con las mismas rutas que el sitio de WordPress.
+- `src/components/`: piezas reutilizables (cabecera, pie, formularios, galería, disponibilidad).
+- `src/styles/global.css`: colores, tipografías y espaciados de todo el sitio. Es el punto de partida para el rediseño.
+- `src/data/site.ts`: teléfono, correo, dirección, menú, servicios y zonas de atención.
+- `src/data/housing.ts`: camas y vacantes de cada estado.
+- `src/data/forms.ts`: campos de los formularios.
+- `src/assets/`: imágenes, que Astro optimiza al generar el sitio.
+
+## Formularios
+
+Los formularios todavía no envían datos: muestran un aviso con el teléfono y el correo.
+Para activarlos, escribe en `formEndpoint` (`src/data/site.ts`) la URL del servicio que los recibirá.

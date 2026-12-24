@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import caregivers from '../assets/photos/caregivers.jpg';
+import heroImage from '../assets/photos/careers-team.jpg';
+import peerSupport from '../assets/photos/peer-support.jpg';
+import supportStaff from '../assets/photos/support-staff.jpg';
+import Button from '../components/Button.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+
+const positions = [
+	{ title: 'Caregivers', image: caregivers },
+	{ title: 'Support staff', image: supportStaff },
+	{ title: 'Peer support specialists (ComfortLine)', image: peerSupport },
+];
+---
+
+<Layout title="Careers">
+	<PageHero title="Join Our Team" crumb="Careers" image={heroImage} position="top" />
+	<section class="container">
+		<p>Bright Path Care Services is always looking for compassionate, dependable individuals who are passionate about helping others.</p>
+		<p><strong>Positions may include:</strong></p>
+		<div class="grid-3">
+			{
+				positions.map(({ title, image }) => (
+					<article>
+						<Image src={image} alt="" widths={[480, 900]} sizes="(max-width: 767px) 100vw, 420px" />
+						<h2 class="title">{title}</h2>
+					</article>
+				))
+			}
+		</div>
+		<p class="apply"><Button href={site.applyJob} square>Apply Today</Button></p>
+	</section>
+</Layout>
+
+<style>
+	section {
+		padding: 80px 33px 50px;
+		font-weight: 400;
+	}
+
+	.grid-3 {
+		margin-block: 20px;
+	}
+
+	article {
+		display: flex;
+		flex-direction: column;
+		padding-bottom: 35px;
+		border: 1px solid var(--border);
+	}
+
+	img {
+		width: 100%;
+		height: 250px;
+		object-fit: cover;
+	}
+
+	h2 {
+		margin: 20px 30px 0;
+		padding: 16px;
+		border: 1px solid var(--border);
+		text-align: center;
+	}
+
+	.apply {
+		text-align: center;
+	}
+
+	@media (max-width: 767px) {
+		section {
+			padding: 50px 20px;
+		}
+	}
+</style>

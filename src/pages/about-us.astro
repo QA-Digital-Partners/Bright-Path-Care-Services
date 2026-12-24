@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import seniorHome from '../assets/photos/caregiver-senior-home.jpg';
+import wheelchair from '../assets/photos/wheelchair.avif';
+import PageHero from '../components/PageHero.astro';
+import Layout from '../layouts/Layout.astro';
+
+const reasons = [
+	{ title: 'Compassionate Care', text: 'We treat every individual with dignity, respect, and kindness.' },
+	{ title: 'Personalized Support', text: 'Every care plan is tailored to meet individual needs.' },
+	{ title: 'Safe & Supportive Environments', text: 'Whether at home or in shared living, safety and comfort come first.' },
+	{ title: 'Community Focused', text: 'We believe connection and belonging are essential to well-being.' },
+];
+---
+
+<Layout title="About Us">
+	<PageHero title="About Us" image={wheelchair} />
+	<section>
+		<div class="container grid-2">
+			<div class="reasons">
+				<h2 class="title">Why Choose Bright Path Care Services</h2>
+				{
+					reasons.map(({ title, text }) => (
+						<article>
+							<h3 class="title">{title}</h3>
+							<p>{text}</p>
+						</article>
+					))
+				}
+			</div>
+			<Image src={seniorHome} alt="A caregiver embracing a smiling senior woman in a wheelchair" widths={[480, 882]} sizes="(max-width: 767px) 100vw, 660px" />
+		</div>
+	</section>
+</Layout>
+
+<style>
+	section {
+		padding-block: 60px;
+		background: var(--orange-soft);
+	}
+
+	.reasons {
+		display: grid;
+		gap: 20px;
+		padding: 30px;
+		background: var(--white);
+	}
+
+	article {
+		padding: 10px 13px;
+		box-shadow: 0 0 10px -7px rgba(0, 0, 0, 0.5);
+	}
+
+	article p {
+		font: 400 16px/26.4px var(--font-ui);
+	}
+
+	img {
+		width: 100%;
+		object-fit: cover;
+	}
+
+	/* Match the height of the text column instead of stretching the row. */
+	@media (min-width: 768px) {
+		img {
+			height: 0;
+			min-height: 100%;
+		}
+	}
+</style>

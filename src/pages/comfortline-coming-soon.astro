@@ -1,0 +1,68 @@
+---
+import heroImage from '../assets/photos/community-embrace.jpg';
+import Button from '../components/Button.astro';
+import CheckList from '../components/CheckList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="ComfortLine (Coming Soon)">
+	<PageHero title="ComfortLine Peer Support Hotline" image={heroImage} />
+	<div class="container body">
+		<div class="panel text strong">
+			<p>ComfortLine is a peer support hotline designed to provide compassionate listening and encouragement for individuals who need someone to talk to.</p>
+			<p>Unlike clinical crisis lines, ComfortLine focuses on <em>shared experiences, emotional connection, and supportive conversation</em>.</p>
+		</div>
+		<div class="grid-2">
+			<section class="panel orange">
+				<h2 class="title-display sm">What ComfortLine Provides</h2>
+				<CheckList
+					color="var(--ink)"
+					items={['Peer-to-peer support', 'Compassionate listening', 'Encouragement and understanding', 'Non-clinical emotional support']}
+				/>
+			</section>
+			<section class="panel green">
+				<h2 class="title-display sm">Who It's For</h2>
+				<p class="text strong">ComfortLine is designed for individuals who may be:</p>
+				<CheckList
+					color="var(--ink)"
+					items={[
+						'Feeling isolated or overwhelmed',
+						'Seeking connection with someone who understands',
+						'Looking for encouragement and support',
+						'Navigating personal challenges',
+					]}
+				/>
+			</section>
+		</div>
+		<div class="status text strong">
+			<p>ComfortLine is currently in development.</p>
+			<p>Join our mailing list to be notified when the service launches.</p>
+		</div>
+	</div>
+	<CtaBand><Button href="/contact/" variant="white">Contact Us</Button></CtaBand>
+</Layout>
+
+<style>
+	.body {
+		display: grid;
+		gap: 50px;
+		padding-block: 50px;
+	}
+
+	section {
+		display: grid;
+		gap: 20px;
+		align-content: start;
+		font-family: var(--font-ui);
+	}
+
+	.status {
+		margin-top: 20px;
+		padding: 32px;
+		background: var(--orange);
+		color: var(--white);
+		text-align: center;
+	}
+</style>

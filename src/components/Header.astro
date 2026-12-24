@@ -1,0 +1,213 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.jpeg';
+import { nav, site } from '../data/site';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header>
+	<div class="container">
+		<button type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><Icon name="menu" size={28} /></button>
+		<nav id="main-nav" aria-label="Main">
+			<ul class="menu">
+				{
+					nav.map(({ label, href, children }) => (
+						<li>
+							<a href={href} class:list={{ active: path === href || children?.some((c) => c.href === path) }} aria-current={path === href ? 'page' : undefined}>
+								{label}
+								{children && <span class="arrow" aria-hidden="true" />}
+							</a>
+							{children && (
+								<ul class="submenu">
+									{children.map((child) => (
+										<li>
+											<a href={child.href} class:list={{ active: path === child.href }} aria-current={path === child.href ? 'page' : undefined}>
+												{child.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							)}
+						</li>
+					))
+				}
+				<li class="mobile-only"><a href="/blog/">Our Blogs</a></li>
+			</ul>
+		</nav>
+		<a class="logo" href="/"><Image src={logo} alt={site.name} width={322} loading="eager" /></a>
+		<a class="blog" href="/blog/">Our Blogs</a>
+		<a class="call" href={site.phoneHref} aria-label={`Call ${site.phone}`}><Icon name="phone" size={24} /></a>
+	</div>
+</header>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('header button')!;
+	button.addEventListener('click', () => {
+		button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+	});
+</script>
+
+<style>
+	header {
+		position: relative;
+		z-index: 10;
+		background: var(--white);
+		font: 500 16px/16px var(--font-ui);
+		box-shadow: 0 20px 10px -20px rgba(0, 0, 0, 0.5);
+	}
+
+	.container {
+		display: flex;
+		align-items: center;
+		min-height: 133px;
+	}
+
+	nav {
+		flex: 1;
+	}
+
+	.menu {
+		display: flex;
+		gap: 20px;
+	}
+
+	.menu > li {
+		position: relative;
+	}
+
+	.menu a {
+		display: block;
+		padding: 10px 15px;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.menu a:hover,
+	.menu a.active {
+		color: var(--orange);
+	}
+
+	.arrow {
+		display: inline-block;
+		width: 6px;
+		height: 6px;
+		margin: 0 0 3px 8px;
+		border: solid currentColor;
+		border-width: 0 2px 2px 0;
+		rotate: 45deg;
+	}
+
+	.logo {
+		width: 161px;
+		margin-right: 68px;
+	}
+
+	.blog {
+		padding: 12px 24px;
+		background: var(--green);
+		color: var(--white);
+		font-size: 15px;
+		text-decoration: none;
+	}
+
+	.blog:hover {
+		background: var(--orange);
+	}
+
+	button,
+	.call,
+	.mobile-only {
+		display: none;
+	}
+
+	@media (min-width: 1025px) {
+		.submenu {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			min-width: 100%;
+			padding-block: 8px;
+			background: var(--white);
+			box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.2);
+			font-size: 15px;
+			visibility: hidden;
+			opacity: 0;
+			transition: opacity 0.2s, visibility 0.2s;
+		}
+
+		li:hover > .submenu,
+		li:focus-within > .submenu {
+			visibility: visible;
+			opacity: 1;
+		}
+	}
+
+	@media (max-width: 1024px) {
+		.container {
+			justify-content: space-between;
+			min-height: 90px;
+			padding-inline: 36px;
+		}
+
+		button,
+		.call {
+			display: grid;
+			place-items: center;
+			width: 44px;
+			height: 44px;
+			padding: 0;
+			border: 0;
+			background: none;
+			color: var(--green);
+			cursor: pointer;
+		}
+
+		.logo {
+			width: 110px;
+			margin: 0;
+		}
+
+		.blog {
+			display: none;
+		}
+
+		.mobile-only {
+			display: block;
+		}
+
+		nav {
+			display: none;
+			position: absolute;
+			inset: 100% 0 auto;
+			max-height: calc(100vh - 90px);
+			overflow-y: auto;
+			padding-block: 10px;
+			background: var(--white);
+			box-shadow: 0 15px 10px -13px rgba(0, 0, 0, 0.5);
+		}
+
+		button[aria-expanded='true'] + nav {
+			display: block;
+		}
+
+		.menu {
+			display: block;
+		}
+
+		.menu a {
+			padding: 14px 24px;
+			white-space: normal;
+		}
+
+		.submenu a {
+			padding-left: 44px;
+			font-size: 15px;
+		}
+
+		.arrow {
+			display: none;
+		}
+	}
+</style>

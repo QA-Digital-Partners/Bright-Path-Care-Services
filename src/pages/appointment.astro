@@ -1,0 +1,22 @@
+---
+import heroImage from '../assets/photos/appointment-calendar.jpeg';
+import Form from '../components/Form.astro';
+import PageHero from '../components/PageHero.astro';
+import { requestCareFields } from '../data/forms';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Request Care">
+	<PageHero title="Request Care" image={heroImage} position="top left" centered />
+	<section aria-label="Request care form">
+		<Form id="request-care" label="Request care" fields={requestCareFields} outlined />
+	</section>
+</Layout>
+
+<style>
+	section {
+		max-width: 822px;
+		margin-inline: auto;
+		padding: 60px 20px 80px;
+	}
+</style>

@@ -1,0 +1,52 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+	addressIcon?: 'map' | 'pin';
+	divided?: boolean;
+}
+
+const { addressIcon = 'map', divided = false } = Astro.props;
+---
+
+<ul class:list={{ divided }}>
+	<li><Icon name="phone" size={divided ? 18 : 20} /><a href={site.phoneHref}>{site.phone}</a></li>
+	<li><Icon name="mail" size={divided ? 18 : 20} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+	<li><Icon name={addressIcon} size={divided ? 18 : 20} /><span>{site.address}</span></li>
+</ul>
+
+<style>
+	ul {
+		display: grid;
+		gap: 5px;
+		color: var(--green);
+	}
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		line-height: 27px;
+	}
+
+	a,
+	span {
+		color: var(--ink);
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+
+	.divided {
+		color: var(--ink);
+	}
+
+	.divided li:not(:last-child) {
+		padding-bottom: 4px;
+		border-bottom: 1px solid var(--border);
+	}
+</style>

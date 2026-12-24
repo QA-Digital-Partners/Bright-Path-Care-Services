@@ -1,0 +1,29 @@
+---
+import { services } from '../data/site';
+import Button from './Button.astro';
+import CheckList from './CheckList.astro';
+---
+
+<div class="grid-3">
+	{
+		services.map(({ title, text, listTitle, items, cta, href }) => (
+			<article class="card">
+				<h3 class="title">{title}</h3>
+				<p>{text}</p>
+				<p>{listTitle}</p>
+				<CheckList items={items} />
+				<Button href={href}>{cta}</Button>
+			</article>
+		))
+	}
+</div>
+
+<style>
+	h3 {
+		margin-bottom: 10px;
+	}
+
+	article :global(ul) {
+		margin-block: 20px;
+	}
+</style>

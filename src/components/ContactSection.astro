@@ -1,0 +1,55 @@
+---
+import { intakeFields } from '../data/forms';
+import { serviceAreas } from '../data/site';
+import CheckList from './CheckList.astro';
+import ContactDetails from './ContactDetails.astro';
+import Form from './Form.astro';
+---
+
+<section class="container grid-2">
+	<div class="card info">
+		<h2 class="title">Get in Touch</h2>
+		<p>Whether you’re looking for care services, housing support, or information about ComfortLine, our team is here to help.</p>
+		<ContactDetails />
+		<div class="areas">
+			<h2 class="title">Services Areas</h2>
+			{
+				serviceAreas.map(({ region, places }) => (
+					<>
+						<h3>{region}</h3>
+						<CheckList items={places} />
+					</>
+				))
+			}
+		</div>
+	</div>
+	<div class="card">
+		<Form id="intake" label="Care request" fields={intakeFields} />
+	</div>
+</section>
+
+<style>
+	section {
+		padding-block: 50px;
+	}
+
+	.info {
+		display: grid;
+		gap: 20px;
+		align-content: start;
+	}
+
+	.areas {
+		display: grid;
+		gap: 20px;
+		padding: 20px;
+		background: #f8f8f8;
+	}
+
+	h3 {
+		color: var(--green);
+		font-size: 18px;
+		font-weight: 600;
+		line-height: 23px;
+	}
+</style>

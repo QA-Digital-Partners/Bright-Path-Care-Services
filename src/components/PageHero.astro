@@ -1,0 +1,56 @@
+---
+import type { ImageMetadata } from 'astro';
+import BackgroundImage from './BackgroundImage.astro';
+
+interface Props {
+	title: string;
+	image: ImageMetadata;
+	/** Last step of the breadcrumb. Defaults to the title. */
+	crumb?: string;
+	position?: string;
+	centered?: boolean;
+}
+
+const { title, image, crumb = title, position, centered = false } = Astro.props;
+---
+
+<section class:list={['hero', { centered }]}>
+	<BackgroundImage src={image} overlay="rgb(17 17 17 / 0.8)" position={position} priority />
+	<div class="container">
+		<h1 class="title-display">{title}</h1>
+		<nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <span aria-current="page">{crumb}</span></nav>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		padding-block: 140px 135px;
+		color: var(--white);
+	}
+
+	nav {
+		margin-top: 20px;
+		font-weight: 400;
+	}
+
+	.centered {
+		padding-block: 250px 137px;
+		color: var(--orange);
+		text-align: center;
+		text-transform: uppercase;
+	}
+
+	.centered h1 {
+		font: 800 30px/39px var(--font-ui);
+	}
+
+	.centered nav {
+		font: 800 16px/21px var(--font-ui);
+	}
+
+	@media (max-width: 767px) {
+		.hero { padding-block: 130px 90px; }
+	}
+</style>
