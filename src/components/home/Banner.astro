@@ -18,7 +18,7 @@ const values = [
 <section class="banner">
 	<div class="wrap">
 		<div class="top">
-			<h1>Compassionate Support. Independent Living</h1>
+			<h1>Compassionate Support. <b>Independent Living</b></h1>
 			<p>Non-medical home care and shared housing in Northern Virginia and Missouri</p>
 		</div>
 		<Image
@@ -78,8 +78,13 @@ const values = [
 		text-wrap: balance;
 	}
 
+	h1 b {
+		font-weight: 700;
+	}
+
+	/* As wide as its three lines, so it ends at the right edge of the photo. */
 	.top p {
-		flex: 0 0 310px;
+		flex: 0 0 220px;
 		font-size: 16px;
 		line-height: 1.5;
 		text-wrap: balance;
