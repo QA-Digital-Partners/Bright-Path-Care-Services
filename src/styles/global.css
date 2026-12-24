@@ -3,6 +3,9 @@
 	--green: #006837;
 	--orange: #ffa572;
 	--yellow: #ffd54f;
+	--green-deep: #00432a;
+	--orange-bright: #f99253;
+	--peach: #fff0e6;
 	--ink: #111;
 	--white: #fff;
 	--muted: #777771;
@@ -19,9 +22,12 @@
 	--font-text: 'Raleway Variable', sans-serif;
 	--font-form: 'Inter Variable', sans-serif;
 
+	/* Redesign: the home page, the header and the footer. The logo is set in Vidaloka too. */
+	--font-brand: 'Vidaloka', 'Playfair Display Variable', serif;
+	--font-read: 'Figtree Variable', sans-serif;
+
 	/* 1360px of content plus the gutters */
-	--container: 1386px;
-	--gutter: 13px;
+	--container: 1288px;
 	--gap: 20px;
 }
 
@@ -73,7 +79,7 @@ a {
 	width: 100%;
 	max-width: var(--container);
 	margin-inline: auto;
-	padding-inline: var(--gutter);
+	padding-inline: 24px;
 }
 
 .visually-hidden {
@@ -153,15 +159,48 @@ a {
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+/* Redesign: full-width colour bands */
+.band {
+	/* Keeps the negative margins of cropped photos inside the band. */
+	display: flow-root;
+	overflow: clip;
+	padding-block: clamp(64px, 8vw, 112px);
+	font: 400 18px/1.55 var(--font-read);
+}
+
+.band p {
+	text-wrap: pretty;
+}
+
+.wrap {
+	width: 100%;
+	max-width: 1288px;
+	margin-inline: auto;
+	padding-inline: 24px;
+}
+
+.headline {
+	font: 400 clamp(36px, 4.2vw, 56px) / 1.08 var(--font-brand);
+	text-wrap: balance;
+}
+
+.subhead {
+	font: 400 26px/1.2 var(--font-brand);
+}
+
+/* Photo inside a ring, like the heads of the figures in the logo */
+.ringed {
+	border-radius: 50%;
+	outline: 14px solid var(--ring, var(--yellow));
+	outline-offset: 18px;
+	object-fit: cover;
+}
+
 @media (max-width: 1024px) {
 	.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
-	:root {
-		--gutter: 20px;
-	}
-
 	.grid-2,
 	.grid-3,
 	.grid-4 {

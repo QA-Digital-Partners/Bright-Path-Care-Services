@@ -4,60 +4,33 @@ import { serviceAreas } from '../data/site';
 import CheckList from './CheckList.astro';
 import ContactDetails from './ContactDetails.astro';
 import Form from './Form.astro';
-
-interface Props {
-	/** Section title. When set, the titles inside go one level down. */
-	heading?: string;
-	id?: string;
-}
-
-const { heading, id } = Astro.props;
-const Title = heading ? 'h3' : 'h2';
-const Region = heading ? 'h4' : 'h3';
 ---
 
-<section class:list={{ titled: heading }} id={id}>
-	{heading && <h2 class="title-display">{heading}</h2>}
-	<div class="container grid-2">
-		<div class="card info">
-			<Title class="title">Get in Touch</Title>
-			<p>Whether you’re looking for care services, housing support, or information about ComfortLine, our team is here to help.</p>
-			<ContactDetails />
-			<div class="areas">
-				<Title class="title">Service Areas</Title>
-				{
-					serviceAreas.map(({ region, places }) => (
-						<>
-							<Region class="region">{region}</Region>
-							<CheckList items={places} />
-						</>
-					))
-				}
-			</div>
+<section class="container grid-2">
+	<div class="card info">
+		<h2 class="title">Get in Touch</h2>
+		<p>Whether you’re looking for care services, housing support, or information about ComfortLine, our team is here to help.</p>
+		<ContactDetails />
+		<div class="areas">
+			<h2 class="title">Service Areas</h2>
+			{
+				serviceAreas.map(({ region, places }) => (
+					<>
+						<h3>{region}</h3>
+						<CheckList items={places} />
+					</>
+				))
+			}
 		</div>
-		<div class="card">
-			<Form id="intake" label="Care request" fields={intakeFields} />
-		</div>
+	</div>
+	<div class="card">
+		<Form id="intake" label="Care request" fields={intakeFields} />
 	</div>
 </section>
 
 <style>
 	section {
 		padding-block: 50px;
-	}
-
-	.titled {
-		padding-block: 90px;
-		background: var(--orange-soft);
-	}
-
-	.titled .card {
-		border-radius: 20px;
-	}
-
-	h2 {
-		margin: 0 20px 40px;
-		text-align: center;
 	}
 
 	.info {
@@ -73,20 +46,10 @@ const Region = heading ? 'h4' : 'h3';
 		background: #f8f8f8;
 	}
 
-	.region {
+	h3 {
 		color: var(--green);
 		font-size: 18px;
 		font-weight: 600;
 		line-height: 23px;
-	}
-
-	@media (max-width: 767px) {
-		.titled {
-			padding-block: 60px;
-		}
-
-		h2 {
-			margin-bottom: 25px;
-		}
 	}
 </style>

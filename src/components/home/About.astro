@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/support-staff.jpg';
+import Button from '../Button.astro';
+
+const serves = [
+	'Seniors aging in place',
+	'Individuals with disabilities',
+	'Adults needing supportive living',
+	'Families seeking caregiver relief',
+	'Individuals needing emotional peer support',
+];
+---
+
+<section class="band" id="about">
+	<div class="wrap">
+		<div class="top">
+			<div>
+				<h2 class="headline">About Us</h2>
+				<h3>Our Mission</h3>
+				<p class="mission">
+					At Bright Path Care Services, our mission is to provide compassionate support services that empower individuals to live with dignity,
+					independence, and connection.
+				</p>
+				<h3>Our Vision</h3>
+				<p class="vision">
+					We envision communities where individuals receive the support they need to thrive while maintaining independence and personal choice.
+				</p>
+				<Button href="/about-us/" large>Learn more</Button>
+			</div>
+			<Image src={photo} alt="A caregiver laughing with residents seated on a porch" widths={[480, 800, 980]} sizes="(max-width: 900px) 100vw, 560px" />
+		</div>
+		<div class="serve">
+			<h3 class="subhead">Who We Serve</h3>
+			<p>Bright Path Care Services proudly supports:</p>
+			<ul>{serves.map((item) => <li>{item}</li>)}</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.band {
+		background: var(--peach);
+	}
+
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+		gap: 72px;
+	}
+
+	.top h3 {
+		margin-block: 32px 8px;
+		color: var(--green);
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.mission {
+		font: 400 clamp(24px, 2.5vw, 33px) / 1.28 var(--font-brand);
+	}
+
+	.vision {
+		max-width: 560px;
+		margin-bottom: 32px;
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		border-radius: 24px;
+		object-fit: cover;
+		object-position: 75% center;
+	}
+
+	.serve {
+		margin-top: 72px;
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 24px;
+		margin-top: 24px;
+	}
+
+	li {
+		font-size: 19px;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	li::before {
+		content: '';
+		display: block;
+		width: 34px;
+		height: 34px;
+		margin-bottom: 14px;
+		border: 8px solid var(--orange-bright);
+		border-radius: 50%;
+	}
+
+	@media (max-width: 900px) {
+		.top {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 40px;
+		}
+
+		img {
+			height: 340px;
+		}
+
+		.serve {
+			margin-top: 48px;
+		}
+
+		ul {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 14px;
+		}
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+		}
+
+		li::before {
+			flex: none;
+			width: 26px;
+			height: 26px;
+			margin: 0;
+			border-width: 6px;
+		}
+	}
+</style>

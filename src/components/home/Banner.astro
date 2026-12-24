@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/hero/caregiver-wheelchair.jpg';
+import community from '../../assets/values/community.png';
+import compassion from '../../assets/values/compassion.png';
+import integrity from '../../assets/values/integrity.png';
+import respect from '../../assets/values/respect.png';
+import Button from '../Button.astro';
+
+const values = [
+	{ title: 'Compassion', text: 'We care deeply about the individuals and families we serve.', icon: compassion },
+	{ title: 'Respect', text: 'Every individual deserves dignity and understanding.', icon: respect },
+	{ title: 'Integrity', text: 'We operate with honesty and accountability.', icon: integrity },
+	{ title: 'Community', text: 'Connection and belonging are essential for well-being.', icon: community },
+];
+---
+
+<section class="band banner">
+	<div class="wrap">
+		<div class="copy">
+			<h1 class="headline">Compassionate Support. Independent Living</h1>
+			<p>
+				Bright Path Care Services provides trusted non-medical home care, supportive shared housing, and peer support services designed to help
+				individuals live with dignity, independence, and connection.
+			</p>
+			<div class="actions">
+				<Button href="#contact" variant="yellow" large>Get Care Today</Button>
+				<Button href="#services" variant="outline" large>Our Services</Button>
+			</div>
+		</div>
+		<Image
+			class="ringed"
+			src={photo}
+			alt="A caregiver with her arm around a smiling woman in a wheelchair"
+			widths={[600, 900, 1300, 1600]}
+			sizes="(max-width: 900px) 160vw, 1200px"
+			loading="eager"
+			fetchpriority="high"
+		/>
+	</div>
+</section>
+
+<section class="wrap values" aria-label="Our values">
+	{
+		values.map(({ title, text, icon }) => (
+			<article>
+				<Image src={icon} alt="" width={64} densities={[1, 2]} />
+				<h2 class="subhead">{title}</h2>
+				<p>{text}</p>
+			</article>
+		))
+	}
+</section>
+
+<style>
+	.banner {
+		padding-block: 0;
+		background: var(--green);
+		color: var(--white);
+	}
+
+	.banner .wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: 700px;
+		padding-block: 60px 150px;
+	}
+
+	.copy {
+		width: 50%;
+	}
+
+	h1 {
+		font-size: clamp(38px, 4.7vw, 68px);
+	}
+
+	.copy p {
+		max-width: 540px;
+		margin-block: 24px 36px;
+		font-size: 20px;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
+	}
+
+	.ringed {
+		position: absolute;
+		top: 50%;
+		left: 56%;
+		width: 720px;
+		max-width: none;
+		height: 720px;
+		translate: 0 -54%;
+		object-position: 26% center;
+	}
+
+	.values {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 20px;
+		margin-top: -84px;
+		font: 400 18px/1.45 var(--font-read);
+	}
+
+	article {
+		padding: 28px;
+		border-radius: 24px;
+		background: var(--yellow);
+	}
+
+	h2 {
+		margin-block: 16px 8px;
+	}
+
+	article p {
+		text-wrap: balance;
+	}
+
+	@media (max-width: 1100px) {
+		.values {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 900px) {
+		.banner .wrap {
+			display: block;
+			min-height: 0;
+			padding-block: 48px 0;
+		}
+
+		.copy {
+			width: auto;
+		}
+
+		.copy p {
+			font-size: 18px;
+		}
+
+		.ringed {
+			position: static;
+			width: 118vw;
+			height: 118vw;
+			margin: 72px 0 -34vw 6vw;
+			translate: none;
+			outline-width: 10px;
+			outline-offset: 12px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.values {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 12px;
+		}
+
+		article {
+			display: grid;
+			grid-template-columns: 56px minmax(0, 1fr);
+			column-gap: 18px;
+			padding: 20px;
+		}
+
+		article img {
+			grid-row: span 2;
+			align-self: center;
+		}
+
+		h2 {
+			margin-block: 0 4px;
+		}
+	}
+</style>

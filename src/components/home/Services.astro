@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import { services } from '../../data/site';
+import Button from '../Button.astro';
+---
+
+<section class="band" id="services">
+	<div class="wrap">
+		<header>
+			<h2 class="headline">Our Services</h2>
+			<p>Care That Meets You Where You Are</p>
+		</header>
+		{
+			services.map(({ title, text, listTitle, items, price, image, cta, href }) => (
+				<article>
+					<Image src={image} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 400px" />
+					<div class="about">
+						<h3 class="subhead">{title}</h3>
+						<p>{text}</p>
+						<p class="price">{price}</p>
+						<Button href={href} large>{cta}</Button>
+					</div>
+					<div class="list">
+						<p>{listTitle}</p>
+						<ul>{items.map((item) => <li>{item}</li>)}</ul>
+					</div>
+				</article>
+			))
+		}
+		<p class="more"><a href="/service-pricing/">See full pricing</a></p>
+	</div>
+</section>
+
+<style>
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px 40px;
+		margin-bottom: 44px;
+	}
+
+	header p {
+		font-size: 22px;
+	}
+
+	article {
+		display: grid;
+		grid-template-columns: minmax(0, 380fr) minmax(0, 500fr) minmax(0, 300fr);
+		gap: 48px;
+		align-items: center;
+		padding-block: 36px;
+		border-top: 2px solid var(--green);
+	}
+
+	img {
+		width: 100%;
+		height: 300px;
+		border-radius: 24px;
+		object-fit: cover;
+		object-position: center 25%;
+	}
+
+	h3 {
+		font-size: 32px;
+	}
+
+	.about p {
+		margin-block: 12px 0;
+	}
+
+	.about .price {
+		margin-block: 16px 24px;
+		color: var(--green);
+		font-size: 20px;
+		font-weight: 700;
+		text-wrap: balance;
+	}
+
+	.list p {
+		font-weight: 700;
+	}
+
+	li {
+		padding-block: 10px;
+	}
+
+	li + li {
+		border-top: 1px solid #cfdcd5;
+	}
+
+	.more {
+		padding-top: 36px;
+		border-top: 2px solid var(--green);
+	}
+
+	.more a {
+		color: var(--green);
+		font-size: 20px;
+		font-weight: 700;
+		text-underline-offset: 5px;
+	}
+
+	@media (max-width: 1100px) {
+		article {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			gap: 24px 36px;
+		}
+
+		img {
+			grid-row: span 2;
+			height: 100%;
+		}
+	}
+
+	@media (max-width: 700px) {
+		article {
+			grid-template-columns: minmax(0, 1fr);
+			padding-block: 24px 36px;
+		}
+
+		img {
+			height: 240px;
+		}
+
+		h3 {
+			font-size: 28px;
+		}
+	}
+</style>

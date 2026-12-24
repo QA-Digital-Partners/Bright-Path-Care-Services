@@ -1,0 +1,187 @@
+---
+import { paymentTypes, steps } from '../../data/site';
+---
+
+<section class="band" id="how-it-works">
+	<div class="wrap">
+		<header>
+			<h2 class="headline">How It Works</h2>
+			<p>From the first call to ongoing support, we’re here to help guide you every step of the way.</p>
+		</header>
+		<div class="path">
+			{/* Runs past both ends of the page. It goes through the centre of each column, where the numbers sit. */}
+			<svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+				<path
+					d="M-600 90C-450 90 -300 110 -150 110S50 40 150 40S350 110 450 110S650 40 750 40S950 110 1050 110S1350 20 1500 20S1700 60 1800 60"
+					vector-effect="non-scaling-stroke"></path>
+			</svg>
+			<ol>
+				{
+					steps.map(({ title, text }) => (
+						<li>
+							<h3 class="subhead">{title}</h3>
+							<p>{text}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+		<div class="pay">
+			<h3 class="subhead">Ways to Pay</h3>
+			<ul>{paymentTypes.map((item) => <li>{item}</li>)}</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.band {
+		background: var(--green);
+		color: var(--white);
+	}
+
+	header {
+		max-width: 700px;
+		margin: 0 auto 32px;
+		text-align: center;
+	}
+
+	header p {
+		margin-top: 16px;
+		font-size: 20px;
+		text-wrap: balance;
+	}
+
+	.path {
+		position: relative;
+	}
+
+	svg {
+		position: absolute;
+		inset: 0 0 auto;
+		width: 100%;
+		height: 150px;
+		overflow: visible;
+		fill: none;
+		stroke: var(--yellow);
+		stroke-width: 14;
+	}
+
+	ol {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
+
+	ol li {
+		padding: 176px 16px 0;
+		counter-increment: step;
+		text-align: center;
+	}
+
+	/* 76px circle centred on the path: 40px down for odd steps, 110px for even ones */
+	ol li::before {
+		content: counter(step);
+		position: absolute;
+		top: 2px;
+		display: grid;
+		place-items: center;
+		width: 76px;
+		height: 76px;
+		margin-left: calc(12.5% - 54px);
+		border: 10px solid var(--yellow);
+		border-radius: 50%;
+		background: var(--white);
+		color: var(--green);
+		font: 400 30px/1 var(--font-brand);
+	}
+
+	ol li:nth-child(even)::before {
+		top: 72px;
+	}
+
+	ol p {
+		margin-top: 8px;
+	}
+
+	.pay {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 12px 48px;
+		margin-top: 72px;
+		padding: 28px 36px;
+		border-radius: 24px;
+		background: var(--green-deep);
+	}
+
+	.pay ul {
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px 32px;
+	}
+
+	@media (max-width: 900px) {
+		header {
+			margin-inline: 0;
+			text-align: left;
+		}
+
+		svg {
+			display: none;
+		}
+
+		ol {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		ol li {
+			position: relative;
+			min-height: 128px;
+			padding: 8px 0 32px 88px;
+			text-align: left;
+		}
+
+		ol li::before,
+		ol li:nth-child(even)::before {
+			top: 0;
+			left: 0;
+			width: 64px;
+			height: 64px;
+			margin: 0;
+			border-width: 8px;
+			font-size: 26px;
+		}
+
+		/* On small screens the path is straight and goes down through the numbers. */
+		ol li:not(:last-child)::after {
+			content: '';
+			position: absolute;
+			top: 60px;
+			bottom: -4px;
+			left: 27px;
+			width: 10px;
+			background: var(--yellow);
+		}
+
+		.pay {
+			display: block;
+			margin-top: 24px;
+			padding: 24px;
+		}
+
+		.pay ul {
+			display: block;
+			margin-top: 8px;
+		}
+
+		.pay li {
+			padding-block: 6px;
+		}
+	}
+</style>

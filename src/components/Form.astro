@@ -9,13 +9,15 @@ interface Props {
 	fields: Field[];
 	submit?: string;
 	outlined?: boolean;
+	/** Bigger labels and fields, two per row. Used by the redesign. */
+	roomy?: boolean;
 }
 
-const { id, label, fields, submit = 'Submit', outlined = false } = Astro.props;
+const { id, label, fields, submit = 'Submit', outlined = false, roomy = false } = Astro.props;
 const connected = Boolean(site.formEndpoint);
 ---
 
-<form id={id} aria-label={label} method="post" action={site.formEndpoint || undefined} data-connected={connected ? '' : undefined} class:list={{ outlined }}>
+<form id={id} aria-label={label} method="post" action={site.formEndpoint || undefined} data-connected={connected ? '' : undefined} class:list={{ outlined, roomy }}>
 	<input type="hidden" name="form" value={id} />
 	<input type="hidden" name="_subject" value={`${label} - ${site.name} website`} />
 	{/* Spam trap: people never see it, and Formspree drops any message that has it filled in. */}
@@ -124,7 +126,7 @@ const connected = Boolean(site.formEndpoint);
 	}
 
 	.required {
-		color: #e04562;
+		color: #a81534;
 	}
 
 	.field input,
@@ -226,7 +228,99 @@ const connected = Boolean(site.formEndpoint);
 		border-color: var(--green);
 	}
 
+	.roomy {
+		gap: 24px 20px;
+		font-family: var(--font-read);
+	}
+
+	.roomy .field {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		grid-column: span 2;
+	}
+
+	/* The last field before the first group of options fills its row. */
+	.roomy .field:has(+ fieldset) {
+		grid-column: 1 / -1;
+	}
+
+	.roomy .field label,
+	.roomy legend {
+		margin-bottom: 6px;
+		color: inherit;
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.roomy .field input,
+	.roomy select {
+		height: 52px;
+		padding-inline: 16px;
+		border: 2px solid #8fa79b;
+		border-radius: 12px;
+		background-color: var(--white);
+		color: var(--ink);
+		font: 400 17px/1.3 var(--font-read);
+	}
+
+	.roomy .field input::placeholder {
+		color: #5d6b64;
+	}
+
+	.roomy select {
+		padding-right: 40px;
+	}
+
+	.roomy .field input:focus,
+	.roomy select:focus {
+		border-color: var(--green);
+	}
+
+	.roomy fieldset {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 20px;
+	}
+
+	.roomy .radio {
+		min-height: 44px;
+		font-size: 17px;
+		line-height: 1.3;
+	}
+
+	.roomy .radio input {
+		width: 24px;
+		height: 24px;
+		border: 2px solid #8fa79b;
+		background: var(--white);
+	}
+
+	.roomy .radio input:checked {
+		border: 7px solid var(--green);
+	}
+
+	.roomy button {
+		min-height: 56px;
+		padding: 14px 36px;
+		border-radius: 30px;
+		font: 600 18px/1.3 var(--font-read);
+	}
+
+	.roomy button:hover {
+		background: var(--ink);
+	}
+
+	.roomy .notice {
+		color: var(--ink);
+		font-size: 17px;
+	}
+
 	@media (max-width: 767px) {
+		.roomy fieldset {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
 		form {
 			gap: 20px;
 		}

@@ -15,7 +15,8 @@ Sitio web construido con [Astro](https://astro.build). Requiere Node.js 22.23.4 
 
 - `src/pages/`: una página por archivo, con las mismas rutas que el sitio de WordPress.
 - `src/components/`: piezas reutilizables (cabecera, pie, formularios, galería, disponibilidad).
-- `src/styles/global.css`: colores, tipografías y espaciados de todo el sitio. Es el punto de partida para el rediseño.
+- `src/components/home/`: las secciones de la página de inicio, una por archivo.
+- `src/styles/global.css`: colores, tipografías y espaciados de todo el sitio, incluidos los del rediseño (inicio, cabecera y pie).
 - `src/data/site.ts`: teléfono, correo, dirección, menú, servicios y zonas de atención.
 - `src/data/housing.ts`: camas y vacantes de cada estado.
 - `src/data/forms.ts`: campos de los formularios.

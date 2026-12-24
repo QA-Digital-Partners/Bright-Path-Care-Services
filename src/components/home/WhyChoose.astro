@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/caregiver-senior-home.jpg';
+import { pricingPromises, reasons } from '../../data/site';
+---
+
+<section class="band" id="why-choose-us">
+	<div class="wrap">
+		<div>
+			<h2 class="headline">Why Choose Bright Path Care Services</h2>
+			<dl>
+				{
+					reasons.map(({ title, text }) => (
+						<div>
+							<dt class="subhead">{title}</dt>
+							<dd>{text}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+		<div class="side">
+			<Image src={photo} alt="A caregiver embracing a smiling senior woman in a wheelchair" widths={[480, 882]} sizes="(max-width: 900px) 100vw, 560px" />
+			<div class="pricing">
+				<h3 class="subhead">Transparent Pricing</h3>
+				<p>At Bright Path Care Services we:</p>
+				<ul>{pricingPromises.map((item) => <li>{item}</li>)}</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+		gap: 72px;
+	}
+
+	dl {
+		margin: 40px 0 0;
+	}
+
+	dl div {
+		padding-block: 22px;
+		border-top: 2px solid var(--green);
+	}
+
+	dt {
+		color: var(--green);
+	}
+
+	dd {
+		margin: 6px 0 0;
+	}
+
+	img {
+		width: 100%;
+		height: 430px;
+		border-radius: 24px;
+		object-fit: cover;
+		object-position: center 20%;
+	}
+
+	.pricing {
+		position: relative;
+		margin: -72px 0 0 48px;
+		padding: 32px;
+		border-radius: 24px;
+		background: var(--yellow);
+	}
+
+	.pricing p {
+		margin-block: 8px 12px;
+	}
+
+	li {
+		padding-left: 28px;
+		background: radial-gradient(circle at 8px 13px, transparent 3px, var(--green) 4px 8px, transparent 9px) no-repeat;
+	}
+
+	li + li {
+		margin-top: 8px;
+	}
+
+	@media (max-width: 900px) {
+		.wrap {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 40px;
+		}
+
+		img {
+			height: 380px;
+		}
+
+		.pricing {
+			margin-left: 20px;
+			padding: 24px;
+		}
+	}
+</style>

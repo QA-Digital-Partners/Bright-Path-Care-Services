@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo.jpeg';
+import logo from '../assets/brand/logo.svg';
 import { nav, site } from '../data/site';
 import Icon from './Icon.astro';
 
@@ -33,12 +32,11 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 						</li>
 					))
 				}
-				<li class="mobile-only"><a href="/blog/">Our Blogs</a></li>
+				<li><a href="/blog/">Our Blogs</a></li>
 			</ul>
 		</nav>
-		<a class="logo" href="/"><Image src={logo} alt={site.name} width={322} loading="eager" /></a>
-		<a class="blog" href="/blog/">Our Blogs</a>
-		<a class="call" href={site.phoneHref} aria-label={`Call ${site.phone}`}><Icon name="phone" size={24} /></a>
+		<a class="logo" href="/"><img src={logo.src} alt={site.name} width="374" height="334" /></a>
+		<a class="call" href={site.phoneHref} aria-label={`Call ${site.phone}`}><Icon name="phone" size={20} /><span>{site.phone}</span></a>
 	</div>
 </header>
 
@@ -54,23 +52,30 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		position: relative;
 		z-index: 10;
 		background: var(--white);
-		font: 500 16px/16px var(--font-ui);
-		box-shadow: 0 20px 10px -20px rgba(0, 0, 0, 0.5);
+		font: 600 17px/1.2 var(--font-read);
 	}
 
 	.container {
 		display: flex;
 		align-items: center;
-		min-height: 133px;
+		gap: 24px;
+		max-width: 1288px;
+		min-height: 132px;
+		padding-inline: 24px;
 	}
 
 	nav {
 		flex: 1;
 	}
 
+	.logo {
+		order: -1;
+		width: 128px;
+	}
+
 	.menu {
 		display: flex;
-		gap: 20px;
+		justify-content: flex-end;
 	}
 
 	.menu > li {
@@ -79,59 +84,61 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 
 	.menu a {
 		display: block;
-		padding: 10px 15px;
+		padding: 12px;
 		text-decoration: none;
 		white-space: nowrap;
 	}
 
 	.menu a:hover,
 	.menu a.active {
-		color: var(--orange);
+		color: var(--green);
+		text-decoration: underline;
+		text-decoration-color: var(--orange-bright);
+		text-decoration-thickness: 3px;
+		text-underline-offset: 8px;
 	}
 
 	.arrow {
 		display: inline-block;
-		width: 6px;
-		height: 6px;
-		margin: 0 0 3px 8px;
+		width: 7px;
+		height: 7px;
+		margin: 0 2px 3px 8px;
 		border: solid currentColor;
 		border-width: 0 2px 2px 0;
 		rotate: 45deg;
 	}
 
-	.logo {
-		width: 161px;
-		margin-right: 68px;
-	}
-
-	.blog {
-		padding: 12px 24px;
+	.call {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 52px;
+		padding: 12px 22px;
+		border-radius: 30px;
 		background: var(--green);
 		color: var(--white);
-		font-size: 15px;
 		text-decoration: none;
+		white-space: nowrap;
 	}
 
-	.blog:hover {
-		background: var(--orange);
+	.call:hover {
+		background: var(--ink);
 	}
 
-	button,
-	.call,
-	.mobile-only {
+	button {
 		display: none;
 	}
 
-	@media (min-width: 1025px) {
+	@media (min-width: 1161px) {
 		.submenu {
 			position: absolute;
 			top: 100%;
 			left: 0;
 			min-width: 100%;
-			padding-block: 8px;
+			padding: 10px;
+			border-radius: 16px;
 			background: var(--white);
-			box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.2);
-			font-size: 15px;
+			box-shadow: 0 10px 30px rgb(0 67 42 / 0.2);
 			visibility: hidden;
 			opacity: 0;
 			transition: opacity 0.2s, visibility 0.2s;
@@ -144,19 +151,18 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		}
 	}
 
-	@media (max-width: 1024px) {
+	@media (max-width: 1160px) {
 		.container {
 			justify-content: space-between;
-			min-height: 90px;
-			padding-inline: 36px;
+			min-height: 104px;
 		}
 
-		button,
-		.call {
+		button {
 			display: grid;
 			place-items: center;
-			width: 44px;
-			height: 44px;
+			order: 2;
+			width: 52px;
+			height: 52px;
 			padding: 0;
 			border: 0;
 			background: none;
@@ -165,27 +171,20 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		}
 
 		.logo {
-			width: 110px;
-			margin: 0;
-		}
-
-		.blog {
-			display: none;
-		}
-
-		.mobile-only {
-			display: block;
+			width: 100px;
+			margin-right: auto;
 		}
 
 		nav {
 			display: none;
 			position: absolute;
 			inset: 100% 0 auto;
-			max-height: calc(100vh - 90px);
+			max-height: calc(100vh - 104px);
 			overflow-y: auto;
-			padding-block: 10px;
+			padding-block: 8px 16px;
 			background: var(--white);
-			box-shadow: 0 15px 10px -13px rgba(0, 0, 0, 0.5);
+			box-shadow: 0 20px 30px rgb(0 67 42 / 0.2);
+			font-size: 19px;
 		}
 
 		button[aria-expanded='true'] + nav {
@@ -202,12 +201,25 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		}
 
 		.submenu a {
-			padding-left: 44px;
-			font-size: 15px;
+			padding-left: 48px;
+			font-weight: 500;
 		}
 
 		.arrow {
 			display: none;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.container {
+			gap: 8px;
+			padding-right: 12px;
+		}
+
+		.call {
+			gap: 8px;
+			padding-inline: 16px;
+			font-size: 16px;
 		}
 	}
 </style>

@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/friends-laughing.jpg';
+import { site } from '../../data/site';
+import Button from '../Button.astro';
+---
+
+<section class="band" id="get-started">
+	<div class="wrap">
+		<div>
+			<h2 class="headline">Need Support for Yourself or a Loved One?</h2>
+			<p>Contact our team today to learn how Bright Path Care Services can help.</p>
+			<div class="actions">
+				<Button href={site.phoneHref} large>Call Us Today</Button>
+				<Button href="/appointment/" variant="white" large>Schedule a Consultation</Button>
+			</div>
+		</div>
+		<Image class="ringed" src={photo} alt="Friends laughing together outdoors" widths={[600, 1000, 1600]} sizes="(max-width: 900px) 150vw, 900px" />
+	</div>
+</section>
+
+<style>
+	.band {
+		padding-block: 0;
+		background: var(--orange-bright);
+	}
+
+	.wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: 480px;
+		padding-block: 64px;
+	}
+
+	.wrap > div {
+		width: 52%;
+	}
+
+	p {
+		margin-block: 20px 32px;
+		text-wrap: balance;
+		font-size: 20px;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
+	}
+
+	.ringed {
+		--ring: var(--white);
+		position: absolute;
+		top: 72px;
+		left: 58%;
+		width: 600px;
+		max-width: none;
+		height: 600px;
+		object-position: 58% center;
+	}
+
+	@media (max-width: 900px) {
+		.wrap {
+			display: block;
+			padding-block: 56px 0;
+		}
+
+		.wrap > div {
+			width: auto;
+		}
+
+		.ringed {
+			position: static;
+			width: 100%;
+			height: auto;
+			margin: 64px auto -30%;
+			aspect-ratio: 1;
+			outline-width: 10px;
+			outline-offset: 10px;
+		}
+	}
+</style>

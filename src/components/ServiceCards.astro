@@ -1,27 +1,17 @@
 ---
-import { Image } from 'astro:assets';
 import { services } from '../data/site';
 import Button from './Button.astro';
 import CheckList from './CheckList.astro';
-
-interface Props {
-	/** Adds the photo and the price to each card. */
-	detailed?: boolean;
-}
-
-const { detailed = false } = Astro.props;
 ---
 
 <div class="grid-3">
 	{
-		services.map(({ title, text, listTitle, items, price, image, cta, href }) => (
-			<article class:list={['card', { detailed }]}>
-				{detailed && <Image src={image} alt="" widths={[480, 800]} sizes="(max-width: 767px) 100vw, 440px" />}
+		services.map(({ title, text, listTitle, items, cta, href }) => (
+			<article class="card">
 				<h3 class="title">{title}</h3>
 				<p>{text}</p>
 				<p>{listTitle}</p>
 				<CheckList items={items} />
-				{detailed && <p class="price">{price}</p>}
 				<Button href={href}>{cta}</Button>
 			</article>
 		))
@@ -35,37 +25,5 @@ const { detailed = false } = Astro.props;
 
 	article :global(ul) {
 		margin-block: 20px;
-	}
-
-	.detailed {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		overflow: hidden;
-		padding-top: 0;
-		border-radius: 20px;
-	}
-
-	.detailed img {
-		width: calc(100% + 60px);
-		max-width: none;
-		height: 230px;
-		margin: 0 -30px 25px;
-		object-fit: cover;
-		object-position: center 25%;
-	}
-
-	.price {
-		margin-block: auto 20px;
-		color: var(--green);
-		font-weight: 600;
-	}
-
-	@media (max-width: 767px) {
-		.detailed img {
-			width: calc(100% + 40px);
-			height: 200px;
-			margin: 0 -20px 20px;
-		}
 	}
 </style>
