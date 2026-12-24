@@ -7,125 +7,233 @@ import Button from '../Button.astro';
 <section class="band" id="services">
 	<div class="wrap">
 		<header>
-			<h2 class="headline">Our Services</h2>
-			<p>Care That Meets You Where You Are</p>
+			<div>
+				<h2 class="headline">Our Services</h2>
+				<p class="lead">Care That Meets You Where You Are</p>
+			</div>
+			<div>
+				<p>
+					At Bright Path Care Services, we believe in transparent, easy‑to‑understand pricing so you can choose the right services for your needs and
+					budget.
+				</p>
+				<Button href="/service-pricing/" pill>See full pricing</Button>
+			</div>
 		</header>
-		{
-			services.map(({ title, text, listTitle, items, price, image, cta, href }) => (
-				<article>
-					<Image src={image} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 400px" />
-					<div class="about">
-						<h3 class="subhead">{title}</h3>
+		<div class="cards">
+			{
+				services.map(({ title, text, listTitle, items, prices, image, cta, href }) => (
+					<article>
+						<ul class="prices">{prices.map((price) => <li>{price}</li>)}</ul>
+						<h3>{title}</h3>
 						<p>{text}</p>
-						<p class="price">{price}</p>
-						<Button href={href} large>{cta}</Button>
-					</div>
-					<div class="list">
-						<p>{listTitle}</p>
-						<ul>{items.map((item) => <li>{item}</li>)}</ul>
-					</div>
-				</article>
-			))
-		}
-		<p class="more"><a href="/service-pricing/">See full pricing</a></p>
+						<div class="list">
+							<p>{listTitle}</p>
+							<ul>{items.map((item) => <li>{item}</li>)}</ul>
+						</div>
+						<div class="photo">
+							<Image src={image} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 400px" />
+							<a href={href} aria-label={`${cta}: ${title}`}>
+								{cta}
+								<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff" /><path d="M8 13h10m-4-4 4 4-4 4" fill="none" stroke="#2b2b2b" stroke-width="1.8" /></svg>
+							</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
 	</div>
 </section>
 
 <style>
 	header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 8px 40px;
-		margin-bottom: 44px;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px 48px;
+		align-items: center;
+		margin-bottom: 48px;
 	}
 
-	header p {
-		font-size: 22px;
+	.lead {
+		margin-top: 12px;
+		font-weight: 600;
+	}
+
+	header div + div p {
+		max-width: 520px;
+		margin-bottom: 20px;
+	}
+
+	/* Every card shares the same rows, so titles, lists and photos line up. */
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-rows: repeat(4, auto) 340px;
+		gap: 0 20px;
 	}
 
 	article {
+		--accent: var(--orange-line);
+		position: relative;
+		overflow: clip;
 		display: grid;
-		grid-template-columns: minmax(0, 380fr) minmax(0, 500fr) minmax(0, 300fr);
-		gap: 48px;
-		align-items: center;
-		padding-block: 36px;
-		border-top: 2px solid var(--green);
+		grid-row: span 5;
+		grid-template-rows: subgrid;
+		padding-top: 24px;
+		border-radius: 12px;
+		background: var(--peach);
+	}
+
+	article:first-child {
+		--accent: var(--green);
+		background: #dcefe3;
+	}
+
+	article > :not(.photo) {
+		margin-inline: 24px;
+	}
+
+	/* Ring in the corner */
+	article::before {
+		content: '';
+		position: absolute;
+		top: 24px;
+		right: 24px;
+		width: 24px;
+		height: 24px;
+		border: 7px solid var(--accent);
+		border-radius: 50%;
+	}
+
+	.prices {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-content: start;
+		padding-right: 36px;
+	}
+
+	.prices li {
+		padding: 0 12px;
+		border-radius: 13px;
+		background: var(--white);
+		font: 700 13px/26px var(--font-title);
+	}
+
+	h3 {
+		margin-top: 20px;
+		font: 600 28px/1.2 var(--font-title);
+		text-wrap: balance;
+	}
+
+	article > p {
+		margin-top: 10px;
+		font-size: 15px;
+		line-height: 1.55;
+	}
+
+	.list {
+		margin-block: 18px 24px;
+		font-size: 15px;
+		line-height: 1.45;
+	}
+
+	.list p {
+		font-weight: 600;
+	}
+
+	.list ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px 16px;
+		margin-top: 10px;
+	}
+
+	.list li {
+		position: relative;
+		padding-left: 18px;
+	}
+
+	.list li::before {
+		content: '';
+		position: absolute;
+		top: 6px;
+		left: 0;
+		width: 10px;
+		height: 10px;
+		border: 3px solid var(--accent);
+		border-radius: 50%;
 	}
 
 	img {
+		display: block;
 		width: 100%;
-		height: 300px;
-		border-radius: 24px;
+		height: 100%;
+		border-radius: 12px;
 		object-fit: cover;
 		object-position: center 25%;
 	}
 
-	h3 {
-		font-size: 32px;
+	a {
+		position: absolute;
+		bottom: 20px;
+		left: 24px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 158px;
+		height: 26px;
+		padding-left: 16px;
+		border-radius: 13px;
+		background: rgb(43 43 43 / 0.75);
+		color: var(--white);
+		font: 600 14px/1 var(--font-title);
+		text-decoration: none;
 	}
 
-	.about p {
-		margin-block: 12px 0;
+	/* The whole card is the link. */
+	a::after {
+		content: '';
+		position: absolute;
+		inset: -2000px -1000px -20px -24px;
 	}
 
-	.about .price {
-		margin-block: 16px 24px;
-		color: var(--green);
-		font-size: 20px;
-		font-weight: 700;
-		text-wrap: balance;
+	article:hover a {
+		background: var(--green);
 	}
 
-	.list p {
-		font-weight: 700;
-	}
-
-	li {
-		padding-block: 10px;
-	}
-
-	li + li {
-		border-top: 1px solid #cfdcd5;
-	}
-
-	.more {
-		padding-top: 36px;
-		border-top: 2px solid var(--green);
-	}
-
-	.more a {
-		color: var(--green);
-		font-size: 20px;
-		font-weight: 700;
-		text-underline-offset: 5px;
-	}
-
-	@media (max-width: 1100px) {
-		article {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			gap: 24px 36px;
+	@media (max-width: 1000px) {
+		.cards {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
+			gap: 20px;
 		}
 
-		img {
-			grid-row: span 2;
-			height: 100%;
+		article {
+			display: block;
+			grid-row: auto;
+		}
+
+		.photo {
+			height: 300px;
 		}
 	}
 
 	@media (max-width: 700px) {
-		article {
+		header {
 			grid-template-columns: minmax(0, 1fr);
-			padding-block: 24px 36px;
-		}
-
-		img {
-			height: 240px;
+			margin-bottom: 32px;
 		}
 
 		h3 {
-			font-size: 28px;
+			font-size: 25px;
+		}
+
+		article > :not(.photo) {
+			margin-inline: 20px;
+		}
+
+		.photo {
+			height: 260px;
 		}
 	}
 </style>

@@ -2,10 +2,10 @@
 :root {
 	--green: #006837;
 	--orange: #ffa572;
-	--yellow: #ffd54f;
 	--green-deep: #00432a;
 	--orange-bright: #f99253;
-	--peach: #fff0e6;
+	--peach: #ffeddd;
+	--line: #a3a099;
 	--cream: #f9f6ee;
 	--soft-ink: #2b2b2b;
 	--orange-line: #ffa553;
@@ -25,13 +25,9 @@
 	--font-text: 'Raleway Variable', sans-serif;
 	--font-form: 'Inter Variable', sans-serif;
 
-	/* Redesign: the home page, the header and the footer. The logo is set in Vidaloka too. */
-	--font-brand: 'Vidaloka', 'Playfair Display Variable', serif;
-	--font-read: 'Figtree Variable', sans-serif;
-
-	/* Header and home banner */
+	/* Redesign: home page, header and footer */
 	--font-title: 'Nunito Sans Variable', sans-serif;
-	--font-text: 'Inter Variable', sans-serif;
+	--font-copy: 'Inter Variable', sans-serif;
 
 	/* 1360px of content plus the gutters */
 	--container: 1288px;
@@ -171,8 +167,9 @@ a {
 	/* Keeps the negative margins of cropped photos inside the band. */
 	display: flow-root;
 	overflow: clip;
-	padding-block: clamp(64px, 8vw, 112px);
-	font: 400 18px/1.55 var(--font-read);
+	padding-block: clamp(56px, 6.5vw, 88px);
+	color: var(--soft-ink);
+	font: 400 17px/1.65 var(--font-copy);
 }
 
 .band p {
@@ -187,20 +184,13 @@ a {
 }
 
 .headline {
-	font: 400 clamp(36px, 4.2vw, 56px) / 1.08 var(--font-brand);
+	font: 400 clamp(32px, 3.25vw, 44px) / 1.15 var(--font-title);
+	letter-spacing: -0.01em;
 	text-wrap: balance;
 }
 
 .subhead {
-	font: 400 26px/1.2 var(--font-brand);
-}
-
-/* Photo inside a ring, like the heads of the figures in the logo */
-.ringed {
-	border-radius: 50%;
-	outline: 14px solid var(--ring, var(--yellow));
-	outline-offset: 18px;
-	object-fit: cover;
+	font: 600 22px/1.3 var(--font-title);
 }
 
 @media (max-width: 1024px) {

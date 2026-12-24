@@ -52,7 +52,7 @@ export interface Service {
 	listTitle: string;
 	items: string[];
 	/** Short version of the rates on the Service Pricing page. */
-	price: string;
+	prices: string[];
 	image: ImageMetadata;
 	cta: string;
 	href: string;
@@ -64,7 +64,7 @@ export const services: Service[] = [
 		text: 'Personalized in-home support that helps individuals remain safe, comfortable, and independent.',
 		listTitle: 'Services include:',
 		items: ['Companion care', 'Personal care assistance', 'Light housekeeping', 'Respite care for family caregivers'],
-		price: '$30 – $60 per hour',
+		prices: ['$30 – $60 per hour'],
 		image: caregivers,
 		cta: 'Learn more',
 		href: '/home-care-services/',
@@ -74,7 +74,7 @@ export const services: Service[] = [
 		text: 'Safe, supportive housing designed for individuals who want independence while benefiting from community and supportive living environments.',
 		listTitle: 'Features include:',
 		items: ['Affordable shared housing', 'Structured supportive environment', 'Community living', 'Independence with guidance'],
-		price: 'Semi-private starting at $1,400. Private starting at $2,000',
+		prices: ['Semi-private starting at $1,400', 'Private starting at $2,000'],
 		image: sharedLiving,
 		cta: 'Learn more',
 		href: '/shared-independent-living/',
@@ -84,7 +84,7 @@ export const services: Service[] = [
 		text: 'A peer support hotline designed to provide understanding, encouragement, and compassionate listening from individuals with shared experiences.',
 		listTitle: 'Focus areas include:',
 		items: ['Emotional support', 'Peer connection', 'Encouragement and guidance', 'Non-clinical support'],
-		price: 'Plans from $79/month',
+		prices: ['Plans from $79/month'],
 		image: peerSupport,
 		cta: 'Join the Waitlist',
 		href: '/comfortline-coming-soon/',

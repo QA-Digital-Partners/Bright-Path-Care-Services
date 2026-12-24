@@ -36,7 +36,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			</ul>
 		</nav>
 		<a class="logo" href="/"><img src={logo.src} alt={site.name} width="374" height="334" /></a>
-		<a class="call" href={site.phoneHref} aria-label={`Call ${site.phone}`}><Icon name="phone" size={20} /><span>{site.phone}</span></a>
+		<a class="call" href={site.phoneHref} aria-label={`Call ${site.phone}`}><Icon name="phone" size={14} /><span>{site.phone}</span></a>
 	</div>
 </header>
 
@@ -122,18 +122,29 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 	}
 
 	.call {
+		position: relative;
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		min-height: 44px;
-		padding: 8px 22px;
+		justify-content: center;
+		gap: 8px;
+		width: 158px;
+		height: 26px;
 		border-radius: 30px;
 		background: var(--orange-bright);
 		color: var(--white);
+		font-size: 14px;
 		font-weight: 800;
+		line-height: 1;
 		text-decoration: none;
 		white-space: nowrap;
 	}
+
+	.call::after {
+		content: '';
+		position: absolute;
+		inset: -9px 0;
+	}
+
 
 	.call:hover {
 		background: var(--ink);
@@ -231,12 +242,6 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 		.container {
 			gap: 8px;
 			padding-right: 12px;
-		}
-
-		.call {
-			gap: 8px;
-			padding-inline: 16px;
-			font-size: 16px;
 		}
 	}
 </style>

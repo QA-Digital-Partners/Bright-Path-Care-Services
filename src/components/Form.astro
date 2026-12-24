@@ -230,7 +230,7 @@ const connected = Boolean(site.formEndpoint);
 
 	.roomy {
 		gap: 24px 20px;
-		font-family: var(--font-read);
+		font-family: var(--font-copy);
 	}
 
 	.roomy .field {
@@ -249,20 +249,20 @@ const connected = Boolean(site.formEndpoint);
 	.roomy legend {
 		margin-bottom: 6px;
 		color: inherit;
-		font-size: 16px;
+		font-size: 15px;
 		font-weight: 600;
 		line-height: 1.35;
 	}
 
 	.roomy .field input,
 	.roomy select {
-		height: 52px;
+		height: 48px;
 		padding-inline: 16px;
-		border: 2px solid #8fa79b;
+		border: 1px solid #8b8983;
 		border-radius: 12px;
 		background-color: var(--white);
 		color: var(--ink);
-		font: 400 17px/1.3 var(--font-read);
+		font: 400 16px/1.3 var(--font-copy);
 	}
 
 	.roomy .field input::placeholder {
@@ -285,14 +285,14 @@ const connected = Boolean(site.formEndpoint);
 
 	.roomy .radio {
 		min-height: 44px;
-		font-size: 17px;
+		font-size: 16px;
 		line-height: 1.3;
 	}
 
 	.roomy .radio input {
 		width: 24px;
 		height: 24px;
-		border: 2px solid #8fa79b;
+		border: 1px solid #8b8983;
 		background: var(--white);
 	}
 
@@ -301,10 +301,19 @@ const connected = Boolean(site.formEndpoint);
 	}
 
 	.roomy button {
-		min-height: 56px;
-		padding: 14px 36px;
+		position: relative;
+		width: 158px;
+		min-height: 26px;
+		height: 26px;
+		padding: 0;
 		border-radius: 30px;
-		font: 600 18px/1.3 var(--font-read);
+		font: 600 14px/1 var(--font-title);
+	}
+
+	.roomy button::after {
+		content: '';
+		position: absolute;
+		inset: -9px 0;
 	}
 
 	.roomy button:hover {

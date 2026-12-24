@@ -34,11 +34,6 @@ import { paymentTypes, steps } from '../../data/site';
 </section>
 
 <style>
-	.band {
-		background: var(--green);
-		color: var(--white);
-	}
-
 	header {
 		max-width: 700px;
 		margin: 0 auto 32px;
@@ -47,7 +42,6 @@ import { paymentTypes, steps } from '../../data/site';
 
 	header p {
 		margin-top: 16px;
-		font-size: 20px;
 		text-wrap: balance;
 	}
 
@@ -62,8 +56,8 @@ import { paymentTypes, steps } from '../../data/site';
 		height: 150px;
 		overflow: visible;
 		fill: none;
-		stroke: var(--yellow);
-		stroke-width: 14;
+		stroke: var(--orange-line);
+		stroke-width: 3;
 	}
 
 	ol {
@@ -92,11 +86,10 @@ import { paymentTypes, steps } from '../../data/site';
 		width: 76px;
 		height: 76px;
 		margin-left: calc(12.5% - 54px);
-		border: 10px solid var(--yellow);
+		border: 3px solid var(--orange-line);
 		border-radius: 50%;
-		background: var(--white);
-		color: var(--green);
-		font: 400 30px/1 var(--font-brand);
+		background: var(--peach);
+		font: 600 28px/1 var(--font-title);
 	}
 
 	ol li:nth-child(even)::before {
@@ -105,17 +98,20 @@ import { paymentTypes, steps } from '../../data/site';
 
 	ol p {
 		margin-top: 8px;
+		font-size: 16px;
+		line-height: 1.55;
 	}
 
 	.pay {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 12px 48px;
-		margin-top: 72px;
-		padding: 28px 36px;
-		border-radius: 24px;
-		background: var(--green-deep);
+		align-items: center;
+		gap: 12px 32px;
+		margin-top: 64px;
+		padding: 24px 32px;
+		border: 1px solid var(--orange-line);
+		border-radius: 12px;
+		background: var(--peach);
 	}
 
 	.pay ul {
@@ -123,7 +119,15 @@ import { paymentTypes, steps } from '../../data/site';
 		flex: 1;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 8px 32px;
+		gap: 8px 0;
+		font-size: 16px;
+	}
+
+	.pay li {
+		flex: auto;
+		padding-inline: 16px;
+		border-left: 1px solid var(--line);
+		text-align: center;
 	}
 
 	@media (max-width: 900px) {
@@ -154,7 +158,6 @@ import { paymentTypes, steps } from '../../data/site';
 			width: 64px;
 			height: 64px;
 			margin: 0;
-			border-width: 8px;
 			font-size: 26px;
 		}
 
@@ -164,9 +167,9 @@ import { paymentTypes, steps } from '../../data/site';
 			position: absolute;
 			top: 60px;
 			bottom: -4px;
-			left: 27px;
-			width: 10px;
-			background: var(--yellow);
+			left: 31px;
+			width: 3px;
+			background: var(--orange-line);
 		}
 
 		.pay {
@@ -181,7 +184,9 @@ import { paymentTypes, steps } from '../../data/site';
 		}
 
 		.pay li {
-			padding-block: 6px;
+			padding: 6px 0;
+			border: 0;
+			text-align: left;
 		}
 	}
 </style>
