@@ -49,6 +49,8 @@ export const nav: { label: string; href: string; children?: { label: string; hre
 export interface Service {
 	title: string;
 	text: string;
+	/** Start of `text`, shown alone while the card on the home page is closed. */
+	teaser: string;
 	listTitle: string;
 	items: string[];
 	/** Short version of the rates on the Service Pricing page; "+" stands for "starting at". */
@@ -62,6 +64,7 @@ export const services: Service[] = [
 	{
 		title: 'Non-Medical Home Care',
 		text: 'Personalized in-home support that helps individuals remain safe, comfortable, and independent.',
+		teaser: 'Personalized in-home support that helps individuals remain safe, comfortable, and independent',
 		listTitle: 'Services include:',
 		items: ['Companion care', 'Personal care assistance', 'Light housekeeping', 'Respite care for family caregivers'],
 		prices: ['$30 – $60 per hour'],
@@ -72,6 +75,7 @@ export const services: Service[] = [
 	{
 		title: 'Shared Independent Living Housing',
 		text: 'Safe, supportive housing designed for individuals who want independence while benefiting from community and supportive living environments.',
+		teaser: 'Safe, supportive housing designed for individuals who want independence',
 		listTitle: 'Features include:',
 		items: ['Affordable shared housing', 'Structured supportive environment', 'Community living', 'Independence with guidance'],
 		prices: ['Semi-private $1,400+', 'Private $2,000+'],
@@ -82,6 +86,7 @@ export const services: Service[] = [
 	{
 		title: 'ComfortLine (Coming Soon)',
 		text: 'A peer support hotline designed to provide understanding, encouragement, and compassionate listening from individuals with shared experiences.',
+		teaser: 'A peer support hotline designed to provide understanding, encouragement, and compassionate listening',
 		listTitle: 'Focus areas include:',
 		items: ['Emotional support', 'Peer connection', 'Encouragement and guidance', 'Non-clinical support'],
 		prices: ['From $79/month'],

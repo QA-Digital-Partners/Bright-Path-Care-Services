@@ -24,13 +24,13 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 		</header>
 		<div class="cards">
 			{
-				services.map(({ title, text, listTitle, items, prices, image, cta, href }) => (
+				services.map(({ title, text, teaser, listTitle, items, prices, image, cta, href }) => (
 					<article>
 						<div class="body">
 							<h3>{title}</h3>
-							{/* Closed cards end in "…" to show there is more to read. */}
+							{/* Closed cards show the teaser and "…"; the rest stays available to screen readers. */}
 							<p class="summary">
-								{text.slice(0, -1)}<span class="stop">.</span><span class="more" aria-hidden="true">…</span>
+								{teaser}<span class="more" aria-hidden="true">…</span><span class="rest">{text.slice(teaser.length)}</span>
 							</p>
 							<div class="list">
 								<div>
@@ -77,7 +77,7 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	.cards {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 20px;
+		gap: 60px;
 	}
 
 	/* The photo takes the height the text leaves free. */
@@ -86,8 +86,8 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 		overflow: clip;
 		display: flex;
 		flex-direction: column;
-		min-height: 720px;
-		border-radius: 24px;
+		min-height: 700px;
+		border-radius: 20px;
 		background: var(--peach);
 		--title: #844f2f;
 		--pill: var(--orange-bright);
@@ -102,20 +102,21 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	.body {
 		display: flex;
 		flex-direction: column;
-		padding: 40px 32px 28px;
+		padding: 36px 32px 36px;
 	}
 
 	h3 {
 		color: var(--title);
-		font: 800 clamp(28px, 2.5vw, 34px) / 1.15 var(--font-title);
+		font: 800 clamp(28px, 2.7vw, 36px) / 1.15 var(--font-title);
 		text-wrap: balance;
 	}
 
 	.summary {
-		margin-top: 14px;
-		font-size: 16px;
-		letter-spacing: -0.01em;
-		line-height: 1.6;
+		margin-top: 12px;
+		font-size: 15px;
+		letter-spacing: 0.02em;
+		line-height: 1.65;
+		text-wrap: wrap;
 	}
 
 	.more {
@@ -125,7 +126,8 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	.list {
 		display: grid;
 		grid-template-rows: 1fr;
-		font-size: 16px;
+		font-size: 15px;
+		letter-spacing: 0.02em;
 		line-height: 1.6;
 	}
 
@@ -156,8 +158,9 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	}
 
 	.prices {
-		display: grid;
-		gap: 6px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 8px;
 		margin-top: auto;
 		padding-top: 18px;
 	}
@@ -165,6 +168,10 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	/* The growing sides center the pill, or leave it on the left when open. */
 	.prices li {
 		display: flex;
+	}
+
+	.prices li:only-child {
+		flex: 1;
 	}
 
 	.prices li::before,
@@ -187,13 +194,20 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 		text-align: center;
 	}
 
+	/* Two prices share one row. */
+	.prices li:not(:only-child) span {
+		min-width: 148px;
+		padding-inline: 6px;
+		font-size: 13px;
+	}
+
 	.prices b {
 		font-weight: 900;
 	}
 
 	.photo {
 		position: relative;
-		flex: 1 0 200px;
+		flex: 1 0 150px;
 	}
 
 	img {
@@ -202,7 +216,7 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 		display: block;
 		width: 100%;
 		height: 100%;
-		border-radius: 24px;
+		border-radius: 20px;
 		object-fit: cover;
 		object-position: center 25%;
 	}
@@ -210,46 +224,52 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	/* With a mouse, cards stay closed until the cursor or the keyboard reaches them. */
 	@media (hover: hover) and (min-width: 1001px) {
 		.body {
-			min-height: 360px;
+			min-height: 364px;
 		}
 
-		.summary {
-			max-height: 13em;
+		/* Titles of two and three lines rest on the same line, so every summary starts level. */
+		h3 {
+			display: grid;
+			align-items: end;
+			min-height: 3.45em;
 		}
 
 		article:not(:hover, :focus-within) {
-			.summary {
-				display: -webkit-box;
-				overflow: hidden;
-				max-height: 4.8em;
-				-webkit-box-orient: vertical;
-				-webkit-line-clamp: 3;
-				line-clamp: 3;
-			}
-
-			.stop {
-				display: none;
-			}
-
 			.more {
 				display: inline;
+			}
+
+			.rest {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
 			}
 
 			.list {
 				grid-template-rows: 0fr;
 			}
 
+			.prices {
+				justify-content: center;
+			}
+
 			.prices li::before {
 				flex-grow: 1;
+			}
+
+			a {
+				opacity: 0;
 			}
 		}
 
 		@media (prefers-reduced-motion: no-preference) {
-			.summary,
 			.list,
-			.prices li::before {
+			.prices li::before,
+			a {
 				transition: 0.35s ease;
-				transition-property: max-height, grid-template-rows, flex-grow;
+				transition-property: grid-template-rows, flex-grow, opacity;
 			}
 		}
 	}
@@ -282,15 +302,24 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 		background: var(--green);
 	}
 
-	@media (max-width: 1180px) {
+	@media (max-width: 1279px) {
+		.cards {
+			gap: 24px;
+		}
+
 		article {
-			min-height: 770px;
+			min-height: 740px;
+		}
+
+		.body {
+			padding-inline: 24px;
 		}
 	}
 
 	@media (max-width: 1000px) {
 		.cards {
 			grid-template-columns: minmax(0, 1fr);
+			gap: 20px;
 		}
 
 		article {
