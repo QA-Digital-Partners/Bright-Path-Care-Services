@@ -39,7 +39,7 @@ const values = [
 				</p>
 				<div class="actions">
 					<Button href="#contact" variant="bright" pill>Get Care Today</Button>
-					<Button href="#services" variant="bright" pill>Our Services</Button>
+					<Button href="#services" variant="bright-green" pill>Our Services</Button>
 				</div>
 			</div>
 			<ul aria-label="Our values">
@@ -196,33 +196,20 @@ const values = [
 		display: block;
 		margin-inline: auto;
 		color: var(--green);
-		transition: color 0.3s, filter 0.3s;
+		transition: color 0.3s;
 	}
 
 	h2 {
-		display: grid;
-		place-items: center;
-		max-width: 158px;
-		height: 26px;
-		margin: 16px auto 12px;
-		border: 1px solid var(--green);
-		border-radius: 20px;
-		background: #dcefe3;
+		margin: 12px 0 8px;
 		color: var(--green);
-		font: 600 15px/1 var(--font-title);
-		transition: background 0.3s, box-shadow 0.3s;
+		font: 700 19px/1.3 var(--font-title);
+		transition: color 0.3s;
 	}
 
-	/* The icon and its label light up together. */
+	/* The icon and its title turn orange together. */
 	@media (hover: hover) {
-		li:hover svg {
-			color: var(--green-lit);
-			filter: drop-shadow(0 0 5px rgb(0 160 85 / 0.55));
-		}
-
-		li:hover h2 {
-			background: #ecfaf1;
-			box-shadow: 0 0 14px 1px rgb(0 160 85 / 0.45);
+		li:hover :is(svg, h2) {
+			color: var(--orange-bright);
 		}
 	}
 
