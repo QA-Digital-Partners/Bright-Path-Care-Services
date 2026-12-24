@@ -24,15 +24,15 @@ const { label, title, accent } = Astro.props;
 		display: flex;
 		align-items: center;
 		gap: 14px;
-		font-size: clamp(20px, 1.8vw, 25px);
+		font-size: clamp(18px, 1.8vw, 25px);
 		font-weight: 500;
 		line-height: 1.3;
-		white-space: nowrap;
 	}
 
 	.label::after {
 		content: '';
-		flex: 0 1 270px;
+		flex: 1 1 0;
+		max-width: 270px;
 		height: 1px;
 		background: currentColor;
 		opacity: 0.6;
