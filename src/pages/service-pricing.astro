@@ -1,6 +1,7 @@
 ---
 import CheckList from '../components/CheckList.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { paymentTypes, pricingPromises } from '../data/site';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -82,20 +83,13 @@ import Layout from '../layouts/Layout.astro';
 		<section class="card">
 			<h3 class="title">Ways to Pay</h3>
 			<p>Bright Path Care Services accepts multiple payment types. Depending on your situation, care may be funded through:</p>
-			<CheckList items={['Private pay', 'Long‑term care insurance', 'Veterans Aid & Attendance benefits', 'Other financial resources or plans']} />
+			<CheckList items={paymentTypes} />
 			<p>Contact our care team to discuss payment options and what may work best for you.</p>
 		</section>
 		<section class="card">
 			<h3 class="title">Why Transparent Pricing Matters?</h3>
 			<p>At Bright Path Care Services we:</p>
-			<CheckList
-				items={[
-					'Provide upfront pricing — no hidden fees',
-					'Offer flexible care options that grow with your needs',
-					'Tailor services based on your goals and budget',
-					'Support you through scheduling, billing, and care coordination',
-				]}
-			/>
+			<CheckList items={pricingPromises} />
 			<p>Our goal is to help you choose the right care confidently.</p>
 		</section>
 	</div>

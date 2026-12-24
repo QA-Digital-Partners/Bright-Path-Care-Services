@@ -1,3 +1,8 @@
+import type { ImageMetadata } from 'astro';
+import caregivers from '../assets/photos/caregivers.jpg';
+import peerSupport from '../assets/photos/peer-support.jpg';
+import sharedLiving from '../assets/photos/shared-living.png';
+
 export const site = {
 	name: 'Bright Path Care Services',
 	tagline:
@@ -40,12 +45,26 @@ export const nav: { label: string; href: string; children?: { label: string; hre
 	{ label: 'Contact', href: '/contact/' },
 ];
 
-export const services = [
+export interface Service {
+	title: string;
+	text: string;
+	listTitle: string;
+	items: string[];
+	/** Short version of the rates on the Service Pricing page. */
+	price: string;
+	image: ImageMetadata;
+	cta: string;
+	href: string;
+}
+
+export const services: Service[] = [
 	{
 		title: 'Non-Medical Home Care',
 		text: 'Personalized in-home support that helps individuals remain safe, comfortable, and independent.',
 		listTitle: 'Services include:',
 		items: ['Companion care', 'Personal care assistance', 'Light housekeeping', 'Respite care for family caregivers'],
+		price: '$30 – $60 per hour',
+		image: caregivers,
 		cta: 'Learn more',
 		href: '/home-care-services/',
 	},
@@ -54,6 +73,8 @@ export const services = [
 		text: 'Safe, supportive housing designed for individuals who want independence while benefiting from community and supportive living environments.',
 		listTitle: 'Features include:',
 		items: ['Affordable shared housing', 'Structured supportive environment', 'Community living', 'Independence with guidance'],
+		price: 'Semi-private starting at $1,400. Private starting at $2,000',
+		image: sharedLiving,
 		cta: 'Learn more',
 		href: '/shared-independent-living/',
 	},
@@ -62,6 +83,8 @@ export const services = [
 		text: 'A peer support hotline designed to provide understanding, encouragement, and compassionate listening from individuals with shared experiences.',
 		listTitle: 'Focus areas include:',
 		items: ['Emotional support', 'Peer connection', 'Encouragement and guidance', 'Non-clinical support'],
+		price: 'Plans from $79/month',
+		image: peerSupport,
 		cta: 'Join the Waitlist',
 		href: '/comfortline-coming-soon/',
 	},
@@ -73,4 +96,27 @@ export const serviceAreas = [
 		places: ['Fairfax County', 'Arlington County', 'Loudoun County', 'Prince William County', 'City of Manassas', 'City of Alexandria'],
 	},
 	{ region: 'Missouri', places: ['Jackson County', 'Clay County', 'Cass County'] },
+];
+
+export const reasons = [
+	{ title: 'Compassionate Care', text: 'We treat every individual with dignity, respect, and kindness.' },
+	{ title: 'Personalized Support', text: 'Every care plan is tailored to meet individual needs.' },
+	{ title: 'Safe & Supportive Environments', text: 'Whether at home or in shared living, safety and comfort come first.' },
+	{ title: 'Community Focused', text: 'We believe connection and belonging are essential to well-being.' },
+];
+
+export const steps = [
+	{ title: 'Reach Out', text: 'Call, email, or fill out our form. Tell us who needs care and what kind of support you are looking for.' },
+	{ title: 'Schedule a Consultation', text: 'We talk through your needs, goals, and budget, and answer your questions.' },
+	{ title: 'Get Your Care Plan', text: 'You receive a personalized care plan with exact, upfront pricing and no hidden fees.' },
+	{ title: 'Start Your Support', text: 'We help with scheduling, billing, and care coordination, with flexible options that grow with your needs.' },
+];
+
+export const paymentTypes = ['Private pay', 'Long‑term care insurance', 'Veterans Aid & Attendance benefits', 'Other financial resources or plans'];
+
+export const pricingPromises = [
+	'Provide upfront pricing — no hidden fees',
+	'Offer flexible care options that grow with your needs',
+	'Tailor services based on your goals and budget',
+	'Support you through scheduling, billing, and care coordination',
 ];

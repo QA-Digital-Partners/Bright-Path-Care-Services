@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import conversation from '../assets/photos/caregiver-conversation.jpg';
+import seniorHome from '../assets/photos/caregiver-senior-home.jpg';
 import gardening from '../assets/photos/community-gardening.jpg';
 import pattern from '../assets/photos/pattern.avif';
 import hands from '../assets/photos/supporting-hands.jpg';
@@ -14,7 +15,7 @@ import CheckList from '../components/CheckList.astro';
 import ContactSection from '../components/ContactSection.astro';
 import HomeHero from '../components/HomeHero.astro';
 import ServiceCards from '../components/ServiceCards.astro';
-import { site } from '../data/site';
+import { paymentTypes, pricingPromises, reasons, site, steps } from '../data/site';
 import Layout from '../layouts/Layout.astro';
 
 const values = [
@@ -40,24 +41,34 @@ const values = [
 		}
 	</section>
 
-	<section class="mission" style={`--pattern: url(${pattern.src})`}>
+	<section class="container services" id="services">
+		<h2 class="title-display">Our Services</h2>
+		<p class="lead">Care That Meets You Where You Are</p>
+		<ServiceCards detailed />
+		<p class="more">
+			<Button href="/service-pricing/" variant="orange">See full pricing</Button>
+		</p>
+	</section>
+
+	<section class="about" id="about" style={`--pattern: url(${pattern.src})`}>
 		<div class="container">
 			<div class="statements">
-				<h2 class="title">Our Mission</h2>
-				<p class="text">
+				<h2 class="title-display">About Us</h2>
+				<h3 class="title">Our Mission</h3>
+				<p>
 					At Bright Path Care Services, our mission is to provide compassionate support services that empower individuals to live with dignity,
 					independence, and connection.
 				</p>
-				<h2 class="title">Our Vision</h2>
-				<p class="vision">
+				<h3 class="title">Our Vision</h3>
+				<p>
 					We envision communities where individuals receive the support they need to thrive while maintaining independence and personal choice.
 				</p>
 				<Button href="/about-us/">Learn more</Button>
 			</div>
 			<Image class="photo" src={conversation} alt="A caregiver talking with a client on a sofa" widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 501px" />
 			<div class="serve">
-				<BackgroundImage src={hands} overlay="rgb(17 17 17 / 0.55)" sizes="(max-width: 767px) 100vw, 600px" />
-				<h2 class="title">Who We Serve</h2>
+				<BackgroundImage src={hands} overlay="rgb(17 17 17 / 0.6)" sizes="(max-width: 767px) 100vw, 600px" />
+				<h3 class="title">Who We Serve</h3>
 				<p>Bright Path Care Services proudly supports:</p>
 				<CheckList
 					items={[
@@ -72,25 +83,67 @@ const values = [
 		</div>
 	</section>
 
-	<section class="container services">
-		<h2>Care That Meets You Where You Are</h2>
-		<ServiceCards />
-	</section>
-
-	<section class="cta">
-		<BackgroundImage src={gardening} overlay="rgb(17 17 17 / 0.6)" />
-		<div class="container">
-			<h2>Need Support for Yourself or a Loved One?</h2>
-			<p>Contact our team today to learn how Bright Path Care Services can help.</p>
-			<p>Schedule a Consultation</p>
-			<Button href={site.phoneHref} variant="orange">Call Us Today</Button>
+	<section class="container how" id="how-it-works">
+		<h2 class="title-display">How It Works</h2>
+		<p class="lead">From the first call to ongoing support, we’re here to help guide you every step of the way.</p>
+		<ol class="grid-4">
+			{
+				steps.map(({ title, text }) => (
+					<li>
+						<h3 class="title">{title}</h3>
+						<p>{text}</p>
+					</li>
+				))
+			}
+		</ol>
+		<div class="panel green payments">
+			<h3 class="title">Ways to Pay</h3>
+			<CheckList items={paymentTypes} />
 		</div>
 	</section>
 
-	<ContactSection />
+	<section class="cta" id="get-started">
+		<BackgroundImage src={gardening} overlay="rgb(17 17 17 / 0.6)" />
+		<div class="container">
+			<h2 class="title-display">Need Support for Yourself or a Loved One?</h2>
+			<p>Contact our team today to learn how Bright Path Care Services can help.</p>
+			<div class="actions">
+				<Button href={site.phoneHref} variant="orange">Call Us Today</Button>
+				<Button href="/appointment/" variant="white">Schedule a Consultation</Button>
+			</div>
+		</div>
+	</section>
+
+	<section class="container why" id="why-choose-us">
+		<Image src={seniorHome} alt="A caregiver embracing a smiling senior woman in a wheelchair" widths={[480, 882]} sizes="(max-width: 767px) 100vw, 660px" />
+		<div>
+			<h2 class="title-display">Why Choose Bright Path Care Services</h2>
+			<div class="reasons">
+				{
+					reasons.map(({ title, text }) => (
+						<article>
+							<h3 class="title">{title}</h3>
+							<p>{text}</p>
+						</article>
+					))
+				}
+			</div>
+			<div class="panel orange">
+				<h3 class="title">Transparent Pricing</h3>
+				<p>At Bright Path Care Services we:</p>
+				<CheckList items={pricingPromises} color="var(--green)" />
+			</div>
+		</div>
+	</section>
+
+	<ContactSection heading="Contact Us!" id="contact" />
 </Layout>
 
 <style>
+	h2 {
+		text-wrap: balance;
+	}
+
 	.values {
 		position: relative;
 		margin-top: -26px;
@@ -113,45 +166,73 @@ const values = [
 		font: 700 20px/26px var(--font-display);
 	}
 
-	.values p,
-	.vision {
+	.values p {
 		font-family: var(--font-ui);
 		font-weight: 400;
 		line-height: 26.4px;
 	}
 
-	.mission {
-		margin-top: 56px;
-		padding-block: 120px 60px;
+	.services,
+	.how,
+	.why {
+		padding-block: 90px;
+	}
+
+	.services > h2,
+	.how > h2,
+	.lead,
+	.more {
+		text-align: center;
+	}
+
+	.lead {
+		max-width: 640px;
+		margin: 10px auto 45px;
+		font-size: 18px;
+		line-height: 28px;
+	}
+
+	.more {
+		margin-top: 35px;
+	}
+
+	.about {
+		padding-block: 90px;
 		background: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.9)), var(--pattern) center;
 	}
 
-	.mission .container {
+	.about .container {
 		display: grid;
-		grid-template-columns: 501fr 501fr 318fr;
+		grid-template-columns: 501fr 440fr 379fr;
 		gap: var(--gap);
-		align-items: stretch;
 	}
 
 	.statements {
-		padding-block: 10px;
+		padding-right: 20px;
+	}
+
+	.statements h3 {
+		margin-top: 25px;
 	}
 
 	.statements p {
-		margin: 10px 0 20px;
+		margin: 8px 0 20px;
 	}
 
 	.photo {
 		width: 100%;
 		height: 100%;
 		min-height: 390px;
+		border-radius: 20px;
 		object-fit: cover;
 	}
 
 	.serve {
 		position: relative;
 		isolation: isolate;
-		padding: 20px;
+		overflow: hidden;
+		padding: 30px;
+		border-radius: 20px;
 		color: var(--white);
 	}
 
@@ -160,51 +241,152 @@ const values = [
 		font-weight: 400;
 	}
 
-	.services {
-		padding-block: 75px 110px;
+	.serve :global(li + li) {
+		margin-top: 8px;
 	}
 
-	.services > h2 {
-		margin-bottom: 45px;
-		font-size: 25px;
-		font-weight: 500;
-		line-height: 26px;
-		text-align: center;
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
+
+	ol li {
+		position: relative;
+		counter-increment: step;
+	}
+
+	ol li::before {
+		content: counter(step);
+		display: grid;
+		place-items: center;
+		width: 60px;
+		height: 60px;
+		margin-bottom: 20px;
+		border-radius: 50%;
+		background: var(--green);
+		color: var(--white);
+		font: 700 26px/1 var(--font-display);
+	}
+
+	/* Line that joins one step with the next */
+	ol li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: 29px;
+		left: 75px;
+		right: -5px;
+		border-top: 2px dashed var(--orange);
+	}
+
+	ol h3 {
+		margin-bottom: 8px;
+	}
+
+	ol p {
+		padding-right: 15px;
+	}
+
+	.payments {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 40px;
+		margin-top: 50px;
+		padding-block: 22px;
+		border-radius: 20px;
+	}
+
+	.payments :global(ul) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 30px;
 	}
 
 	.cta {
 		position: relative;
 		isolation: isolate;
 		display: flex;
-		align-items: flex-end;
+		align-items: center;
 		min-height: 463px;
 		padding-block: 60px;
 		color: var(--white);
-	}
-
-	.cta h2 {
-		margin-bottom: 20px;
-		font-size: 32px;
-		font-weight: 600;
-		line-height: 1.3;
+		text-align: center;
 	}
 
 	.cta p {
-		margin-bottom: 10px;
+		margin: 15px 0 30px;
+		font-size: 18px;
 		font-weight: 400;
 	}
 
-	.cta p + p {
-		margin-bottom: 20px;
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 15px 20px;
+	}
+
+	.why {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 50px;
+	}
+
+	.why > img {
+		width: 100%;
+		height: 100%;
+		border-radius: 20px;
+		object-fit: cover;
+		object-position: center 20%;
+	}
+
+	.reasons {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 25px 30px;
+		margin-block: 30px;
+	}
+
+	.reasons h3 {
+		margin-bottom: 5px;
+		color: var(--green);
+	}
+
+	.why .panel {
+		border-radius: 20px;
+	}
+
+	.why .panel p {
+		margin-block: 8px 12px;
 	}
 
 	@media (max-width: 1024px) {
-		.mission .container {
+		.about .container {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
 		.statements {
 			grid-column: 1 / -1;
+			padding-right: 0;
+		}
+
+		.services :global(.grid-3),
+		.why {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.why > img {
+			height: 400px;
+		}
+
+		ol.grid-4 {
+			row-gap: 40px;
+		}
+
+		ol li:nth-child(2)::after {
+			display: none;
 		}
 	}
 
@@ -213,34 +395,79 @@ const values = [
 			margin-top: -45px;
 		}
 
-		.mission .container {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.statements {
-			order: 1;
-		}
-
-		.mission {
+		.services,
+		.about,
+		.how,
+		.why {
 			padding-block: 60px;
 		}
 
+		.lead {
+			margin-bottom: 30px;
+			font-size: 16px;
+			line-height: 25px;
+		}
+
+		.about .container,
+		.reasons {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
 		.photo {
-			min-height: 0;
 			height: 320px;
+			min-height: 0;
 		}
 
-		.services {
-			padding-block: 40px;
+		/* The steps stack, so the line runs down the left side. */
+		ol.grid-4 {
+			row-gap: 0;
 		}
 
-		.services > h2 {
-			margin-bottom: 20px;
-			text-align: left;
+		ol li {
+			padding: 0 0 30px 70px;
 		}
 
-		.cta h2 {
-			font-size: 25px;
+		ol li:last-child {
+			padding-bottom: 0;
+		}
+
+		ol li::before {
+			position: absolute;
+			left: 0;
+			width: 48px;
+			height: 48px;
+			font-size: 21px;
+		}
+
+		ol li:not(:last-child)::after,
+		ol li:nth-child(2)::after {
+			display: block;
+			top: 56px;
+			bottom: 8px;
+			left: 23px;
+			right: auto;
+			border: 0;
+			border-left: 2px dashed var(--orange);
+		}
+
+		ol p {
+			padding-right: 0;
+		}
+
+		.payments {
+			margin-top: 35px;
+		}
+
+		.payments :global(ul) {
+			display: block;
+		}
+
+		.why {
+			gap: 30px;
+		}
+
+		.why > img {
+			height: 300px;
 		}
 	}
 </style>

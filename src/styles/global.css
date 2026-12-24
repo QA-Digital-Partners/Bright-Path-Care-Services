@@ -31,6 +31,10 @@
 	box-sizing: border-box;
 }
 
+html {
+	scroll-behavior: smooth;
+}
+
 body {
 	margin: 0;
 	background: var(--white);
@@ -177,6 +181,7 @@ a {
 	*,
 	*::before,
 	*::after {
+		scroll-behavior: auto !important;
 		animation: none !important;
 		transition: none !important;
 	}

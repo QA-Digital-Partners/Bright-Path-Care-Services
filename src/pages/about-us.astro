@@ -3,14 +3,8 @@ import { Image } from 'astro:assets';
 import seniorHome from '../assets/photos/caregiver-senior-home.jpg';
 import wheelchair from '../assets/photos/wheelchair.avif';
 import PageHero from '../components/PageHero.astro';
+import { reasons } from '../data/site';
 import Layout from '../layouts/Layout.astro';
-
-const reasons = [
-	{ title: 'Compassionate Care', text: 'We treat every individual with dignity, respect, and kindness.' },
-	{ title: 'Personalized Support', text: 'Every care plan is tailored to meet individual needs.' },
-	{ title: 'Safe & Supportive Environments', text: 'Whether at home or in shared living, safety and comfort come first.' },
-	{ title: 'Community Focused', text: 'We believe connection and belonging are essential to well-being.' },
-];
 ---
 
 <Layout title="About Us">
