@@ -21,7 +21,8 @@ export const site = {
 	applyHousing: 'https://form.jotform.com/243313538439156',
 	applyJob: 'https://form.jotform.com/241279029140048',
 	/**
-	 * URL that receives every form on the site as a POST.
+	 * URL that receives every form on the site as a POST, for example a Formspree endpoint.
+	 * It has to accept requests from the browser (CORS) and answer with a 2xx status.
 	 * While it is empty, forms send nothing and ask the visitor to call or email instead.
 	 */
 	formEndpoint: '',
