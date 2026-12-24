@@ -4,8 +4,8 @@ import { services } from '../../data/site';
 import Button from '../Button.astro';
 import SectionTitle from './SectionTitle.astro';
 
-/** Captures "$79" or "$30 – $60", so the amount can be set in bold. */
-const amount = /(\$[\d,]+(?: – \$[\d,]+)?)/;
+/** Captures "$79", "$1,400+" or "$30 – $60", so the amount can be set in bold. */
+const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 ---
 
 <section class="band" id="services">
@@ -179,7 +179,7 @@ const amount = /(\$[\d,]+(?: – \$[\d,]+)?)/;
 
 	.prices span {
 		min-width: 158px;
-		padding: 0 16px;
+		padding: 0 9px;
 		border-radius: 13px;
 		background: var(--pill);
 		color: var(--white);

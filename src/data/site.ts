@@ -51,7 +51,7 @@ export interface Service {
 	text: string;
 	listTitle: string;
 	items: string[];
-	/** Short version of the rates on the Service Pricing page. */
+	/** Short version of the rates on the Service Pricing page; "+" stands for "starting at". */
 	prices: string[];
 	image: ImageMetadata;
 	cta: string;
@@ -74,7 +74,7 @@ export const services: Service[] = [
 		text: 'Safe, supportive housing designed for individuals who want independence while benefiting from community and supportive living environments.',
 		listTitle: 'Features include:',
 		items: ['Affordable shared housing', 'Structured supportive environment', 'Community living', 'Independence with guidance'],
-		prices: ['Semi-private starting at $1,400', 'Private starting at $2,000'],
+		prices: ['Semi-private $1,400+', 'Private $2,000+'],
 		image: sharedLiving,
 		cta: 'Learn more',
 		href: '/shared-independent-living/',
@@ -84,7 +84,7 @@ export const services: Service[] = [
 		text: 'A peer support hotline designed to provide understanding, encouragement, and compassionate listening from individuals with shared experiences.',
 		listTitle: 'Focus areas include:',
 		items: ['Emotional support', 'Peer connection', 'Encouragement and guidance', 'Non-clinical support'],
-		prices: ['Plans from $79/month'],
+		prices: ['From $79/month'],
 		image: peerSupport,
 		cta: 'Join the Waitlist',
 		href: '/comfortline-coming-soon/',
