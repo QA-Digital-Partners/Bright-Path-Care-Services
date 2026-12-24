@@ -4,8 +4,8 @@ import { services } from '../../data/site';
 import Button from '../Button.astro';
 import SectionTitle from './SectionTitle.astro';
 
-/** Captures "$79", "$1,400+" or "$30 – $60", so the amount can be set in bold. */
-const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
+/** Captures "$79", "$1,400+" or "$30-$60", so the amount can be set in bold. */
+const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 ---
 
 <section class="band" id="services">
@@ -63,12 +63,12 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 <style>
 	/* Same three columns as the cards: the text sits above the last one. */
 	header {
-		--gap: 60px;
+		--gap: 56px;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) calc((100% - 2 * var(--gap)) / 3);
 		column-gap: var(--gap);
 		align-items: start;
-		margin-bottom: 60px;
+		margin-bottom: 63px;
 	}
 
 	header div + div {
@@ -87,7 +87,7 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	.cards {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 60px;
+		gap: 56px;
 	}
 
 	/* The photo takes the height the text leaves free. */
@@ -96,7 +96,7 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 		overflow: clip;
 		display: flex;
 		flex-direction: column;
-		min-height: 700px;
+		min-height: 650px;
 		border-radius: 20px;
 		background: var(--peach);
 		--title: #844f2f;
@@ -112,17 +112,17 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	.body {
 		display: flex;
 		flex-direction: column;
-		padding: 36px 32px 36px;
+		padding: 44px 32px 28px;
 	}
 
 	h3 {
 		color: var(--title);
-		font: 800 clamp(28px, 2.7vw, 36px) / 1.15 var(--font-title);
+		font: 700 clamp(28px, 2.7vw, 36px) / 1.195 var(--font-title);
 		text-wrap: balance;
 	}
 
 	.summary {
-		margin-top: 12px;
+		margin-top: 16px;
 		font-size: 15px;
 		letter-spacing: 0.02em;
 		line-height: 1.65;
@@ -195,18 +195,18 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	}
 
 	.prices span {
-		min-width: 158px;
+		min-width: 168px;
 		padding: 0 9px;
-		border-radius: 13px;
+		border-radius: 10px;
 		background: var(--pill);
 		color: var(--white);
-		font: 600 14px/26px var(--font-title);
+		font: 600 14px/19px var(--font-title);
 		text-align: center;
 	}
 
 	/* Two prices share one row. */
 	.prices li:not(:only-child) span {
-		min-width: 148px;
+		min-width: 145px;
 		padding-inline: 6px;
 		font-size: 13px;
 	}
@@ -234,17 +234,21 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 	/* With a mouse, cards stay closed until the cursor or the keyboard reaches them. */
 	@media (hover: hover) and (min-width: 1001px) {
 		.body {
-			min-height: 364px;
+			min-height: 340px;
 		}
 
 		/* Titles of two and three lines rest on the same line, so every summary starts level. */
 		h3 {
 			display: grid;
 			align-items: end;
-			min-height: 3.45em;
+			min-height: calc(3 * 1.195em);
 		}
 
 		article:not(:hover, :focus-within) {
+			.body {
+				padding-bottom: 40px;
+			}
+
 			.more {
 				display: inline;
 			}
@@ -261,10 +265,6 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 				grid-template-rows: 0fr;
 			}
 
-			.prices {
-				justify-content: center;
-			}
-
 			.prices li::before {
 				flex-grow: 1;
 			}
@@ -275,11 +275,12 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 		}
 
 		@media (prefers-reduced-motion: no-preference) {
+			.body,
 			.list,
 			.prices li::before,
 			a {
 				transition: 0.35s ease;
-				transition-property: grid-template-rows, flex-grow, opacity;
+				transition-property: padding, grid-template-rows, flex-grow, opacity;
 			}
 		}
 	}
@@ -322,7 +323,7 @@ const amount = /(\$[\d,]+(?:\+| – \$[\d,]+)?)/;
 		}
 
 		article {
-			min-height: 740px;
+			min-height: 700px;
 		}
 
 		.body {
