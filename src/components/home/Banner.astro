@@ -1,11 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import photo from '../../assets/hero/caregiver-garden-room.webp';
+import door from '../../assets/hero/caregiver-at-the-door.webp';
+import room from '../../assets/hero/caregiver-garden-room.webp';
+import talk from '../../assets/hero/peer-support-talk.webp';
 import Community from '../../assets/values/community.svg';
 import Compassion from '../../assets/values/compassion.svg';
 import Integrity from '../../assets/values/integrity.svg';
 import Respect from '../../assets/values/respect.svg';
 import Button from '../Button.astro';
+
+/** Shared by the three photos of the banner. */
+const size = { widths: [640, 960, 1376], sizes: '(max-width: 700px) 150vw, 1240px', quality: 'high' };
 
 const values = [
 	{ title: 'Compassion', text: 'We care deeply about the individuals and families we serve.', Icon: Compassion },
@@ -21,15 +26,11 @@ const values = [
 			<h1>Compassionate Support. <b>Independent Living</b></h1>
 			<p>Non-medical home care and shared housing in Northern Virginia and Missouri</p>
 		</div>
-		<Image
-			src={photo}
-			alt="A caregiver holding hands with a smiling senior woman, seated by a window to a garden"
-			widths={[640, 960, 1376]}
-			sizes="(max-width: 700px) 150vw, 1240px"
-			quality="high"
-			loading="eager"
-			fetchpriority="high"
-		/>
+		<div class="photos">
+			<Image {...size} src={room} alt="A caregiver holding hands with a smiling senior woman, seated by a window to a garden" loading="eager" fetchpriority="high" />
+			<Image {...size} src={door} alt="A caregiver shaking hands with a senior woman at her front door" class="second" loading="eager" fetchpriority="low" />
+			<Image {...size} src={talk} alt="Two women talking on a sofa, one resting her hand on the other's" class="third" loading="eager" fetchpriority="low" />
+		</div>
 		<div class="intro">
 			<div>
 				<p>
@@ -55,6 +56,15 @@ const values = [
 		</div>
 	</div>
 </section>
+
+<script>
+	const photos = document.querySelector('.photos');
+	if (photos) {
+		Promise.all([...photos.querySelectorAll('img')].map((img) => img.decode()))
+			.then(() => photos.classList.add('ready'))
+			.catch(() => {}); // A photo failed to load: the first one stays.
+	}
+</script>
 
 <style>
 	.banner {
@@ -90,13 +100,59 @@ const values = [
 		text-wrap: balance;
 	}
 
-	.wrap > img {
-		width: 100%;
-		height: auto;
+	.photos {
+		position: relative;
+		overflow: clip;
 		aspect-ratio: 716 / 374;
 		border-radius: 12px;
+	}
+
+	.photos img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
 		object-fit: cover;
 		object-position: center 75%;
+	}
+
+	.photos .second,
+	.photos .third {
+		opacity: 0;
+	}
+
+	.photos .second {
+		object-position: center 59%;
+	}
+
+	.photos .third {
+		object-position: center 35%;
+	}
+
+	/*
+	 * A new photo every 2 seconds, with a 0.8 second fade. The first one stays underneath, so the
+	 * fades never let the background through. It starts once all of them have loaded (see script).
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		.photos.ready .second {
+			animation: second 6s 2s linear infinite;
+		}
+
+		.photos.ready .third {
+			animation: third 6s 2s linear infinite;
+		}
+	}
+
+	@keyframes second {
+		0% { opacity: 0; animation-timing-function: ease-in-out; }
+		13.33%, 46.66% { opacity: 1; }
+		46.67%, 100% { opacity: 0; }
+	}
+
+	@keyframes third {
+		0%, 33.33% { opacity: 0; animation-timing-function: ease-in-out; }
+		46.66%, 66.67% { opacity: 1; animation-timing-function: ease-in-out; }
+		80%, 100% { opacity: 0; }
 	}
 
 	.intro {
@@ -182,9 +238,20 @@ const values = [
 			margin-top: 12px;
 		}
 
-		.wrap > img {
+		.photos {
 			aspect-ratio: 1;
+		}
+
+		.photos img {
 			object-position: 82% center;
+		}
+
+		.photos .second {
+			object-position: 50% center;
+		}
+
+		.photos .third {
+			object-position: 34% center;
 		}
 
 		.intro {
