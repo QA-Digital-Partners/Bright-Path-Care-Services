@@ -8,11 +8,21 @@ interface Props {
 }
 
 const { label, title, accent } = Astro.props;
+
+/**
+ * Nunito Sans leaves some blank space before most letters, and it grows with the font size.
+ * Pulling each line back by its own share makes both lines start on the same edge.
+ */
+const pullBack = (line: string) => {
+	const letter = line[0].toUpperCase();
+	const space = 'CGOQSZ'.includes(letter) ? 0.047 : 'ATVWXYJ'.includes(letter) ? 0 : 0.066;
+	return `margin-left: ${-space}em`;
+};
 ---
 
 <h2>
-	<span class="label">{label}</span>{' '}
-	<span class="big">{title} <em>{accent}</em></span>
+	<span class="label" style={pullBack(label)}>{label}</span>{' '}
+	<span class="big" style={pullBack(title)}>{title} <em>{accent}</em></span>
 </h2>
 
 <style>
