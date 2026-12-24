@@ -2,14 +2,14 @@
 import { Image } from 'astro:assets';
 import { services } from '../../data/site';
 import Button from '../Button.astro';
+import SectionTitle from './SectionTitle.astro';
 ---
 
 <section class="band" id="services">
 	<div class="wrap">
 		<header>
 			<div>
-				<h2 class="headline">Our Services</h2>
-				<p class="lead">Care That Meets You Where You Are</p>
+				<SectionTitle label="Our Services" title="Care That Meets You" accent="Where You Are" />
 			</div>
 			<div>
 				<p>
@@ -51,11 +51,6 @@ import Button from '../Button.astro';
 		gap: 24px 48px;
 		align-items: center;
 		margin-bottom: 48px;
-	}
-
-	.lead {
-		margin-top: 12px;
-		font-weight: 600;
 	}
 
 	header div + div p {

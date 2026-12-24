@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import photo from '../../assets/photos/support-staff.jpg';
 import Button from '../Button.astro';
+import SectionTitle from './SectionTitle.astro';
 
 const serves = [
 	'Seniors aging in place',
@@ -16,7 +17,7 @@ const serves = [
 	<div class="wrap">
 		<div class="top">
 			<div>
-				<h2 class="headline">About Us</h2>
+				<SectionTitle label="About Us" title="Our" accent="Story" />
 				<h3>Our Mission</h3>
 				<p class="mission">
 					At Bright Path Care Services, our mission is to provide compassionate support services that empower individuals to live with dignity,

@@ -2,14 +2,14 @@
 import { intakeFields } from '../../data/forms';
 import { serviceAreas, site } from '../../data/site';
 import Form from '../Form.astro';
+import SectionTitle from './SectionTitle.astro';
 ---
 
 <section class="band" id="contact">
 	<div class="wrap">
 		<div>
-			<h2 class="headline">Contact Us!</h2>
-			<h3 class="subhead">Get in Touch</h3>
-			<p>Whether you’re looking for care services, housing support, or information about ComfortLine, our team is here to help.</p>
+			<SectionTitle label="Contact Us!" title="Get" accent="in Touch" />
+			<p class="lead">Whether you’re looking for care services, housing support, or information about ComfortLine, our team is here to help.</p>
 			<a class="phone" href={site.phoneHref}>{site.phone}</a>
 			<a href={`mailto:${site.email}`}>{site.email}</a>
 			<address>{site.address}</address>
@@ -42,6 +42,10 @@ import Form from '../Form.astro';
 			position: sticky;
 			top: 32px;
 		}
+	}
+
+	.lead {
+		margin-top: 20px;
 	}
 
 	h3 {

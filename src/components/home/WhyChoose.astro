@@ -2,12 +2,13 @@
 import { Image } from 'astro:assets';
 import photo from '../../assets/photos/caregiver-senior-home.jpg';
 import { pricingPromises, reasons } from '../../data/site';
+import SectionTitle from './SectionTitle.astro';
 ---
 
 <section class="band" id="why-choose-us">
 	<div class="wrap">
 		<div>
-			<h2 class="headline">Why Choose Bright Path Care Services</h2>
+			<SectionTitle label="Why Choose Us?" title="Customer" accent="Satisfaction" />
 			<dl>
 				{
 					reasons.map(({ title, text }) => (

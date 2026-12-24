@@ -1,11 +1,12 @@
 ---
 import { paymentTypes, steps } from '../../data/site';
+import SectionTitle from './SectionTitle.astro';
 ---
 
 <section class="band" id="how-it-works">
 	<div class="wrap">
 		<header>
-			<h2 class="headline">How It Works</h2>
+			<SectionTitle label="How It Works" title="Your Path" accent="to Support" />
 			<p>From the first call to ongoing support, we’re here to help guide you every step of the way.</p>
 		</header>
 		<div class="path">
@@ -35,13 +36,14 @@ import { paymentTypes, steps } from '../../data/site';
 
 <style>
 	header {
-		max-width: 700px;
-		margin: 0 auto 32px;
-		text-align: center;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 48px;
+		align-items: end;
+		margin-bottom: 40px;
 	}
 
 	header p {
-		margin-top: 16px;
 		text-wrap: balance;
 	}
 
@@ -132,8 +134,7 @@ import { paymentTypes, steps } from '../../data/site';
 
 	@media (max-width: 900px) {
 		header {
-			margin-inline: 0;
-			text-align: left;
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		svg {
