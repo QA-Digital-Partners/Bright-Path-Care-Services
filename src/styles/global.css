@@ -10,6 +10,10 @@
 	--soft-ink: #2b2b2b;
 	--orange-line: #ffa553;
 	--orange-title: #ff953b;
+	/* Hover light of the banner buttons, labels and icons. */
+	--orange-lit: #ffa468;
+	--orange-glow: 0 0 16px 2px rgb(249 146 83 / 0.7);
+	--green-lit: #009a52;
 	--ink: #111;
 	--white: #fff;
 	--muted: #777771;

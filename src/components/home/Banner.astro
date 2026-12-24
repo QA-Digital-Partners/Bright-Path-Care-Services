@@ -38,8 +38,8 @@ const values = [
 					to help individuals live with dignity, independence, and connection.
 				</p>
 				<div class="actions">
-					<Button href="#contact" pill>Get Care Today</Button>
-					<Button href="#services" variant="outline" pill>Our Services</Button>
+					<Button href="#contact" variant="bright" pill>Get Care Today</Button>
+					<Button href="#services" variant="bright" pill>Our Services</Button>
 				</div>
 			</div>
 			<ul aria-label="Our values">
@@ -195,7 +195,8 @@ const values = [
 	svg {
 		display: block;
 		margin-inline: auto;
-		color: var(--orange-line);
+		color: var(--green);
+		transition: color 0.3s, filter 0.3s;
 	}
 
 	h2 {
@@ -204,10 +205,24 @@ const values = [
 		max-width: 158px;
 		height: 26px;
 		margin: 16px auto 12px;
-		border: 1px solid var(--orange-line);
 		border-radius: 20px;
-		background: var(--peach);
+		background: var(--orange-bright);
+		color: var(--white);
 		font: 600 15px/1 var(--font-title);
+		transition: background 0.3s, box-shadow 0.3s;
+	}
+
+	/* The icon and its label light up together. */
+	@media (hover: hover) {
+		li:hover svg {
+			color: var(--green-lit);
+			filter: drop-shadow(0 0 5px rgb(0 160 85 / 0.55));
+		}
+
+		li:hover h2 {
+			background: var(--orange-lit);
+			box-shadow: var(--orange-glow);
+		}
 	}
 
 	li p {

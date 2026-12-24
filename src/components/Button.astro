@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 
 interface Props {
 	href: string;
-	variant?: 'green' | 'orange' | 'white' | 'outline';
+	variant?: 'green' | 'orange' | 'white' | 'outline' | 'bright';
 	square?: boolean;
 	/** Slim 158 × 26 button without arrow, used by the redesign. */
 	pill?: boolean;
@@ -25,10 +25,11 @@ const { href, variant = 'green', square = false, pill = false } = Astro.props;
 		color: var(--white);
 		font-weight: 400;
 		text-decoration: none;
-		transition: background 0.3s, color 0.3s;
+		transition: background 0.3s, color 0.3s, box-shadow 0.3s;
 	}
 
 	.orange { background: var(--orange); }
+	.bright { background: var(--orange-bright); }
 	.white { background: var(--white); color: var(--ink); }
 	.outline { background: none; box-shadow: inset 0 0 0 1.5px currentColor; color: var(--green); }
 	.square { border-radius: 3px; }
@@ -55,4 +56,7 @@ const { href, variant = 'green', square = false, pill = false } = Astro.props;
 	.btn:hover { background: var(--orange); color: var(--white); }
 	.btn.orange:hover { background: var(--green); }
 	.btn.pill:hover { background: var(--ink); color: var(--white); }
+
+	/* Lights up instead of changing colour. */
+	.btn.bright:is(:hover, :focus-visible) { background: var(--orange-lit); box-shadow: var(--orange-glow); }
 </style>
