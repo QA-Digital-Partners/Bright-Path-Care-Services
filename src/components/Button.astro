@@ -43,6 +43,8 @@ const { href, variant = 'green', square = false, pill = false } = Astro.props;
 		white-space: nowrap;
 	}
 
+	.pill.orange { background: var(--orange-title); }
+
 	/* Keeps a comfortable area to tap around the slim button. */
 	.pill::after {
 		content: '';
