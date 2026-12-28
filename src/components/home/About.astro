@@ -123,6 +123,13 @@ const serves = [
 		border-radius: 50%;
 		color: var(--green);
 		stroke-width: 0.9;
+		transition: color 0.3s;
+	}
+
+	@media (hover: hover) {
+		li:hover svg {
+			color: var(--orange-bright);
+		}
 	}
 
 	@media (max-width: 900px) {
