@@ -7,8 +7,13 @@ import SectionTitle from './SectionTitle.astro';
 ---
 
 <section class="band" id="get-started">
-	<div class="wrap">
-		<div class="panel-green">
+	<div class="stage">
+		<Image class="photo" src={photo} alt="Friends laughing together outdoors" widths={[600, 900, 1300, 1600]} sizes="(max-width: 1000px) 100vw, 48vw" />
+		<div class="tint" aria-hidden="true"></div>
+		<div class="fold" aria-hidden="true"></div>
+		<div class="green" aria-hidden="true"></div>
+		<div class="dots" aria-hidden="true"></div>
+		<div class="wrap">
 			<div class="copy">
 				<SectionTitle label="Need Support" title="for Yourself" accent="or a Loved One?" />
 				<p>Contact our team today to learn how Bright Path Care Services can help.</p>
@@ -17,7 +22,6 @@ import SectionTitle from './SectionTitle.astro';
 					<Button href="/appointment/" variant="outline" pill>Schedule a Consultation</Button>
 				</div>
 			</div>
-			<Image src={photo} alt="Friends laughing together outdoors" widths={[600, 900, 1300]} sizes="(max-width: 900px) 100vw, 660px" />
 		</div>
 	</div>
 </section>
@@ -32,18 +36,73 @@ import SectionTitle from './SectionTitle.astro';
 		padding-top: 0;
 	}
 
-	.panel-green {
+	/*
+	 * Full-width banner made of layers in one grid cell: photo, light base, dark fold and green
+	 * panel with a slanted side. The shapes share their corners, so change them together.
+	 */
+	.stage {
+		position: relative;
+		isolation: isolate;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-		overflow: clip;
-		border-radius: 12px;
+		min-height: clamp(470px, 31vw, 640px);
+		background: var(--peach);
+	}
+
+	.stage > :global(*) {
+		grid-area: 1 / 1;
+	}
+
+	/* Out of the flow, so its own size never stretches the banner. */
+	.photo {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 50.5%;
+		height: 74%;
+		object-fit: cover;
+		object-position: center 48%;
+	}
+
+	.tint {
+		background: #ffdfc2;
+		clip-path: polygon(78% 74%, 100% 74%, 100% 100%, 73.5% 100%);
+	}
+
+	/* The panel folding back behind the photo, plus the sliver between both at the top. */
+	.fold {
+		background: var(--green-deep);
+		clip-path: polygon(47% 0, 49.5% 0, 49.5% 74%, 61.5% 74%, 58% 94.5%, 56% 94.5%);
+	}
+
+	.green {
 		background: var(--green);
+		clip-path: polygon(0 0, 48% 0, 58% 94.5%, 0 94.5%);
+	}
+
+	/* The clipped shapes sit on their own layer: text and dots go above them. */
+	.dots,
+	.wrap {
+		position: relative;
+	}
+
+	.dots {
+		align-self: end;
+		justify-self: end;
+		width: 96px;
+		height: 44px;
+		margin: 0 10.5% clamp(38px, 3vw, 58px) 0;
+		background: radial-gradient(circle, var(--orange-line) 5px, transparent 5.8px) 0 0 / 24px 22px;
+	}
+
+	.wrap {
+		align-self: center;
+		/* The panel ends a little above the bottom edge. */
+		padding-bottom: 26px;
 		color: var(--white);
 	}
 
 	.copy {
-		align-self: center;
-		padding: 56px;
+		width: min(500px, 44%);
 	}
 
 	p {
@@ -61,25 +120,47 @@ import SectionTitle from './SectionTitle.astro';
 		color: var(--white);
 	}
 
-	img {
-		width: 100%;
-		height: 100%;
-		min-height: 420px;
-		object-fit: cover;
-	}
+	/* Green panel on top, photo tucked under its slanted lower edge, light base with the dots below. */
+	@media (max-width: 1000px) {
+		.stage {
+			grid-template-rows: auto auto 64px;
+			min-height: 0;
+		}
 
-	@media (max-width: 900px) {
-		.panel-green {
-			grid-template-columns: minmax(0, 1fr);
+		.wrap {
+			padding-block: 52px 96px;
 		}
 
 		.copy {
-			padding: 36px 24px;
+			width: 100%;
+			max-width: 500px;
 		}
 
-		img {
-			height: 300px;
-			min-height: 0;
+		.green {
+			clip-path: polygon(0 0, 100% 0, 100% calc(100% - 60px), 0 100%);
+		}
+
+		.fold {
+			display: none;
+		}
+
+		.stage > .photo {
+			position: static;
+			grid-area: 2 / 1;
+			width: 100%;
+			height: clamp(280px, 52vw, 420px);
+			margin-top: -61px;
+		}
+
+		.stage > .tint {
+			grid-area: 3 / 1;
+			clip-path: polygon(56% 0, 100% 0, 100% 100%, 48% 100%);
+		}
+
+		.stage > .dots {
+			grid-area: 3 / 1;
+			align-self: center;
+			margin: 0 24px 0 0;
 		}
 	}
 </style>
