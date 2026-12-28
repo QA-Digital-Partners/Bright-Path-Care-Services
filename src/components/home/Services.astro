@@ -149,21 +149,13 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		flex-direction: column;
 		min-height: var(--height);
 		border-radius: 20px;
-		background: var(--fill);
-	}
-
-	.service {
-		--fill: var(--peach);
-		--lit: #fff4ea;
-		--glow: 249 146 83;
+		background: var(--peach);
 		--title: #844f2f;
 	}
 
-	.service:nth-child(2) {
-		--fill: #dcefe3;
-		--lit: #e9f8ef;
-		--glow: 70 185 125;
+	.service:nth-child(2) article {
 		--title: #153526;
+		background: #dcefe3;
 	}
 
 	.body {
@@ -306,8 +298,7 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		.service:is(:hover, :focus-within) {
 			article {
 				transform: translateY(-8px);
-				background: var(--lit);
-				box-shadow: 0 0 34px 5px rgb(var(--glow) / 0.5);
+				box-shadow: 0 22px 40px -14px rgb(43 43 43 / 0.28);
 			}
 
 			img {
