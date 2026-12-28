@@ -1,15 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../../assets/photos/about-collage.webp';
+import CaregiverRelief from '../../assets/serve/caregiver-relief.svg';
+import Disabilities from '../../assets/serve/disabilities.svg';
+import PeerSupport from '../../assets/serve/peer-support.svg';
+import Seniors from '../../assets/serve/seniors.svg';
+import SupportiveLiving from '../../assets/serve/supportive-living.svg';
 import Button from '../Button.astro';
 import SectionTitle from './SectionTitle.astro';
 
 const serves = [
-	'Seniors aging in place',
-	'Individuals with disabilities',
-	'Adults needing supportive living',
-	'Families seeking caregiver relief',
-	'Individuals needing emotional peer support',
+	{ text: 'Seniors aging in place', Icon: Seniors },
+	{ text: 'Individuals with disabilities', Icon: Disabilities },
+	{ text: 'Adults needing supportive living', Icon: SupportiveLiving },
+	{ text: 'Families seeking caregiver relief', Icon: CaregiverRelief },
+	{ text: 'Individuals needing emotional peer support', Icon: PeerSupport },
 ];
 ---
 
@@ -40,7 +45,16 @@ const serves = [
 		<div class="serve">
 			<h3 class="subhead">Who We Serve</h3>
 			<p>Bright Path Care Services proudly supports:</p>
-			<ul>{serves.map((item) => <li>{item}</li>)}</ul>
+			<ul>
+				{
+					serves.map(({ text, Icon }) => (
+						<li>
+							<Icon aria-hidden="true" />
+							{text}
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</div>
 </section>
@@ -99,14 +113,13 @@ const serves = [
 		border-left: 1px solid var(--line);
 	}
 
-	li::before {
-		content: '';
+	svg {
 		display: block;
-		width: 34px;
-		height: 34px;
-		margin: 0 auto 14px;
-		border: 8px solid var(--orange-line);
-		border-radius: 50%;
+		width: 56px;
+		height: 56px;
+		margin: 0 auto 12px;
+		color: var(--green);
+		stroke-width: 0.8;
 	}
 
 	@media (max-width: 900px) {
@@ -134,12 +147,12 @@ const serves = [
 			gap: 14px;
 		}
 
-		li::before {
+		svg {
 			flex: none;
-			width: 26px;
-			height: 26px;
+			width: 40px;
+			height: 40px;
 			margin: 0;
-			border-width: 6px;
+			stroke-width: 1.1;
 		}
 	}
 </style>
