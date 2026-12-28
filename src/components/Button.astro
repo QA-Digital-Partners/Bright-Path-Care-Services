@@ -57,6 +57,10 @@ const { href, variant = 'green', square = false, pill = false } = Astro.props;
 	.btn.orange:hover { background: var(--green); }
 	.btn.pill:hover { background: var(--ink); color: var(--white); }
 
+	/* These glow and keep their exact colour. */
+	.btn.pill.orange:is(:hover, :focus-visible) { background: var(--orange-title); box-shadow: var(--orange-glow); }
+	.btn.pill.green:is(:hover, :focus-visible) { background: var(--green); box-shadow: var(--green-glow); }
+
 	/* These light up instead of changing colour. */
 	.btn.bright:is(:hover, :focus-visible) { background: var(--orange-lit); box-shadow: var(--orange-glow); }
 	.btn.bright-green:is(:hover, :focus-visible) { background: var(--green-lit); box-shadow: var(--green-glow); }
