@@ -149,13 +149,30 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		flex-direction: column;
 		min-height: var(--height);
 		border-radius: 20px;
-		background: var(--peach);
+		background: var(--fill);
+	}
+
+	.service {
+		--fill: var(--peach);
 		--title: #844f2f;
 	}
 
-	.service:nth-child(2) article {
+	.service:nth-child(2) {
+		--fill: #dcefe3;
 		--title: #153526;
-		background: #dcefe3;
+	}
+
+	/* Under the cursor each card takes the colours of its neighbour. */
+	@media (hover: hover) {
+		.service:is(:hover, :focus-within) {
+			--fill: #dcefe3;
+			--title: #153526;
+		}
+
+		.service:nth-child(2):is(:hover, :focus-within) {
+			--fill: var(--peach);
+			--title: #844f2f;
+		}
 	}
 
 	.body {
@@ -337,6 +354,8 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 
 		@media (prefers-reduced-motion: no-preference) {
 			article,
+			h3,
+			.prices,
 			img,
 			.body,
 			.summary,
@@ -346,7 +365,7 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 			.rest,
 			a {
 				transition: 0.6s var(--ease);
-				transition-property: transform, box-shadow, padding, grid-template-rows, opacity, background;
+				transition-property: transform, box-shadow, padding, grid-template-rows, opacity, background, color;
 			}
 
 			img {
