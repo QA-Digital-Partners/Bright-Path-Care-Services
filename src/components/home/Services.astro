@@ -43,9 +43,7 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 								</div>
 								<ul class="prices">
 									{prices.map((price) => (
-										<li>
-											<span>{price.split(amount).map((part, i) => (i % 2 ? <b>{part}</b> : part))}</span>
-										</li>
+										<li>{price.split(amount).map((part, i) => (i % 2 ? <b>{part}</b> : part))}</li>
 									))}
 								</ul>
 							</div>
@@ -153,12 +151,10 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		border-radius: 20px;
 		background: var(--peach);
 		--title: #844f2f;
-		--pill: var(--orange-bright);
 	}
 
 	.service:nth-child(2) article {
 		--title: #153526;
-		--pill: var(--green);
 		background: #dcefe3;
 	}
 
@@ -229,34 +225,21 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		background: currentColor;
 	}
 
+	/* Plain text on purpose: only the link of the card looks like a button. */
 	.prices {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 6px 8px;
 		margin-top: auto;
-		padding-top: 17px;
+		padding-top: 12px;
+		color: var(--title);
+		font: 600 16px/24px var(--font-title);
 	}
 
-	.prices li {
-		display: flex;
-	}
-
-	.prices span {
-		min-width: 168px;
-		padding: 0 9px;
-		border-radius: 10px;
-		background: var(--pill);
-		color: var(--white);
-		font: 600 14px/19px var(--font-title);
-		text-align: center;
-	}
-
-	/* Two prices share one row. */
-	.prices li:not(:only-child) span {
-		min-width: 145px;
-		padding-inline: 6px;
-		font-size: 13px;
+	.prices li + li {
+		margin-left: 12px;
+		padding-left: 12px;
+		border-left: 1px solid;
 	}
 
 	.prices b {
@@ -445,12 +428,28 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		}
 	}
 
-	/* Room for a fourth line of summary, so the photos stay level. */
-	@media (min-width: 1001px) and (max-width: 1100px) {
+	/* Too narrow for two prices side by side: one per line, without the divider. */
+	@media (min-width: 1001px) and (max-width: 1155px), (max-width: 402px) {
+		.prices {
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.prices li + li {
+			margin-left: 0;
+			padding-left: 0;
+			border: 0;
+		}
+	}
+
+	/* Room for one more line of text, so the photos stay level. */
+	@media (min-width: 1001px) and (max-width: 1155px) {
 		.service {
 			--text: 302px;
 		}
+	}
 
+	@media (min-width: 1001px) and (max-width: 1100px) {
 		.service:nth-child(3) .summary p {
 			min-height: calc(4 * 1.65em);
 		}
