@@ -92,6 +92,16 @@ import SectionTitle from './SectionTitle.astro';
 		border-radius: 50%;
 		background: var(--peach);
 		font: 600 28px/1 var(--font-title);
+		transition: background 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
+	}
+
+	@media (hover: hover) {
+		ol li:hover::before {
+			border-color: var(--green);
+			background: var(--green);
+			box-shadow: 0 0 26px 6px rgb(0 140 75 / 0.55);
+			color: var(--white);
+		}
 	}
 
 	ol li:nth-child(even)::before {
