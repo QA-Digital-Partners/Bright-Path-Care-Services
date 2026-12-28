@@ -154,25 +154,16 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 
 	.service {
 		--fill: var(--peach);
+		--lit: #fff4ea;
+		--glow: 249 146 83;
 		--title: #844f2f;
 	}
 
 	.service:nth-child(2) {
 		--fill: #dcefe3;
+		--lit: #e9f8ef;
+		--glow: 70 185 125;
 		--title: #153526;
-	}
-
-	/* Under the cursor each card takes the colours of its neighbour. */
-	@media (hover: hover) {
-		.service:is(:hover, :focus-within) {
-			--fill: #dcefe3;
-			--title: #153526;
-		}
-
-		.service:nth-child(2):is(:hover, :focus-within) {
-			--fill: var(--peach);
-			--title: #844f2f;
-		}
 	}
 
 	.body {
@@ -315,7 +306,8 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 		.service:is(:hover, :focus-within) {
 			article {
 				transform: translateY(-8px);
-				box-shadow: 0 22px 40px -14px rgb(43 43 43 / 0.28);
+				background: var(--lit);
+				box-shadow: 0 0 34px 5px rgb(var(--glow) / 0.5);
 			}
 
 			img {
@@ -354,8 +346,6 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 
 		@media (prefers-reduced-motion: no-preference) {
 			article,
-			h3,
-			.prices,
 			img,
 			.body,
 			.summary,
@@ -365,7 +355,7 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 			.rest,
 			a {
 				transition: 0.6s var(--ease);
-				transition-property: transform, box-shadow, padding, grid-template-rows, opacity, background, color;
+				transition-property: transform, box-shadow, padding, grid-template-rows, opacity, background;
 			}
 
 			img {
