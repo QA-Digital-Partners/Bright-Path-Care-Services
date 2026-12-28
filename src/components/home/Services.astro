@@ -232,28 +232,14 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 	.prices {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 6px 8px;
 		margin-top: auto;
 		padding-top: 17px;
 	}
 
-	/* The growing sides center the pill, or leave it on the left when open. */
 	.prices li {
 		display: flex;
-	}
-
-	.prices li:only-child {
-		flex: 1;
-	}
-
-	.prices li::before,
-	.prices li::after {
-		content: '';
-		flex: 1 1 0;
-	}
-
-	.prices li::before {
-		flex-grow: 0;
 	}
 
 	.prices span {
@@ -360,10 +346,6 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 				transform: translateY(14px);
 			}
 
-			.prices li::before {
-				flex-grow: 1;
-			}
-
 			a {
 				opacity: 0;
 				transform: translateY(14px);
@@ -379,10 +361,9 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 			.list :is(p, li),
 			.more,
 			.rest,
-			.prices li::before,
 			a {
 				transition: 0.6s var(--ease);
-				transition-property: transform, box-shadow, padding, grid-template-rows, flex-grow, opacity, background;
+				transition-property: transform, box-shadow, padding, grid-template-rows, opacity, background;
 			}
 
 			img {
@@ -503,6 +484,10 @@ const amount = /(\$[\d,]+(?:\+|-\$[\d,]+)?)/;
 
 		.summary {
 			margin-top: 12px;
+		}
+
+		.prices {
+			justify-content: flex-start;
 		}
 	}
 
