@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import photo from '../../assets/photos/caregiver-senior-home.jpg';
+import photo from '../../assets/photos/garden-wheelchair-walk.webp';
 import { pricingPromises, reasons } from '../../data/site';
 import SectionTitle from './SectionTitle.astro';
 ---
@@ -21,7 +21,12 @@ import SectionTitle from './SectionTitle.astro';
 			</dl>
 		</div>
 		<div class="side">
-			<Image src={photo} alt="A caregiver embracing a smiling senior woman in a wheelchair" widths={[480, 882]} sizes="(max-width: 900px) 100vw, 560px" />
+			<Image
+				src={photo}
+				alt="A caregiver and a senior woman in a wheelchair laughing together in a garden"
+				widths={[640, 960, 1360, 2000]}
+				sizes="(max-width: 900px) max(100vw, 610px), 690px"
+			/>
 			<div class="pricing">
 				<h3 class="subhead">Transparent Pricing</h3>
 				<p>At Bright Path Care Services we:</p>
@@ -60,7 +65,7 @@ import SectionTitle from './SectionTitle.astro';
 		height: 430px;
 		border-radius: 12px;
 		object-fit: cover;
-		object-position: center 20%;
+		object-position: 75% 20%;
 	}
 
 	.pricing {
