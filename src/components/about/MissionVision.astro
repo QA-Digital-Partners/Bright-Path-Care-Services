@@ -11,6 +11,7 @@ const blocks = [
 	{
 		id: 'mission',
 		accent: 'Mission',
+		button: 'bright',
 		photo: kitchen,
 		alt: 'A caregiver and a senior woman washing dishes together in a bright kitchen',
 		text: [
@@ -21,6 +22,7 @@ const blocks = [
 	{
 		id: 'vision',
 		accent: 'Vision',
+		button: 'green',
 		photo: together,
 		alt: 'A row of people seen from behind with their arms around each other',
 		text: [
@@ -28,13 +30,13 @@ const blocks = [
 			'Whether at home or in shared living, we want every person to feel safe, comfortable, and connected to the people around them.',
 		],
 	},
-];
+] as const;
 ---
 
 <section class="band">
 	<div class="wrap">
 		{
-			blocks.map(({ id, accent, photo, alt, text }) => (
+			blocks.map(({ id, accent, button, photo, alt, text }) => (
 				<div class="row" id={id}>
 					<Image src={photo} alt={alt} widths={[640, 1024, 1600]} sizes="(max-width: 900px) 110vw, 860px" quality="high" />
 					<div class="box">
@@ -46,7 +48,7 @@ const blocks = [
 							{text.map((line) => (
 								<p>{line}</p>
 							))}
-							<Button href={site.phoneHref} variant="bright" pill>
+							<Button href={site.phoneHref} variant={button} pill>
 								{site.phone}
 							</Button>
 						</div>
@@ -88,6 +90,15 @@ const blocks = [
 
 	#vision img {
 		object-position: center 92%;
+	}
+
+	/* The vision is the green one of the two. */
+	#vision {
+		--quote: #86bd9f;
+	}
+
+	#vision :global(em) {
+		color: var(--green);
 	}
 
 	.box {
