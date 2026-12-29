@@ -40,7 +40,7 @@ import Button from '../Button.astro';
 	/* Photo on the right; the text box, in the colour of the page, cuts into its left side. */
 	.wrap {
 		display: grid;
-		grid-template-columns: 26% 28% 46%;
+		grid-template-columns: 26% 15.5% 58.5%;
 		align-items: center;
 	}
 
@@ -54,7 +54,7 @@ import Button from '../Button.astro';
 		height: clamp(500px, 43.5vw, 600px);
 		border-radius: 10px;
 		object-fit: cover;
-		object-position: 0 center;
+		object-position: 40% center;
 	}
 
 	/* White dots on the lower corner of the photo. */
@@ -71,14 +71,14 @@ import Button from '../Button.astro';
 	.box {
 		position: relative;
 		grid-area: 1 / 1 / 2 / 3;
-		padding: 40px 36px 40px 0;
+		padding: 26px 28px 26px 0;
 		border-radius: 0 10px 10px 0;
 		background: var(--cream);
 	}
 
 	h1 {
-		margin-bottom: 18px;
-		font: 700 clamp(30px, 3.4vw, 47px) / 1.2 var(--font-title);
+		margin-bottom: 14px;
+		font: 700 clamp(28px, 3.2vw, 44px) / 1.2 var(--font-title);
 		letter-spacing: -0.01em;
 	}
 
@@ -91,13 +91,13 @@ import Button from '../Button.astro';
 
 	p {
 		max-width: 580px;
-		margin-bottom: 26px;
+		margin-bottom: 22px;
 		text-wrap: pretty;
 	}
 
 	@media (max-width: 1100px) {
 		.box {
-			padding: 28px 24px 28px 0;
+			padding: 22px 22px 22px 0;
 		}
 	}
 
