@@ -61,7 +61,7 @@ import SectionTitle from './SectionTitle.astro';
 </section>
 
 <style>
-	/* Cream board with a green base. The form lies on both, like a speech bubble. */
+	/* Mint board with a green base. The form lies on both, like a speech bubble. */
 	.board {
 		--base: 200px;
 
@@ -73,7 +73,7 @@ import SectionTitle from './SectionTitle.astro';
 		gap: 84px;
 		padding: 56px 52px 56px 64px;
 		border-radius: 12px;
-		background: linear-gradient(to top, var(--green) var(--base), var(--cream) var(--base));
+		background: linear-gradient(to top, var(--green) var(--base), #dcefe3 var(--base));
 	}
 
 	/* The emblem of the logo as a faint watermark: the clip leaves its lettering out. */
@@ -84,7 +84,7 @@ import SectionTitle from './SectionTitle.astro';
 		left: -250px;
 		width: 900px;
 		aspect-ratio: 374 / 334;
-		background: #8a7a52;
+		background: var(--green);
 		opacity: 0.08;
 		clip-path: inset(0 0 33.5% 0);
 		mask: var(--logo) center / contain no-repeat;
