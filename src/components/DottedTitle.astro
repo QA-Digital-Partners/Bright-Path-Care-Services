@@ -1,0 +1,59 @@
+---
+import SectionTitle from './home/SectionTitle.astro';
+
+interface Props {
+	title: string;
+	accent: string;
+}
+---
+
+<div class="head">
+	<SectionTitle {...Astro.props} />
+</div>
+
+<style>
+	/* The title between two groups of dots. */
+	.head {
+		--title-size: clamp(32px, 3vw, 42px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 40px;
+		width: fit-content;
+		margin: 0 auto 14px;
+	}
+
+	.head :global(h2) {
+		container-type: normal;
+		white-space: nowrap;
+	}
+
+	.head::before,
+	.head::after {
+		content: '';
+		flex: none;
+		width: 84px;
+		height: 34px;
+		background: var(--green);
+		mask: radial-gradient(circle, #000 5px, transparent 5.6px) 0 0 / 21px 17px;
+		transition: background 0.3s;
+	}
+
+	@media (hover: hover) {
+		.head:hover::before,
+		.head:hover::after {
+			background: var(--orange-title);
+		}
+	}
+
+	@media (max-width: 480px) {
+		.head {
+			gap: 16px;
+		}
+
+		.head::before,
+		.head::after {
+			width: 42px;
+		}
+	}
+</style>

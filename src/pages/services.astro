@@ -1,63 +1,26 @@
 ---
-import careHands from '../assets/photos/care-hands-green.jpg';
-import friends from '../assets/photos/friends-laughing.jpg';
-import BackgroundImage from '../components/BackgroundImage.astro';
-import Form from '../components/Form.astro';
-import PageHero from '../components/PageHero.astro';
-import ServiceCards from '../components/ServiceCards.astro';
-import { helpFields } from '../data/forms';
+import photo from '../assets/hero/friends-outdoors.jpeg';
+import PageBanner from '../components/PageBanner.astro';
+import Contact from '../components/home/Contact.astro';
+import Pricing from '../components/services/Pricing.astro';
+import ServiceList from '../components/services/ServiceList.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Our Services">
-	<PageHero title="Our Services" image={friends} />
-	<section class="container services" aria-label="Services"><ServiceCards /></section>
-	<section class="help">
-		<BackgroundImage src={careHands} overlay="rgb(0 104 55 / 0.6)" />
-		<div class="container">
-			<div class="box">
-				<h2>Get Help Today!</h2>
-				<Form id="help" label="Get help today" fields={helpFields} />
-			</div>
-		</div>
-	</section>
+	<PageBanner
+		photo={photo}
+		alt="Two friends smiling outdoors with their arms around each other"
+		title="Care That Meets You"
+		accent="Where You Are"
+		href="#home-care"
+		position="72% center"
+		phonePosition="72% center"
+	>
+		Some people need a few hours of help at home. Others are looking for a safe place to live, with company and support nearby. Bright Path Care Services
+		offers both in Northern Virginia and Missouri, with peer support coming soon through ComfortLine.
+	</PageBanner>
+	<ServiceList />
+	<Pricing />
+	<Contact />
 </Layout>
-
-<style>
-	.services {
-		padding-block: 75px 110px;
-	}
-
-	.help {
-		position: relative;
-		isolation: isolate;
-		padding-block: 50px;
-	}
-
-	.box {
-		padding: 35px;
-		background: rgb(255 255 255 / 0.8);
-	}
-
-	h2 {
-		margin: 0 0 20px 15px;
-		font-size: 35px;
-		font-weight: 600;
-		line-height: 1.4;
-	}
-
-	@media (max-width: 767px) {
-		.services {
-			padding-block: 40px;
-		}
-
-		.box {
-			padding: 20px;
-		}
-
-		h2 {
-			margin-left: 0;
-			font-size: 28px;
-		}
-	}
-</style>

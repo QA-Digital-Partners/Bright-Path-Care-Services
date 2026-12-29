@@ -25,14 +25,6 @@ export const intakeFields: Field[] = [
 	{ name: 'location', label: 'Location where service is needed' },
 ];
 
-export const helpFields: Field[] = [
-	{ name: 'first-name', label: 'First Name', required: true, placeholder: 'Enter your first name' },
-	{ name: 'last-name', label: 'Last Name', placeholder: 'Enter your last name' },
-	{ name: 'phone', label: 'Phone Number', type: 'tel', placeholder: 'Enter your phone' },
-	{ name: 'email', label: 'Email Address', type: 'email', required: true, placeholder: 'Enter your email' },
-	{ name: 'zip', label: 'Zip Code', placeholder: 'Enter zip code' },
-];
-
 export const requestCareFields: Field[] = [
 	{ name: 'first-name', label: 'First Name', required: true, placeholder: 'E.g. John', span: 1 },
 	{ name: 'last-name', label: 'Last Name', placeholder: 'E.g. Doe', span: 1 },

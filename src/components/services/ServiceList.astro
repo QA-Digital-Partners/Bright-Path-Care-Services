@@ -1,0 +1,222 @@
+---
+import { Image } from 'astro:assets';
+import homeCarePhoto from '../../assets/hero/caregiver-wheelchair.jpg';
+import comfortLinePhoto from '../../assets/hero/peer-support-talk.webp';
+import housingPhoto from '../../assets/photos/shared-living.png';
+import { services } from '../../data/site';
+import Button from '../Button.astro';
+import CheckList from '../CheckList.astro';
+import Reveal from '../Reveal.astro';
+import SectionTitle from '../home/SectionTitle.astro';
+
+const [homeCare, housing, comfortLine] = services;
+
+/** Lists and links are the ones of the home page; the texts are longer here. */
+const rows = [
+	{
+		...homeCare,
+		id: 'home-care',
+		title: 'Home Care',
+		accent: 'Services',
+		text: 'Personalized, non-medical support that helps individuals remain safe, comfortable, and independent in their own homes. Our caregivers assist with daily living while respecting each person’s independence and preferences.',
+		rates: [['$30 – $60 per hour,', 'depending on the level and complexity of care needed.']],
+		photo: homeCarePhoto,
+		position: '15% center',
+		alt: 'A caregiver with an arm around a senior woman in a wheelchair, both smiling at each other',
+		cta: 'Learn More',
+	},
+	{
+		...housing,
+		id: 'shared-living',
+		title: 'Shared',
+		accent: 'Independent Living',
+		text: 'Safe, supportive housing for individuals who want the benefits of community living while maintaining their independence. Residents enjoy companionship, with guidance available when they need it.',
+		rates: [
+			['Semi-private:', 'starting at $1,400.'],
+			['Private:', 'starting at $2,000.'],
+		],
+		photo: housingPhoto,
+		position: 'center',
+		alt: 'A senior couple laughing together on a bench outside a brick residence',
+		cta: 'Learn More',
+	},
+	{
+		...comfortLine,
+		id: 'comfortline',
+		title: 'ComfortLine',
+		accent: '(Coming Soon)',
+		text: 'A peer support hotline for anyone who needs someone to talk to. ComfortLine offers understanding, encouragement, and compassionate listening from people with shared experiences. It is not a clinical or crisis line.',
+		rates: [['Plans from $79/month', '']],
+		photo: comfortLinePhoto,
+		position: '25% center',
+		alt: 'Two women talking on a couch, one of them holding the other’s hand',
+	},
+];
+---
+
+<div class="services">
+	{
+		rows.map(({ id, title, accent, text, listTitle, items, rates, photo, position, alt, cta, href }, i) => (
+			<section class:list={['service', { turned: i % 2 }]} id={id}>
+				<div class="wrap">
+					<Reveal class="photo">
+						<Image
+							src={photo}
+							alt={alt}
+							style={`object-position: ${position}`}
+							widths={[640, 1024, 1600]}
+							sizes="(max-width: 900px) 100vw, 960px"
+							quality="high"
+						/>
+					</Reveal>
+					<div class="box">
+						<div class="head">
+							<SectionTitle title={title} accent={accent} />
+						</div>
+						<p>{text}</p>
+						<h3>{listTitle}</h3>
+						<CheckList items={items} color={i % 2 ? 'var(--green)' : 'var(--orange-title)'} />
+						<div class="rates">
+							{rates.map(([rate, note]) => (
+								<p>
+									<b>{rate}</b> {note}
+								</p>
+							))}
+						</div>
+						<Button href={href} variant={i % 2 ? 'green' : 'bright'} pill>
+							{cta}
+						</Button>
+					</div>
+				</div>
+			</section>
+		))
+	}
+</div>
+
+<style>
+	/* A strip of cream behind the outer half of each photo, on alternate sides. */
+	.service {
+		padding-block: 56px;
+		background: linear-gradient(90deg, var(--white) 69.7%, var(--cream) 0);
+		color: var(--soft-ink);
+		font: 400 16px/1.6 var(--font-copy);
+	}
+
+	.turned {
+		background: linear-gradient(270deg, var(--white) 69.7%, var(--cream) 0);
+	}
+
+	.wrap {
+		display: grid;
+		grid-template-columns: 38% 7% 55%;
+		align-items: center;
+	}
+
+	.wrap :global(.photo) {
+		grid-area: 1 / 2 / 2 / 4;
+	}
+
+	.box {
+		position: relative;
+		grid-area: 1 / 1 / 2 / 3;
+		padding: 32px 32px 34px 0;
+		border-radius: 0 10px 10px 0;
+		background: var(--white);
+		box-shadow: 0 5px 5px -2px rgb(43 43 43 / 0.16);
+	}
+
+	/* The second service is the mirror image, and the green one. */
+	.turned .wrap {
+		grid-template-columns: 55% 7% 38%;
+	}
+
+	.turned .wrap :global(.photo) {
+		grid-area: 1 / 1 / 2 / 3;
+	}
+
+	.turned .box {
+		grid-area: 1 / 2 / 2 / 4;
+		padding: 32px 0 34px 32px;
+		border-radius: 10px 0 0 10px;
+	}
+
+	.turned :global(em) {
+		color: var(--green);
+	}
+
+	img {
+		width: 100%;
+		height: clamp(460px, 42vw, 560px);
+		border-radius: 10px;
+		object-fit: cover;
+	}
+
+	.head {
+		--title-size: clamp(26px, 2.6vw, 38px);
+		margin-bottom: 16px;
+	}
+
+	h3 {
+		margin: 18px 0 8px;
+		font: 700 18px/1.4 var(--font-title);
+	}
+
+	.box :global(ul) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 6px 16px;
+	}
+
+	.rates {
+		margin: 20px 0 22px;
+		padding-top: 16px;
+		border-top: 1px solid var(--line);
+	}
+
+	.rates b {
+		font: 800 20px/1.4 var(--font-title);
+	}
+
+	@media (max-width: 900px) {
+		.service,
+		.turned {
+			padding-block: 28px;
+			background: var(--white);
+		}
+
+		.wrap,
+		.turned .wrap {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.wrap :global(.photo),
+		.turned .wrap :global(.photo) {
+			grid-area: 1 / 1;
+		}
+
+		img {
+			height: auto;
+			aspect-ratio: 3 / 2;
+		}
+
+		.box,
+		.turned .box {
+			grid-area: 2 / 1;
+			margin: -44px 28px 0 0;
+			padding: 24px 24px 28px 0;
+			border-radius: 0 10px 10px 0;
+		}
+
+		.turned .box {
+			margin: -44px 0 0 28px;
+			padding: 24px 0 28px 24px;
+			border-radius: 10px 0 0 10px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.box :global(ul) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

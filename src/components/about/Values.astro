@@ -1,14 +1,12 @@
 ---
 import { values } from '../../data/values';
-import SectionTitle from '../home/SectionTitle.astro';
+import DottedTitle from '../DottedTitle.astro';
 ---
 
 <section class="band" id="values">
 	<div class="wrap">
 		<div class="top">
-			<div class="head">
-				<SectionTitle title="Our" accent="Values" />
-			</div>
+			<DottedTitle title="Our" accent="Values" />
 			<p>Four values guide the way we care for individuals and families.</p>
 		</div>
 		<ul>
@@ -33,39 +31,6 @@ import SectionTitle from '../home/SectionTitle.astro';
 
 	.top {
 		text-align: center;
-	}
-
-	/* The title between two groups of dots. */
-	.head {
-		--title-size: clamp(32px, 3vw, 42px);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 40px;
-		width: fit-content;
-		margin: 0 auto 14px;
-	}
-
-	.head :global(h2) {
-		container-type: normal;
-		white-space: nowrap;
-	}
-
-	.head::before,
-	.head::after {
-		content: '';
-		width: 84px;
-		height: 34px;
-		background: var(--green);
-		mask: radial-gradient(circle, #000 5px, transparent 5.6px) 0 0 / 21px 17px;
-		transition: background 0.3s;
-	}
-
-	@media (hover: hover) {
-		.head:hover::before,
-		.head:hover::after {
-			background: var(--orange-title);
-		}
 	}
 
 	ul {
@@ -135,15 +100,6 @@ import SectionTitle from '../home/SectionTitle.astro';
 	}
 
 	@media (max-width: 480px) {
-		.head {
-			gap: 16px;
-		}
-
-		.head::before,
-		.head::after {
-			width: 42px;
-		}
-
 		ul {
 			grid-template-columns: minmax(0, 1fr);
 			row-gap: 36px;

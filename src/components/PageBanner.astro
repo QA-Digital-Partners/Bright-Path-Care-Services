@@ -1,17 +1,32 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import photo from '../../assets/hero/caregiver-shoulder-smile.webp';
-import Button from '../Button.astro';
-import Reveal from '../Reveal.astro';
+import Button from './Button.astro';
+import Reveal from './Reveal.astro';
+
+interface Props {
+	photo: ImageMetadata;
+	alt: string;
+	title: string;
+	/** Last words of the title: on their own line, in orange. */
+	accent: string;
+	/** Where "Read More" goes. */
+	href: string;
+	/** Part of the photo to keep in view, next to the text box and on phones. */
+	position?: string;
+	phonePosition?: string;
+}
+
+const { photo, alt, title, accent, href, position = 'center', phonePosition = 'center' } = Astro.props;
 ---
 
-<section class="banner">
+<section class="banner" style={`--position: ${position}; --phone-position: ${phonePosition}`}>
 	<div class="wrap">
 		<div class="photo">
 			<Reveal now>
 				<Image
 					src={photo}
-					alt="A caregiver smiling at a senior woman in a wheelchair, with her hands on the woman's shoulders"
+					alt={alt}
 					widths={[960, 1376, 2000]}
 					sizes="(max-width: 900px) 160vw, 1060px"
 					quality="high"
@@ -21,13 +36,9 @@ import Reveal from '../Reveal.astro';
 			</Reveal>
 		</div>
 		<div class="box">
-			<h1>Support That Honors <b>Your Independence</b></h1>
-			<p>
-				Bright Path Care Services offers non-medical home care and shared independent living in Northern Virginia and Missouri, with peer support coming
-				soon through ComfortLine. We help seniors, individuals with disabilities, and their families find the support they need to live with dignity,
-				independence, and connection.
-			</p>
-			<Button href="#mission" variant="outline-orange" pill>Read More</Button>
+			<h1>{title} <b>{accent}</b></h1>
+			<p><slot /></p>
+			<Button href={href} variant="outline-orange" pill>Read More</Button>
 		</div>
 	</div>
 </section>
@@ -57,7 +68,7 @@ import Reveal from '../Reveal.astro';
 		height: clamp(500px, 43.5vw, 600px);
 		border-radius: 10px;
 		object-fit: cover;
-		object-position: 40% center;
+		object-position: var(--position);
 	}
 
 	/* White dots on the lower corner of the photo. */
@@ -147,7 +158,7 @@ import Reveal from '../Reveal.astro';
 		}
 
 		img {
-			object-position: 64% center;
+			object-position: var(--phone-position);
 		}
 
 		.box {

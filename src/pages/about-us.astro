@@ -1,5 +1,6 @@
 ---
-import Banner from '../components/about/Banner.astro';
+import photo from '../assets/hero/caregiver-shoulder-smile.webp';
+import PageBanner from '../components/PageBanner.astro';
 import MissionVision from '../components/about/MissionVision.astro';
 import Values from '../components/about/Values.astro';
 import Contact from '../components/home/Contact.astro';
@@ -7,7 +8,19 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="About Us">
-	<Banner />
+	<PageBanner
+		photo={photo}
+		alt="A caregiver smiling at a senior woman in a wheelchair, with her hands on the woman's shoulders"
+		title="Support That Honors"
+		accent="Your Independence"
+		href="#mission"
+		position="40% center"
+		phonePosition="64% center"
+	>
+		Bright Path Care Services offers non-medical home care and shared independent living in Northern Virginia and Missouri, with peer support coming soon
+		through ComfortLine. We help seniors, individuals with disabilities, and their families find the support they need to live with dignity, independence,
+		and connection.
+	</PageBanner>
 	<MissionVision />
 	<Values />
 	<Contact />
