@@ -2,13 +2,18 @@
 import { Image } from 'astro:assets';
 import bbb from '../assets/brand/bbb-accredited.png';
 import virginia211 from '../assets/brand/211-virginia.png';
-import logo from '../assets/brand/logo-light.svg';
+import logo from '../assets/brand/logo.svg';
+import AddressIcon from '../assets/contact/address.svg';
+import EmailIcon from '../assets/contact/email.svg';
+import PhoneIcon from '../assets/contact/phone.svg';
 import { newsletterFields } from '../data/forms';
 import { nav, site } from '../data/site';
 import Form from './Form.astro';
 import Icon from './Icon.astro';
 
 const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
+// Keeps "STE 300" and "VA 22031" together when the address takes two lines.
+const address = site.address.replace(/(STE|VA) /g, '$1\u00a0');
 ---
 
 <footer>
@@ -22,20 +27,20 @@ const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
 		</section>
 
 		<div class="columns">
-			<div>
+			<div class="brand">
 				<a class="logo" href="/"><img src={logo.src} alt={site.name} width="374" height="334" loading="lazy" /></a>
 				<p>{site.tagline}</p>
 			</div>
 			<nav aria-label="Quick links">
-				<h2 class="subhead">Quick Links</h2>
+				<h2>Quick Links</h2>
 				<ul>{links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul>
 			</nav>
 			<div>
-				<h2 class="subhead">Contact Info</h2>
-				<ul>
-					<li><a href={site.phoneHref}>{site.phone}</a></li>
-					<li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-					<li>{site.address}</li>
+				<h2>Contact Info</h2>
+				<ul class="contact">
+					<li><PhoneIcon aria-hidden="true" /><a href={site.phoneHref}>{site.phone}</a></li>
+					<li><EmailIcon aria-hidden="true" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+					<li><AddressIcon aria-hidden="true" /><span>{address}</span></li>
 				</ul>
 				<ul class="social">
 					{site.social.map(({ icon, label, href }) => <li><a href={href} aria-label={label}><Icon name={icon} size={20} /></a></li>)}
@@ -56,9 +61,9 @@ const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
 
 <style>
 	footer {
-		padding-block: 72px 32px;
-		background: var(--green-deep);
-		color: var(--white);
+		padding-block: 64px 28px;
+		background: var(--peach);
+		color: var(--soft-ink);
 		font: 400 16px/1.6 var(--font-copy);
 	}
 
@@ -69,38 +74,73 @@ const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
 		align-items: center;
 		padding: 40px;
 		border-radius: 12px;
-		background: var(--peach);
-		color: var(--soft-ink);
+		background: var(--white);
 	}
 
 	.newsletter p {
 		margin-top: 8px;
 	}
 
+	/* The logo column is the widest one. */
 	.columns {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 48px;
-		padding-block: 64px;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: 48px 56px;
+		padding-block: 60px 56px;
+	}
+
+	.brand p {
+		max-width: 330px;
 	}
 
 	.logo {
 		display: block;
-		width: 150px;
-		margin-bottom: 20px;
+		width: 170px;
+		margin-bottom: 22px;
+	}
+
+	.columns h2 {
+		margin-bottom: 16px;
+		font: 700 18px/1.4 var(--font-title);
+	}
+
+	/* Short line under each column title. */
+	.columns h2::after {
+		content: '';
+		display: block;
+		width: 64px;
+		height: 3px;
+		margin-top: 6px;
+		border-radius: 2px;
+		background: var(--orange-title);
 	}
 
 	nav ul {
 		columns: 2;
 	}
 
-	.columns h2 {
-		margin-bottom: 12px;
+	.columns li {
+		padding-block: 6px;
+		break-inside: avoid;
+		overflow-wrap: anywhere;
 	}
 
-	.columns li {
-		padding-block: 5px;
-		overflow-wrap: anywhere;
+	.contact li {
+		display: grid;
+		grid-template-columns: 20px minmax(0, 1fr);
+		gap: 10px;
+	}
+
+	.contact span {
+		text-wrap: balance;
+	}
+
+	.contact :global(svg) {
+		width: 20px;
+		height: 20px;
+		margin-top: 3px;
+		color: var(--orange-title);
+		stroke-width: 1.8;
 	}
 
 	a {
@@ -108,6 +148,7 @@ const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
 	}
 
 	a:hover {
+		color: var(--green);
 		text-decoration: underline;
 		text-underline-offset: 4px;
 	}
@@ -135,10 +176,10 @@ const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
 	iframe {
 		width: 100%;
 		height: 100%;
-		min-height: 240px;
+		min-height: 220px;
 		border: 0;
 		border-radius: 12px;
-		background: var(--green);
+		background: var(--white);
 	}
 
 	.bottom {
@@ -147,22 +188,31 @@ const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
 		align-items: center;
 		justify-content: space-between;
 		gap: 20px 40px;
-		padding-top: 28px;
-		border-top: 1px solid rgb(255 255 255 / 0.35);
-		font-size: 16px;
+		padding-top: 20px;
+		border-top: 1px solid var(--soft-ink);
 	}
 
 	.badges {
+		position: relative;
 		display: flex;
 		gap: 24px;
-		padding: 12px 20px;
-		border-radius: 16px;
+		margin-left: 32px;
+		padding: 10px 18px;
+		border-radius: 12px;
 		background: var(--white);
+	}
+
+	/* Upright line that sets the badges apart. */
+	.badges::before {
+		content: '';
+		position: absolute;
+		inset: 4px auto 4px -32px;
+		border-left: 1px solid var(--soft-ink);
 	}
 
 	.badges img {
 		width: auto;
-		height: 56px;
+		height: 52px;
 	}
 
 	@media (max-width: 1100px) {
@@ -171,9 +221,20 @@ const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
 		}
 	}
 
+	/* The badges move below the credits here, so the upright line goes. */
+	@media (max-width: 860px) {
+		.badges {
+			margin-left: 0;
+		}
+
+		.badges::before {
+			display: none;
+		}
+	}
+
 	@media (max-width: 767px) {
 		footer {
-			padding-top: 56px;
+			padding-top: 48px;
 		}
 
 		.newsletter,
@@ -188,7 +249,7 @@ const links = [...nav, { label: 'Our Blog', href: '/blog/' }];
 
 		.columns {
 			gap: 36px;
-			padding-block: 48px;
+			padding-block: 44px;
 		}
 	}
 </style>
