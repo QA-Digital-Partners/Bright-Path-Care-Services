@@ -3,21 +3,11 @@ import { Image } from 'astro:assets';
 import door from '../../assets/hero/caregiver-at-the-door.webp';
 import room from '../../assets/hero/caregiver-garden-room.webp';
 import talk from '../../assets/hero/peer-support-talk.webp';
-import Community from '../../assets/values/community.svg';
-import Compassion from '../../assets/values/compassion.svg';
-import Integrity from '../../assets/values/integrity.svg';
-import Respect from '../../assets/values/respect.svg';
+import { values } from '../../data/values';
 import Button from '../Button.astro';
 
 /** Shared by the three photos of the banner. */
 const size = { widths: [640, 960, 1376, 1920, 2560], sizes: '(max-width: 700px) 150vw, 1240px', quality: 'high' };
-
-const values = [
-	{ title: 'Compassion', text: 'We care deeply about the individuals and families we serve.', Icon: Compassion },
-	{ title: 'Respect', text: 'Every individual deserves dignity and understanding.', Icon: Respect },
-	{ title: 'Integrity', text: 'We operate with honesty and accountability.', Icon: Integrity },
-	{ title: 'Community', text: 'Connection and belonging are essential for well-being.', Icon: Community },
-];
 ---
 
 <section class="banner">

@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import friends from '../../assets/hero/friends-outdoors.jpeg';
+import home from '../../assets/photos/caregiver-senior-home.jpg';
+import SectionTitle from '../home/SectionTitle.astro';
+---
+
+<section class="band" id="mission">
+	<div class="wrap">
+		<div class="row">
+			<div class="photo">
+				<Image src={home} alt="A caregiver embracing a smiling senior woman in a wheelchair" widths={[480, 882]} sizes="(max-width: 900px) 100vw, 590px" quality="high" />
+			</div>
+			<div>
+				<SectionTitle title="Our" accent="Mission" />
+				<p class="lead">
+					At Bright Path Care Services, our mission is to provide compassionate support services that empower individuals to live with dignity, independence,
+					and connection.
+				</p>
+				<p>We treat every individual with respect and kindness, and we tailor every care plan to meet individual needs.</p>
+			</div>
+		</div>
+		<div class="row vision" id="vision">
+			<div class="photo">
+				<Image
+					src={friends}
+					alt="Two friends standing outdoors with their arms around each other"
+					widths={[960, 1280, 1600]}
+					sizes="(max-width: 900px) 180vw, 980px"
+					quality="high"
+				/>
+			</div>
+			<div>
+				<SectionTitle title="Our" accent="Vision" />
+				<p class="lead">
+					We envision communities where individuals receive the support they need to thrive while maintaining independence and personal choice.
+				</p>
+				<p>Whether at home or in shared living, we want every person to feel safe, comfortable, and connected to the people around them.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* The text box of the banner hangs into this space. */
+	.band {
+		padding-top: clamp(64px, 7.5vw, 104px);
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: center;
+		gap: 80px;
+	}
+
+	.row + .row {
+		margin-top: 104px;
+	}
+
+	.lead {
+		margin-block: 24px 16px;
+		font: 400 clamp(20px, 1.8vw, 24px) / 1.45 var(--font-title);
+	}
+
+	/* Photo over a colour block that shows on its lower outer corner. */
+	.photo {
+		position: relative;
+		isolation: isolate;
+		padding: 0 0 24px 24px;
+	}
+
+	.photo::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 35% 35% 0 0;
+		border-radius: 12px;
+		background: #dcefe3;
+	}
+
+	img {
+		width: 100%;
+		height: clamp(340px, 32vw, 430px);
+		border-radius: 12px;
+		object-fit: cover;
+		object-position: center 30%;
+	}
+
+	.vision img {
+		object-position: 66% center;
+	}
+
+	@media (min-width: 901px) {
+		.vision .photo {
+			order: 1;
+			padding: 0 24px 24px 0;
+		}
+
+		.vision .photo::before {
+			inset: 35% 0 0 35%;
+		}
+	}
+
+	.vision .photo::before {
+		background: #ffdfc2;
+	}
+
+	@media (max-width: 900px) {
+		.row {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 32px;
+		}
+
+		.row + .row {
+			margin-top: 64px;
+		}
+
+		.photo {
+			padding: 0 0 16px 16px;
+		}
+
+		img {
+			height: clamp(280px, 56vw, 440px);
+		}
+	}
+</style>

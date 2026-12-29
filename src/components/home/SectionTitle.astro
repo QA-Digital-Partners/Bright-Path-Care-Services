@@ -1,7 +1,7 @@
 ---
 interface Props {
 	/** Small line above the title. */
-	label: string;
+	label?: string;
 	title: string;
 	/** Last words of the title, in orange. */
 	accent: string;
@@ -21,7 +21,7 @@ const pullBack = (line: string) => {
 ---
 
 <h2>
-	<span class="label" style={pullBack(label)}>{label}</span>{' '}
+	{label && <><span class="label" style={pullBack(label)}>{label}</span>{' '}</>}
 	<span class="big" style={pullBack(title)}>{title} <em>{accent}</em></span>
 </h2>
 
@@ -42,7 +42,6 @@ const pullBack = (line: string) => {
 
 	.big {
 		display: block;
-		margin-top: 12px;
 		/* Fits "How It Works" on one line in any column. A section can set its own size. */
 		font-size: var(--title-size, clamp(32px, 12cqi, 58px));
 		font-weight: 700;
@@ -50,6 +49,10 @@ const pullBack = (line: string) => {
 		letter-spacing: 0.02em;
 		text-transform: uppercase;
 		text-wrap: balance;
+	}
+
+	.label + .big {
+		margin-top: 12px;
 	}
 
 	em {

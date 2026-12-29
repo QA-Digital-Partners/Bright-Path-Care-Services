@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/hero/caregiver-wheelchair.jpg';
+---
+
+<section class="banner">
+	<div class="wrap">
+		<Image
+			src={photo}
+			alt="A caregiver hugging a smiling senior woman in a wheelchair by a bright window"
+			widths={[640, 960, 1280, 1600]}
+			sizes="(max-width: 900px) 130vw, 1240px"
+			quality="high"
+			loading="eager"
+			fetchpriority="high"
+		/>
+		<div class="box">
+			<h1>Support That Honors <b>Your Independence</b></h1>
+			<p>
+				Bright Path Care Services offers non-medical home care and shared independent living in Northern Virginia and Missouri, with peer support coming
+				soon through ComfortLine. We help seniors, individuals with disabilities, and their families find the support they need to live with dignity,
+				independence, and connection.
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.banner {
+		padding-block: 32px 72px;
+		background: var(--cream);
+		color: var(--soft-ink);
+		font: 400 17px/1.65 var(--font-copy);
+	}
+
+	.wrap {
+		display: grid;
+	}
+
+	img {
+		grid-area: 1 / 1;
+		width: 100%;
+		height: clamp(460px, 43vw, 590px);
+		border-radius: 12px;
+		object-fit: cover;
+		object-position: center 22%;
+	}
+
+	/* Text box over the empty side of the photo, hanging a little below it. */
+	.box {
+		grid-area: 1 / 1;
+		align-self: end;
+		justify-self: end;
+		width: min(540px, 47%);
+		margin: 48px 40px -40px 0;
+		padding: 44px;
+		border-radius: 12px;
+		background: var(--white);
+		box-shadow: 0 10px 30px rgb(43 43 43 / 0.14);
+	}
+
+	h1 {
+		margin-bottom: 18px;
+		font: 400 clamp(30px, 3vw, 42px) / 1.15 var(--font-title);
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+
+	h1 b {
+		color: var(--green);
+		font-weight: 700;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	@media (max-width: 1100px) {
+		.box {
+			margin-right: 24px;
+			padding: 32px;
+		}
+	}
+
+	/* The box goes under the photo and covers its lower edge. */
+	@media (max-width: 900px) {
+		.banner {
+			padding-block: 24px 56px;
+		}
+
+		img {
+			height: clamp(300px, 62vw, 480px);
+			object-position: 24% 22%;
+		}
+
+		.box {
+			grid-area: 2 / 1;
+			justify-self: center;
+			width: calc(100% - 32px);
+			margin: -48px 0 0;
+			padding: 28px 24px;
+		}
+	}
+</style>
