@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import photo from '../../assets/hero/friends-outdoors.jpeg';
+import photo from '../../assets/hero/caregiver-shoulder-smile.webp';
 import Button from '../Button.astro';
 ---
 
@@ -9,9 +9,9 @@ import Button from '../Button.astro';
 		<div class="photo">
 			<Image
 				src={photo}
-				alt="Two smiling women outdoors with their arms around each other"
-				widths={[960, 1280, 1600]}
-				sizes="(max-width: 900px) 200vw, 1330px"
+				alt="A caregiver smiling at a senior woman in a wheelchair, with her hands on the woman's shoulders"
+				widths={[960, 1376, 2000]}
+				sizes="(max-width: 900px) 160vw, 1060px"
 				quality="high"
 				loading="eager"
 				fetchpriority="high"
@@ -54,7 +54,7 @@ import Button from '../Button.astro';
 		height: clamp(500px, 43.5vw, 600px);
 		border-radius: 10px;
 		object-fit: cover;
-		object-position: 60% center;
+		object-position: 0 center;
 	}
 
 	/* White dots on the lower corner of the photo. */
@@ -123,6 +123,7 @@ import Button from '../Button.astro';
 
 		img {
 			height: clamp(300px, 60vw, 480px);
+			object-position: center 30%;
 		}
 
 		.box {
@@ -143,7 +144,7 @@ import Button from '../Button.astro';
 		}
 
 		img {
-			object-position: 72% center;
+			object-position: 64% center;
 		}
 
 		.box {
