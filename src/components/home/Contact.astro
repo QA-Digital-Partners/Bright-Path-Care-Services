@@ -95,6 +95,11 @@ import SectionTitle from './SectionTitle.astro';
 		padding-block: 24px var(--base);
 	}
 
+	/* Green here instead of the usual orange of the titles. */
+	.details :global(em) {
+		color: var(--green);
+	}
+
 	.lead {
 		margin-block: 20px 36px;
 	}
@@ -113,7 +118,7 @@ import SectionTitle from './SectionTitle.astro';
 		width: 34px;
 		height: 34px;
 		margin-top: 4px;
-		color: var(--orange-title);
+		color: var(--green);
 		stroke-width: 1.4;
 	}
 
@@ -173,16 +178,16 @@ import SectionTitle from './SectionTitle.astro';
 		clip-path: polygon(100% 0, 6% 44%, 2% 50%, 6% 56%, 100% 100%);
 	}
 
-	/* Orange button in the middle. It glows and keeps its colour, like the other slim buttons. */
+	/* Green button in the middle. It glows and keeps its colour, like the other slim buttons. */
 	#contact .form :global(button) {
 		justify-self: center;
-		background: var(--orange-title);
+		background: var(--green);
 		transition: box-shadow 0.3s;
 	}
 
 	#contact .form :global(button:is(:hover, :focus-visible)) {
-		background: var(--orange-title);
-		box-shadow: var(--orange-glow);
+		background: var(--green);
+		box-shadow: var(--green-glow);
 	}
 
 	@media (max-width: 1180px) {
