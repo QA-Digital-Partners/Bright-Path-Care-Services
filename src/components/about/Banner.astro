@@ -2,20 +2,23 @@
 import { Image } from 'astro:assets';
 import photo from '../../assets/hero/caregiver-shoulder-smile.webp';
 import Button from '../Button.astro';
+import Reveal from '../Reveal.astro';
 ---
 
 <section class="banner">
 	<div class="wrap">
 		<div class="photo">
-			<Image
-				src={photo}
-				alt="A caregiver smiling at a senior woman in a wheelchair, with her hands on the woman's shoulders"
-				widths={[960, 1376, 2000]}
-				sizes="(max-width: 900px) 160vw, 1060px"
-				quality="high"
-				loading="eager"
-				fetchpriority="high"
-			/>
+			<Reveal now>
+				<Image
+					src={photo}
+					alt="A caregiver smiling at a senior woman in a wheelchair, with her hands on the woman's shoulders"
+					widths={[960, 1376, 2000]}
+					sizes="(max-width: 900px) 160vw, 1060px"
+					quality="high"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</Reveal>
 		</div>
 		<div class="box">
 			<h1>Support That Honors <b>Your Independence</b></h1>

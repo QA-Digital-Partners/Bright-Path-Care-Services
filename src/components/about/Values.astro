@@ -42,7 +42,8 @@ import SectionTitle from '../home/SectionTitle.astro';
 		align-items: center;
 		justify-content: center;
 		gap: 40px;
-		margin-bottom: 14px;
+		width: fit-content;
+		margin: 0 auto 14px;
 	}
 
 	.head :global(h2) {
@@ -55,7 +56,16 @@ import SectionTitle from '../home/SectionTitle.astro';
 		content: '';
 		width: 84px;
 		height: 34px;
-		background: radial-gradient(circle, var(--green) 5px, transparent 5.6px) 0 0 / 21px 17px;
+		background: var(--green);
+		mask: radial-gradient(circle, #000 5px, transparent 5.6px) 0 0 / 21px 17px;
+		transition: background 0.3s;
+	}
+
+	@media (hover: hover) {
+		.head:hover::before,
+		.head:hover::after {
+			background: var(--orange-title);
+		}
 	}
 
 	ul {

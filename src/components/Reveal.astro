@@ -1,0 +1,66 @@
+---
+interface Props {
+	/** For a photo at the top of the page: plays on load instead of on scroll. */
+	now?: boolean;
+	class?: string;
+}
+
+const { now = false, class: className } = Astro.props;
+---
+
+<div class:list={['reveal', now ? 'now' : 'on-scroll', className]}><slot /></div>
+
+<script>
+	// Photos below the fold wait hidden and uncover once, when they scroll into view.
+	const observer = new IntersectionObserver(
+		(entries) => {
+			for (const { target, isIntersecting, boundingClientRect } of entries) {
+				if (isIntersecting) {
+					target.classList.remove('wait');
+					observer.unobserve(target);
+				} else if (boundingClientRect.top > innerHeight) {
+					target.classList.add('wait');
+				}
+			}
+		},
+		{ threshold: 0.2 },
+	);
+	for (const photo of document.querySelectorAll('.reveal.on-scroll')) observer.observe(photo);
+</script>
+
+<style>
+	.reveal {
+		overflow: clip;
+		border-radius: 10px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.reveal :global(img) {
+			clip-path: inset(0);
+			transition: clip-path 1.2s cubic-bezier(0.3, 0.7, 0.2, 1), transform 1.2s cubic-bezier(0.3, 0.7, 0.2, 1);
+		}
+
+		.wait :global(img) {
+			clip-path: inset(0 100% 0 0);
+			transform: scale(1.15);
+			transition: none;
+		}
+
+		.now :global(img) {
+			animation: uncover 1.5s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+		}
+
+		@media (hover: hover) {
+			.reveal:hover :global(img) {
+				transform: scale(1.05);
+			}
+		}
+	}
+
+	@keyframes uncover {
+		from {
+			clip-path: inset(0 100% 0 0);
+			transform: scale(1.15);
+		}
+	}
+</style>
