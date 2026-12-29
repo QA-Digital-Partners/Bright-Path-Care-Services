@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import photo from '../../assets/photos/friends-laughing.jpg';
+import photo from '../../assets/photos/caregiver-high-five.webp';
 import { site } from '../../data/site';
 import Button from '../Button.astro';
 import SectionTitle from './SectionTitle.astro';
@@ -8,7 +8,7 @@ import SectionTitle from './SectionTitle.astro';
 
 <section class="band" id="get-started">
 	<div class="stage">
-		<Image class="photo" src={photo} alt="Friends laughing together outdoors" widths={[600, 900, 1300, 1600]} sizes="(max-width: 1000px) 100vw, 48vw" />
+		<Image class="photo" src={photo} alt="A caregiver and a man in a wheelchair high-fiving over a board game" widths={[640, 960, 1360, 2000]} sizes="(max-width: 1000px) max(100vw, 420px), 51vw" />
 		<div class="tint" aria-hidden="true"></div>
 		<div class="fold" aria-hidden="true"></div>
 		<div class="panel-main" aria-hidden="true"></div>
@@ -60,7 +60,7 @@ import SectionTitle from './SectionTitle.astro';
 		width: 50.5%;
 		height: 74%;
 		object-fit: cover;
-		object-position: center 48%;
+		object-position: center 40%;
 	}
 
 	.tint {
@@ -151,6 +151,7 @@ import SectionTitle from './SectionTitle.astro';
 			width: 100%;
 			height: clamp(280px, 52vw, 420px);
 			margin-top: -61px;
+			object-position: center 22%;
 		}
 
 		.stage > .tint {
