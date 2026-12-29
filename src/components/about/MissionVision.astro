@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import together from '../../assets/photos/community-embrace.jpg';
-import kitchen from '../../assets/photos/light-housekeeping.jpg';
+import friends from '../../assets/photos/friends-board-game.webp';
+import painting from '../../assets/photos/painting-together.webp';
 import { site } from '../../data/site';
 import Button from '../Button.astro';
 import SectionTitle from '../home/SectionTitle.astro';
@@ -12,8 +12,8 @@ const blocks = [
 		id: 'mission',
 		accent: 'Mission',
 		button: 'bright',
-		photo: kitchen,
-		alt: 'A caregiver and a senior woman washing dishes together in a bright kitchen',
+		photo: painting,
+		alt: 'A smiling woman helping another woman paint on a small easel',
 		text: [
 			'At Bright Path Care Services, our mission is to provide compassionate support services that empower individuals to live with dignity, independence, and connection.',
 			'We treat every individual with respect and kindness, and we tailor every care plan to meet individual needs.',
@@ -23,8 +23,8 @@ const blocks = [
 		id: 'vision',
 		accent: 'Vision',
 		button: 'green',
-		photo: together,
-		alt: 'A row of people seen from behind with their arms around each other',
+		photo: friends,
+		alt: 'Four friends, two of them in wheelchairs, laughing around a board game in a living room',
 		text: [
 			'We envision communities where individuals receive the support they need to thrive while maintaining independence and personal choice.',
 			'Whether at home or in shared living, we want every person to feel safe, comfortable, and connected to the people around them.',
@@ -38,7 +38,7 @@ const blocks = [
 		{
 			blocks.map(({ id, accent, button, photo, alt, text }) => (
 				<div class="row" id={id}>
-					<Image src={photo} alt={alt} widths={[640, 1024, 1600]} sizes="(max-width: 900px) 110vw, 860px" quality="high" />
+					<Image src={photo} alt={alt} widths={[640, 1024, 1720]} sizes="(max-width: 900px) 100vw, 860px" quality="high" />
 					<div class="box">
 						<Quote />
 						<div class="copy">
@@ -75,21 +75,21 @@ const blocks = [
 	.row {
 		display: grid;
 		grid-template-columns: 5% 26% 29% 40%;
-		align-items: center;
+		align-items: start;
 		scroll-margin-top: 24px;
 	}
 
 	img {
 		grid-area: 1 / 3 / 2 / 5;
 		width: 100%;
-		height: clamp(400px, 33vw, 450px);
+		aspect-ratio: 12 / 7;
 		border-radius: 10px;
 		object-fit: cover;
-		object-position: center 22%;
+		object-position: center 80%;
 	}
 
 	#vision img {
-		object-position: center 92%;
+		object-position: center 40%;
 	}
 
 	/* The vision is the green one of the two. */
@@ -104,6 +104,8 @@ const blocks = [
 	.box {
 		position: relative;
 		grid-area: 1 / 2 / 2 / 4;
+		/* Starts below the faces of the photo, and hangs a little under it. */
+		margin-top: 36%;
 		display: flex;
 		gap: 12px;
 		padding: 28px 32px 30px 12px;
@@ -161,13 +163,7 @@ const blocks = [
 
 		img {
 			grid-area: 1 / 1;
-			height: clamp(260px, 52vw, 420px);
-		}
-
-		/* Leaves the people above the text box. */
-		#vision img {
-			object-position: center 100%;
-			height: clamp(290px, 60vw, 480px);
+			aspect-ratio: 3 / 2;
 		}
 
 		.box {
