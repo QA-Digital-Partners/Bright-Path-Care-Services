@@ -1,7 +1,7 @@
-import companion from '../assets/stock/reading-on-the-sofa.webp';
-import housekeeping from '../assets/stock/washing-dishes.webp';
-import personal from '../assets/stock/brushing-hair.webp';
-import respite from '../assets/stock/daughter-and-mother.webp';
+import companion from '../assets/stock/laughing-over-a-game.webp';
+import housekeeping from '../assets/stock/vacuuming-the-living-room.webp';
+import personal from '../assets/stock/doing-her-hair.webp';
+import respite from '../assets/stock/grandmother-hug.webp';
 
 /** The four types of home care, on the Home Care Services page. */
 export const care = [
@@ -11,7 +11,7 @@ export const care = [
 		listTitle: 'Includes:',
 		items: ['Conversation and companionship', 'Recreational activities', 'Errands and transportation', 'Meal companionship'],
 		image: companion,
-		alt: 'A caregiver reading a book with a senior man on a sofa',
+		alt: 'A young woman and a senior man laughing over a dice game on a sofa',
 	},
 	{
 		title: 'Personal Care Assistance',
@@ -19,7 +19,7 @@ export const care = [
 		listTitle: 'Includes:',
 		items: ['Bathing and grooming', 'Dressing assistance', 'Mobility assistance', 'Toileting support'],
 		image: personal,
-		alt: 'A caregiver brushing the hair of a senior man by a window',
+		alt: 'A caregiver doing the hair of a senior woman at home',
 	},
 	{
 		title: 'Light Housekeeping',
@@ -27,7 +27,7 @@ export const care = [
 		listTitle: 'Includes:',
 		items: ['Laundry, folding, and ironing', 'Dishwashing', 'Tidying and organization', 'General cleaning and vacuuming', 'Dusting'],
 		image: housekeeping,
-		alt: 'A woman washing the dishes in a bright kitchen',
+		alt: 'A woman vacuuming a bright living room while a man sits on the sofa',
 	},
 	{
 		title: 'Respite Care',
@@ -35,6 +35,6 @@ export const care = [
 		listTitle: 'Benefits:',
 		items: ['Prevent caregiver burnout', 'Flexible scheduling', 'Peace of mind for families'],
 		image: respite,
-		alt: 'A woman and her elderly mother holding hands and smiling in a garden',
+		alt: 'A young woman and an older woman smiling in a warm hug',
 	},
 ];
