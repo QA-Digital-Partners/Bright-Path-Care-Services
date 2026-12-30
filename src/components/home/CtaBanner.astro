@@ -104,9 +104,16 @@ import SectionTitle from './SectionTitle.astro';
 		width: min(500px, 44%);
 	}
 
+	/* Light first line, bold second one. */
+	.copy :global(.big) {
+		font-weight: 300;
+	}
+
 	/* The usual orange of the titles is too faint on this panel. */
 	.copy :global(em) {
+		display: block;
 		color: var(--green);
+		font-weight: 700;
 	}
 
 	p {
