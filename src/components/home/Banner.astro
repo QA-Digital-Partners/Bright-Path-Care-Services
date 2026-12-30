@@ -5,12 +5,14 @@ import room from '../../assets/hero/caregiver-garden-room.webp';
 import talk from '../../assets/hero/peer-support-talk.webp';
 import { values } from '../../data/values';
 import Button from '../Button.astro';
+import WarmBackground from '../WarmBackground.astro';
 
 /** Shared by the three photos of the banner. */
 const size = { widths: [640, 960, 1376, 1920, 2560], sizes: '(max-width: 700px) 150vw, 1240px', quality: 'high' };
 ---
 
 <section class="banner">
+	<WarmBackground />
 	<div class="wrap">
 		<div class="top">
 			<h1>Compassionate Support. <b>Independent Living</b></h1>
@@ -58,8 +60,8 @@ const size = { widths: [640, 960, 1376, 1920, 2560], sizes: '(max-width: 700px) 
 
 <style>
 	.banner {
+		position: relative;
 		padding-block: 32px 80px;
-		background: var(--cream);
 		color: var(--soft-ink);
 		font: 400 17px/1.65 var(--font-copy);
 	}

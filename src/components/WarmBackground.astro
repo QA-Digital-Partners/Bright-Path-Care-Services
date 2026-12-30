@@ -1,0 +1,33 @@
+---
+/**
+ * Soft yellow background for the first section of a page. It starts at the top of the page, behind the header.
+ * The section needs `position: relative`.
+ */
+import { Image } from 'astro:assets';
+import background from '../assets/warm-background.webp';
+---
+
+<Image class="warm-background" src={background} alt="" widths={[1000, 2000]} sizes="100vw" loading="eager" />
+
+<style>
+	.warm-background {
+		--header: 112px;
+		position: absolute;
+		top: calc(-1 * var(--header));
+		left: 0;
+		z-index: -1;
+		width: 100%;
+		height: calc(100% + var(--header));
+		object-fit: cover;
+	}
+
+	:global(body:has(.warm-background) > header) {
+		background: none;
+	}
+
+	@media (max-width: 1160px) {
+		.warm-background {
+			--header: 104px;
+		}
+	}
+</style>

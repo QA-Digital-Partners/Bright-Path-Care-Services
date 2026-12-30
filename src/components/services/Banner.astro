@@ -2,14 +2,14 @@
 import { Image } from 'astro:assets';
 import people from '../../assets/services/caregiver-talk.webp';
 import house from '../../assets/services/house.webp';
-import background from '../../assets/services/warm-background.webp';
 import Quote from '../about/Quote.astro';
 import Button from '../Button.astro';
 import Reveal from '../Reveal.astro';
+import WarmBackground from '../WarmBackground.astro';
 ---
 
 <section class="scene">
-	<Image class="background" src={background} alt="" widths={[1000, 2000]} sizes="100vw" loading="eager" />
+	<WarmBackground />
 	<div class="wrap">
 		<div class="copy">
 			<h1>Care That Meets You <b>Where You Are</b></h1>
@@ -54,26 +54,10 @@ import Reveal from '../Reveal.astro';
 
 <style>
 	.scene {
-		--header: 112px;
 		position: relative;
 		padding-block: 48px 72px;
 		color: var(--soft-ink);
 		font: 400 16px/1.6 var(--font-copy);
-	}
-
-	/* The background starts at the top of the page, behind the header. */
-	.background {
-		position: absolute;
-		top: calc(-1 * var(--header));
-		left: 0;
-		z-index: -1;
-		width: 100%;
-		height: calc(100% + var(--header));
-		object-fit: cover;
-	}
-
-	:global(body:has(.scene) > header) {
-		background: none;
 	}
 
 	.wrap {
@@ -164,12 +148,6 @@ import Reveal from '../Reveal.astro';
 		top: 90.5%;
 		left: 65.3%;
 		rotate: 180deg;
-	}
-
-	@media (max-width: 1160px) {
-		.scene {
-			--header: 104px;
-		}
 	}
 
 	@media (max-width: 900px) {
