@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import homeCarePhoto from '../../assets/hero/caregiver-wheelchair.jpg';
-import comfortLinePhoto from '../../assets/hero/peer-support-talk.webp';
-import housingPhoto from '../../assets/photos/shared-living.png';
+import comfortLinePhoto from '../../assets/services/cooking-together.webp';
+import housingPhoto from '../../assets/services/cooking-with-caregiver.webp';
+import homeCarePhoto from '../../assets/services/phone-call-sofa.webp';
 import { services } from '../../data/site';
 import Button from '../Button.astro';
+import Quote from '../about/Quote.astro';
 import CheckList from '../CheckList.astro';
 import Reveal from '../Reveal.astro';
 import SectionTitle from '../home/SectionTitle.astro';
@@ -31,8 +32,7 @@ const rows = [
 		],
 		rates: [['$30 – $60 per hour,', 'depending on the level and complexity of care needed.']],
 		photo: homeCarePhoto,
-		position: '15% center',
-		alt: 'A caregiver with an arm around a senior woman in a wheelchair, both smiling at each other',
+		alt: 'A smiling woman with gray hair talking on the phone on her living room couch',
 		cta: 'Learn More',
 	},
 	{
@@ -46,8 +46,7 @@ const rows = [
 			['Private:', 'starting at $2,000.'],
 		],
 		photo: housingPhoto,
-		position: 'center',
-		alt: 'A senior couple laughing together on a bench outside a brick residence',
+		alt: 'A caregiver and a senior woman cooking and preparing meals together in a kitchen',
 		cta: 'Learn More',
 	},
 	{
@@ -58,33 +57,33 @@ const rows = [
 		text: 'A peer support hotline for anyone who needs someone to talk to. ComfortLine offers understanding, encouragement, and compassionate listening from people with shared experiences. It is not a clinical or crisis line.',
 		rates: [['Plans from $79/month', '']],
 		photo: comfortLinePhoto,
-		position: '25% center',
-		alt: 'Two women talking on a couch, one of them holding the other’s hand',
+		alt: 'A man in a wheelchair frying an egg at the table next to a smiling friend',
 	},
 ];
 ---
 
 <div class="services">
 	{
-		rows.map(({ id, title, accent, text, listTitle, items, rates, photo, position, alt, cta, href }, i) => (
+		rows.map(({ id, title, accent, text, listTitle, items, rates, photo, alt, cta, href }, i) => (
 			<section class:list={['service', { turned: i % 2 }]} id={id}>
 				<div class="wrap">
-					<Reveal class="photo">
-						<Image
-							src={photo}
-							alt={alt}
-							style={`object-position: ${position}`}
-							widths={[640, 1024, 1600]}
-							sizes="(max-width: 900px) 100vw, 960px"
-							quality="high"
-						/>
-					</Reveal>
-					<div class="box">
-						<div class="head">
-							<SectionTitle title={title} accent={accent} />
+					<div class="head">
+						<SectionTitle title={title} accent={accent} />
+					</div>
+					<div class="framed">
+						<div class="mark close">
+							<Quote />
 						</div>
+						<Reveal class="photo">
+							<Image src={photo} alt={alt} widths={[440, 660, 882]} sizes="(max-width: 900px) 80vw, 440px" quality="high" />
+						</Reveal>
+						<div class="mark open">
+							<Quote />
+						</div>
+					</div>
+					<div class="details">
 						<p>{text}</p>
-						<h3>{listTitle}</h3>
+						<h3 set:html={listTitle.replace(/:$/, '<b>:</b>')} />
 						<CheckList items={items} color={i % 2 ? 'var(--green)' : 'var(--orange-title)'} />
 						<div class="rates">
 							{rates.map(([rate, note]) => (
@@ -104,128 +103,146 @@ const rows = [
 </div>
 
 <style>
-	/* A strip of cream behind the outer half of each photo, on alternate sides. */
 	.service {
-		padding-block: 56px;
-		background: linear-gradient(90deg, var(--white) 69.7%, var(--cream) 0);
+		--accent: var(--orange-title);
+		padding-block: 72px;
+		background: #f8f8f8;
 		color: var(--soft-ink);
-		font: 400 16px/1.6 var(--font-copy);
-	}
-
-	.turned {
-		background: linear-gradient(270deg, var(--white) 69.7%, var(--cream) 0);
+		font: 400 17px/1.65 var(--font-copy);
 	}
 
 	.wrap {
 		display: grid;
-		grid-template-columns: 38% 7% 55%;
-		align-items: center;
-	}
-
-	.wrap :global(.photo) {
-		grid-area: 1 / 2 / 2 / 4;
-	}
-
-	.box {
-		position: relative;
-		grid-area: 1 / 1 / 2 / 3;
-		padding: 32px 32px 34px 0;
-		border-radius: 0 10px 10px 0;
-		background: var(--white);
-		box-shadow: 0 5px 5px -2px rgb(43 43 43 / 0.16);
+		grid-template: 'head head' auto 'photo details' auto / minmax(0, 46fr) minmax(0, 54fr);
+		column-gap: 5%;
+		align-items: start;
 	}
 
 	/* The second service is the mirror image, and the green one. */
+	.turned {
+		--accent: var(--green);
+		background: var(--cream);
+	}
+
 	.turned .wrap {
-		grid-template-columns: 55% 7% 38%;
+		grid-template: 'head photo' auto 'details photo' auto / minmax(0, 54fr) minmax(0, 46fr);
 	}
 
-	.turned .wrap :global(.photo) {
-		grid-area: 1 / 1 / 2 / 3;
-	}
-
-	.turned .box {
-		grid-area: 1 / 2 / 2 / 4;
-		padding: 32px 0 34px 32px;
-		border-radius: 10px 0 0 10px;
+	.turned .head {
+		align-self: end;
 	}
 
 	.turned :global(em) {
 		color: var(--green);
 	}
 
-	img {
-		width: 100%;
-		height: clamp(460px, 42vw, 560px);
-		border-radius: 10px;
-		object-fit: cover;
+	.head {
+		--title-size: clamp(26px, 3vw, 42px);
+		grid-area: head;
+		margin-bottom: 32px;
 	}
 
-	.head {
-		--title-size: clamp(26px, 2.6vw, 38px);
-		margin-bottom: 16px;
+	.turned .head {
+		margin-bottom: 8px;
+	}
+
+	/* The quote marks stand beside the photo: top right and bottom left. */
+	.framed {
+		display: grid;
+		grid-area: photo;
+		grid-template-columns: var(--mark) minmax(0, 440px) var(--mark);
+		gap: 10px;
+		justify-content: center;
+		--mark: 42px;
+	}
+
+	.framed :global(.photo) {
+		grid-area: 1 / 2;
+	}
+
+	img {
+		width: 100%;
+	}
+
+	.mark :global(svg) {
+		width: 100%;
+		height: auto;
+	}
+
+	.open {
+		grid-area: 1 / 1;
+		align-self: end;
+	}
+
+	.close {
+		grid-area: 1 / 3;
+		align-self: start;
+		margin-top: 8px;
+		rotate: 180deg;
+	}
+
+	.details {
+		grid-area: details;
+		padding-top: 12px;
 	}
 
 	h3 {
-		margin: 18px 0 8px;
-		font: 700 18px/1.4 var(--font-title);
+		margin: 28px 0 12px;
+		font: 800 22px/1.4 var(--font-title);
 	}
 
-	.box :global(ul) {
+	h3 :global(b) {
+		color: var(--accent);
+	}
+
+	.details :global(ul) {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 6px 16px;
+		gap: 12px 20px;
 	}
 
 	.rates {
-		margin: 20px 0 22px;
-		padding-top: 16px;
+		margin: 28px 0;
+		padding-top: 24px;
 		border-top: 1px solid var(--line);
 	}
 
 	.rates b {
-		font: 800 20px/1.4 var(--font-title);
+		font: 800 22px/1.4 var(--font-title);
 	}
 
 	@media (max-width: 900px) {
-		.service,
-		.turned {
-			padding-block: 28px;
-			background: var(--white);
+		.service {
+			padding-block: 48px;
 		}
 
 		.wrap,
 		.turned .wrap {
-			grid-template-columns: minmax(0, 1fr);
+			grid-template: 'head' auto 'photo' auto 'details' auto / minmax(0, 1fr);
 		}
 
-		.wrap :global(.photo),
-		.turned .wrap :global(.photo) {
-			grid-area: 1 / 1;
+		.head,
+		.turned .head {
+			--title-size: clamp(26px, 5vw, 38px);
+			margin-bottom: 24px;
 		}
 
-		img {
-			height: auto;
-			aspect-ratio: 3 / 2;
-		}
-
-		.box,
-		.turned .box {
-			grid-area: 2 / 1;
-			margin: -44px 28px 0 0;
-			padding: 24px 24px 28px 0;
-			border-radius: 0 10px 10px 0;
-		}
-
-		.turned .box {
-			margin: -44px 0 0 28px;
-			padding: 24px 0 28px 24px;
-			border-radius: 10px 0 0 10px;
+		.details {
+			padding-top: 28px;
 		}
 	}
 
 	@media (max-width: 480px) {
-		.box :global(ul) {
+		.service {
+			font-size: 16px;
+		}
+
+		.framed {
+			--mark: 26px;
+			gap: 7px;
+		}
+
+		.details :global(ul) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
