@@ -40,7 +40,7 @@ const blocks = [
 			blocks.map(({ id, accent, button, photo, alt, text }) => (
 				<div class="row" id={id}>
 					<Reveal class="photo" at={0.1}>
-						<Image src={photo} alt={alt} widths={[640, 1024, 1720]} sizes="(max-width: 900px) 100vw, 860px" quality="high" loading="eager" fetchpriority="low" />
+						<Image src={photo} alt={alt} widths={[640, 1024, 1720]} sizes="(max-width: 900px) 100vw, 860px" quality={88} loading="eager" fetchpriority="low" />
 					</Reveal>
 					<div class="box">
 						<Quote />

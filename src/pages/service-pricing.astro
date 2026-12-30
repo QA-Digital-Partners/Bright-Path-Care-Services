@@ -1,8 +1,8 @@
 ---
-import talkPhoto from '../assets/photos/caregiver-conversation.jpg';
-import gardenPhoto from '../assets/photos/garden-wheelchair-walk.webp';
-import ctaPhoto from '../assets/photos/holding-hands.webp';
-import whyPhoto from '../assets/hero/peer-support-talk.webp';
+import laptopPhoto from '../assets/stock/couple-with-laptop.webp';
+import advisorPhoto from '../assets/stock/couple-with-advisor.webp';
+import ctaPhoto from '../assets/stock/handshake.webp';
+import whyPhoto from '../assets/stock/reviewing-the-details.webp';
 import PhotoPair from '../components/banners/PhotoPair.astro';
 import Contact from '../components/home/Contact.astro';
 import CtaBanner from '../components/home/CtaBanner.astro';
@@ -20,11 +20,10 @@ import Layout from '../layouts/Layout.astro';
 		accent="No Surprises"
 		href="#prices"
 		large={{
-			src: gardenPhoto,
-			alt: 'A caregiver and a senior woman in a wheelchair laughing together in a garden',
-			position: '62% center',
+			src: advisorPhoto,
+			alt: 'A senior couple smiling while an advisor shows them the details on a tablet',
 		}}
-		small={{ src: talkPhoto, alt: 'Two women talking and smiling on a sofa, one holding the other’s arm', position: '55% center' }}
+		small={{ src: laptopPhoto, alt: 'A senior couple laughing in front of a laptop at home' }}
 	>
 		Understanding the cost of care is an important part of planning for long-term support. We keep our pricing transparent and easy to understand, so
 		you can choose the right services for your needs and budget.
@@ -83,8 +82,8 @@ import Layout from '../layouts/Layout.astro';
 			{ title: 'Help With the Details', text: 'We support you through scheduling, billing, and care coordination.' },
 		]}
 		photo={whyPhoto}
-		alt="Two women talking on a sofa, one of them with a clipboard"
-		position="50% center"
+		alt="A senior couple and an advisor going over a document next to a laptop"
+		position="56% center"
 	/>
 	<CtaBanner
 		label="Ready to Get Started?"
@@ -92,11 +91,9 @@ import Layout from '../layouts/Layout.astro';
 		lead="Tell us about your care needs,"
 		text="and we’ll prepare a custom care plan with exact pricing."
 		photo={ctaPhoto}
-		alt="Two hands gently holding the hand of an older person"
-		position="center 52%"
-		phonePosition="center 55%"
-		zoom={1.24}
-		shift={12}
+		alt="A close-up of two people shaking hands"
+		position="center 45%"
+		phonePosition="22% center"
 		top="64px"
 	/>
 	<Faq

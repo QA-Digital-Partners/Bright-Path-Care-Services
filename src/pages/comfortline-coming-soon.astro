@@ -1,8 +1,8 @@
 ---
-import bannerPhoto from '../assets/hero/peer-support-talk.webp';
-import whyPhoto from '../assets/photos/community-embrace.jpg';
-import ctaPhoto from '../assets/photos/joined-hands.webp';
-import introPhoto from '../assets/services/phone-call-sofa.webp';
+import bannerPhoto from '../assets/stock/peer-conversation.webp';
+import whyPhoto from '../assets/stock/support-circle.webp';
+import ctaPhoto from '../assets/stock/man-on-the-phone.webp';
+import introPhoto from '../assets/stock/woman-on-the-phone.webp';
 import SpeechBubble from '../components/banners/SpeechBubble.astro';
 import Button from '../components/Button.astro';
 import Contact from '../components/home/Contact.astro';
@@ -20,7 +20,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="ComfortLine (Coming Soon)">
 	<SpeechBubble
 		photo={bannerPhoto}
-		alt="Two women talking and holding hands on a sofa"
+		alt="A man talking with a woman who listens to him on a sofa"
 		label="Coming Soon"
 		title="You Don’t Have to"
 		accent="Face It Alone"
@@ -50,7 +50,7 @@ import Layout from '../layouts/Layout.astro';
 			},
 		]}
 		photo={introPhoto}
-		alt="A smiling woman with gray hair talking on the phone on her living room couch"
+		alt="A woman talking on the phone on her sofa"
 	/>
 	<section class="band plans" id="plans">
 		<div class="wrap">
@@ -88,8 +88,8 @@ import Layout from '../layouts/Layout.astro';
 			{ title: 'Clear Monthly Plans', text: 'You know the price and the number of calls from the start.' },
 		]}
 		photo={whyPhoto}
-		alt="A row of people seen from behind with their arms around each other"
-		position="center bottom"
+		alt="People sitting in a circle and holding hands in a support group"
+		position="10% center"
 	/>
 	<CtaBanner
 		label="Coming Soon"
@@ -97,11 +97,11 @@ import Layout from '../layouts/Layout.astro';
 		lead="Join our mailing list"
 		text="and we’ll notify you when ComfortLine is ready."
 		photo={ctaPhoto}
-		alt="Several people joining their hands in the center"
-		position="left center"
-		phonePosition="left center"
-		zoom={1.3}
-		shift={-9}
+		alt="An older man smiling while he talks on the phone"
+		position="center 38%"
+		zoom={1.18}
+		shift={8.5}
+		phonePosition="85% center"
 		top="64px"
 		buttons={[
 			{ label: 'Join the Waitlist', href: '#contact' },

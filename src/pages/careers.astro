@@ -1,10 +1,10 @@
 ---
-import bannerPhoto from '../assets/photos/careers-team.jpg';
-import caregivers from '../assets/photos/caregivers.jpg';
-import peerSupport from '../assets/photos/community-embrace.jpg';
-import ctaPhoto from '../assets/photos/joined-hands.webp';
-import supportStaff from '../assets/photos/support-staff.jpg';
-import introPhoto from '../assets/services/cooking-with-caregiver.webp';
+import bannerPhoto from '../assets/stock/team-outdoors.webp';
+import caregivers from '../assets/stock/caregiver-with-groceries.webp';
+import peerSupport from '../assets/stock/peer-group.webp';
+import ctaPhoto from '../assets/stock/team-hands.webp';
+import supportStaff from '../assets/stock/support-staff-headset.webp';
+import introPhoto from '../assets/stock/smiling-caregiver.webp';
 import WidePhoto from '../components/banners/WidePhoto.astro';
 import CtaBanner from '../components/home/CtaBanner.astro';
 import SectionTitle from '../components/home/SectionTitle.astro';
@@ -19,11 +19,11 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 <Layout title="Careers">
 	<WidePhoto
 		photo={bannerPhoto}
-		alt="Four smiling caregivers in blue uniforms standing side by side with their arms crossed"
+		alt="Four smiling people outdoors with shirts that spell the word team"
 		title="Do Work That Matters."
 		accent="Join Our Team"
 		href="#about"
-		position="center 22%"
+		position="center 9%"
 		phonePosition="center 25%"
 	>
 		Bright Path Care Services is always looking for compassionate, dependable individuals who are passionate about helping others.
@@ -38,7 +38,7 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 			{ title: 'Where we serve:', items: ['Northern Virginia', 'Jackson, Clay, and Cass Counties, Missouri'] },
 		]}
 		photo={introPhoto}
-		alt="A caregiver and a senior woman cooking and preparing meals together in a kitchen"
+		alt="A smiling caregiver, with a colleague helping a senior man behind her"
 	/>
 	<section class="band" id="positions">
 		<div class="wrap">
@@ -52,22 +52,21 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 						title: 'Caregivers',
 						text: 'Help people at home with companionship, personal care, light housekeeping, and respite for their families.',
 						image: caregivers,
-						alt: 'A caregiver smiling at a senior man who holds a cane',
+						alt: 'A smiling caregiver carrying a crate of fresh groceries into a home',
 						button: apply,
 					},
 					{
 						title: 'Support Staff',
 						text: 'Support our clients, residents, and care team in their day-to-day needs.',
 						image: supportStaff,
-						alt: 'A smiling woman with a tablet talking with two seniors',
+						alt: 'A smiling woman with a headset working at a desk',
 						button: apply,
 					},
 					{
 						title: 'Peer Support Specialists',
 						text: 'Offer understanding and encouragement from your own experience through ComfortLine, our upcoming peer support hotline.',
 						image: peerSupport,
-						alt: 'A row of people seen from behind with their arms around each other',
-						position: 'center bottom',
+						alt: 'People sitting in a circle and talking in a support group',
 						button: apply,
 					},
 				]}
@@ -81,10 +80,10 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 		text="and tell us about yourself. If you have questions first, give us a call."
 		photo={ctaPhoto}
 		alt="Several people joining their hands in the center"
-		position="left center"
-		phonePosition="left center"
-		zoom={1.3}
-		shift={-9}
+		position="center 62%"
+		phonePosition="45% center"
+		zoom={1.36}
+		shift={-17}
 		top="64px"
 		buttons={[apply, { label: 'Call Us Today', href: site.phoneHref }]}
 	/>

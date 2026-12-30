@@ -30,7 +30,7 @@ const { photos, title, accent, href } = Astro.props;
 								alt={alt}
 								widths={[480, 800, 1200, 1600]}
 								sizes="(max-width: 900px) 100vw, 860px"
-								quality="high"
+								quality={88}
 								loading="eager"
 								fetchpriority={i === 1 ? 'high' : 'low'}
 								style={position && `object-position: ${position}`}

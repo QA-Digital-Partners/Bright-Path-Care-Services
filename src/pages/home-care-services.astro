@@ -1,8 +1,8 @@
 ---
-import bannerPhoto from '../assets/hero/caregiver-wheelchair.jpg';
-import introPhoto from '../assets/hero/caregiver-at-the-door.webp';
-import ctaPhoto from '../assets/hero/caregiver-garden-room.webp';
-import whyPhoto from '../assets/photos/caregiver-senior-home.jpg';
+import bannerPhoto from '../assets/stock/groceries-at-home.webp';
+import introPhoto from '../assets/stock/caregiver-by-the-chair.webp';
+import ctaPhoto from '../assets/stock/stretching-together.webp';
+import whyPhoto from '../assets/stock/writing-the-plan.webp';
 import PhotoCard from '../components/banners/PhotoCard.astro';
 import Button from '../components/Button.astro';
 import Contact from '../components/home/Contact.astro';
@@ -20,12 +20,12 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="Home Care Services">
 	<PhotoCard
 		photo={bannerPhoto}
-		alt="A caregiver in blue scrubs hugging a smiling senior woman in a wheelchair"
+		alt="A smiling caregiver bringing fresh groceries to a senior man at his home"
 		title="The Help You Need,"
 		accent="In the Home You Love"
 		href="#about"
-		position="left 20%"
-		phonePosition="34% center"
+		position="left top"
+		phonePosition="20% center"
 	>
 		Bright Path Care Services provides professional non-medical home care, designed to help individuals remain safe, comfortable, and independent in
 		their own homes.
@@ -42,8 +42,7 @@ import Layout from '../layouts/Layout.astro';
 			},
 		]}
 		photo={introPhoto}
-		alt="A senior woman greeting a caregiver at her front door"
-		position="72% center"
+		alt="A smiling caregiver standing behind a senior man who waves from his chair"
 	/>
 	<section class="band types" id="types-of-care">
 		<div class="wrap">
@@ -75,8 +74,8 @@ import Layout from '../layouts/Layout.astro';
 			{ title: 'Support for the Whole Family', text: 'Respite care gives family caregivers time to rest.' },
 		]}
 		photo={whyPhoto}
-		alt="A caregiver hugging a senior woman in a wheelchair at home"
-		position="center"
+		alt="A caregiver writing down a plan at the table next to a senior man"
+		position="58% center"
 	/>
 	<CtaBanner
 		label="Need a Hand at Home?"
@@ -84,11 +83,9 @@ import Layout from '../layouts/Layout.astro';
 		lead="Tell us about your day,"
 		text="and we’ll help you find the support that fits it."
 		photo={ctaPhoto}
-		alt="A caregiver holding hands with a senior woman while they talk by a garden window"
-		position="center 47%"
-		phonePosition="82% 60%"
-		zoom={1.15}
-		shift={7.5}
+		alt="A caregiver doing arm exercises with a senior man in a bright living room"
+		position="center 30%"
+		phonePosition="85% center"
 		top="64px"
 	/>
 	<Faq

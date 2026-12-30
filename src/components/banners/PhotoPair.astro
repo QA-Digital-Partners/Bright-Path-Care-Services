@@ -45,7 +45,7 @@ const { title, accent, href, large, small } = Astro.props;
 						style={large.position && `object-position: ${large.position}`}
 						widths={[600, 976, 1600]}
 						sizes="(max-width: 900px) 72vw, 530px"
-						quality="high"
+						quality={88}
 						loading="eager"
 						fetchpriority="high"
 					/>
@@ -59,7 +59,7 @@ const { title, accent, href, large, small } = Astro.props;
 						style={small.position && `object-position: ${small.position}`}
 						widths={[480, 770, 1200]}
 						sizes="(max-width: 900px) 56vw, 420px"
-						quality="high"
+						quality={88}
 						loading="eager"
 						fetchpriority="high"
 					/>

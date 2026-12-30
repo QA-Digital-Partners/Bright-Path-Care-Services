@@ -3,8 +3,8 @@ title: Questions to Ask Before Choosing a Shared Home
 summary: Living with others can bring company and lower costs. These questions will help you see if a home is right for you.
 topic: Shared Living
 order: 2
-photo: ../../assets/photos/bright-living-room.webp
-alt: A bright living room with a gray sofa, a dining table and a balcony
+photo: ../../assets/stock/cozy-living-room.webp
+alt: A cozy living room with a sofa, plants and a big window
 ---
 
 In a shared home, you have your own place to rest and people around you when you want company. It can be a good option if you want to stay independent without living alone.

@@ -19,7 +19,7 @@ const { photo, alt, side = 'left', position = 'center' } = Astro.props;
 <div class="framed" style={`--side: ${side === 'left' ? -1 : 1}; --position: ${position}`}>
 	<div class="mark close"><Quote /></div>
 	<Reveal class="photo">
-		<Image src={photo} alt={alt} widths={[440, 660, 882, 1320]} sizes="(max-width: 900px) 80vw, 440px" quality="high" />
+		<Image src={photo} alt={alt} widths={[440, 660, 882, 1320]} sizes="(max-width: 900px) 80vw, 440px" quality={88} />
 	</Reveal>
 	<div class="mark open"><Quote /></div>
 </div>

@@ -23,6 +23,7 @@ Sitio web construido con [Astro](https://astro.build). Requiere Node.js 22.23.4 
 - `src/data/housing.ts`: camas y vacantes de cada estado.
 - `src/data/forms.ts`: campos de los formularios.
 - `src/assets/`: imágenes, que Astro optimiza al generar el sitio.
+- `src/assets/stock/`: fotos gratuitas de Pexels; su `README.md` dice de dónde viene cada una.
 
 ## Formularios
 

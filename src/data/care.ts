@@ -1,7 +1,7 @@
-import companion from '../assets/photos/companion-care.jpg';
-import housekeeping from '../assets/photos/light-housekeeping.jpg';
-import personal from '../assets/photos/personal-care.jpg';
-import respite from '../assets/photos/respite-care.jpg';
+import companion from '../assets/stock/reading-on-the-sofa.webp';
+import housekeeping from '../assets/stock/washing-dishes.webp';
+import personal from '../assets/stock/brushing-hair.webp';
+import respite from '../assets/stock/daughter-and-mother.webp';
 
 /** The four types of home care, on the Home Care Services page. */
 export const care = [
@@ -11,7 +11,7 @@ export const care = [
 		listTitle: 'Includes:',
 		items: ['Conversation and companionship', 'Recreational activities', 'Errands and transportation', 'Meal companionship'],
 		image: companion,
-		alt: 'A caregiver and a woman talking on a sofa',
+		alt: 'A caregiver reading a book with a senior man on a sofa',
 	},
 	{
 		title: 'Personal Care Assistance',
@@ -19,8 +19,7 @@ export const care = [
 		listTitle: 'Includes:',
 		items: ['Bathing and grooming', 'Dressing assistance', 'Mobility assistance', 'Toileting support'],
 		image: personal,
-		alt: 'A caregiver helping a senior woman get dressed',
-		position: 'center 25%',
+		alt: 'A caregiver brushing the hair of a senior man by a window',
 	},
 	{
 		title: 'Light Housekeeping',
@@ -28,7 +27,7 @@ export const care = [
 		listTitle: 'Includes:',
 		items: ['Laundry, folding, and ironing', 'Dishwashing', 'Tidying and organization', 'General cleaning and vacuuming', 'Dusting'],
 		image: housekeeping,
-		alt: 'A caregiver washing the dishes next to a senior woman',
+		alt: 'A woman washing the dishes in a bright kitchen',
 	},
 	{
 		title: 'Respite Care',
@@ -36,7 +35,6 @@ export const care = [
 		listTitle: 'Benefits:',
 		items: ['Prevent caregiver burnout', 'Flexible scheduling', 'Peace of mind for families'],
 		image: respite,
-		alt: 'A caregiver helping a senior man with a walker',
-		position: 'center top',
+		alt: 'A woman and her elderly mother holding hands and smiling in a garden',
 	},
 ];

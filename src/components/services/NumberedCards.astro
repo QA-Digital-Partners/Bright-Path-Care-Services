@@ -33,7 +33,7 @@ const { cards } = Astro.props;
 			<li>
 				{image && (
 					<div class="photo">
-						<Image src={image} alt={alt} widths={[330, 480, 660, 900]} sizes="(max-width: 600px) 100vw, (max-width: 1160px) 50vw, 300px" style={position && `object-position: ${position}`} />
+						<Image src={image} alt={alt} quality={88} widths={[330, 480, 660, 900]} sizes="(max-width: 600px) 100vw, (max-width: 1160px) 50vw, 300px" style={position && `object-position: ${position}`} />
 					</div>
 				)}
 				<span class="number" aria-hidden="true">{`0${i + 1}`}</span>

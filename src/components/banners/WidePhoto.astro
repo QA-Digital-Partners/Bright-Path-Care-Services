@@ -36,9 +36,9 @@ const { photo, alt, title, accent, href, position = 'center', phonePosition = po
 			<Image
 				src={photo}
 				alt={alt}
-				widths={[640, 960, 1376, 2000]}
+				widths={[640, 960, 1376, 2000, 2480]}
 				sizes="(max-width: 700px) 200vw, 1240px"
-				quality="high"
+				quality={88}
 				loading="eager"
 				fetchpriority="high"
 			/>

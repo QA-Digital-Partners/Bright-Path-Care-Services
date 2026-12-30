@@ -1,10 +1,10 @@
 ---
 import housePhoto from '../assets/housing/missouri/06.jpeg';
-import ctaPhoto from '../assets/photos/bright-living-room.webp';
-import whyPhoto from '../assets/photos/friends-board-game.webp';
-import laughingPhoto from '../assets/photos/friends-laughing.jpg';
-import introPhoto from '../assets/photos/shared-living.png';
-import cookingPhoto from '../assets/services/cooking-together.webp';
+import ctaPhoto from '../assets/stock/bright-shared-home.webp';
+import whyPhoto from '../assets/stock/friends-at-home.webp';
+import laughingPhoto from '../assets/stock/friends-by-the-water.webp';
+import introPhoto from '../assets/stock/friends-at-dinner.webp';
+import cookingPhoto from '../assets/stock/cooking-together.webp';
 import Availability from '../components/Availability.astro';
 import PhotoColumns from '../components/banners/PhotoColumns.astro';
 import Button from '../components/Button.astro';
@@ -23,8 +23,8 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="Shared Independent Living">
 	<PhotoColumns
 		photos={[
-			{ photo: cookingPhoto, alt: 'Two friends cooking together, one of them in a wheelchair', position: '40% center' },
-			{ photo: laughingPhoto, alt: 'A group of friends laughing together under a tree', position: '39% center' },
+			{ photo: cookingPhoto, alt: 'A young man smiling while he shares the pasta he cooked', position: 'right center' },
+			{ photo: laughingPhoto, alt: 'Four smiling friends by the water, one of them in a wheelchair', position: '57% center' },
 			{ photo: housePhoto, alt: 'One of our homes in Missouri, with a stone porch and a green lawn' },
 		]}
 		title="Independent Living,"
@@ -53,8 +53,7 @@ import Layout from '../layouts/Layout.astro';
 			},
 		]}
 		photo={introPhoto}
-		alt="A senior couple sitting on a bench in front of a brick building"
-		position="12% center"
+		alt="Friends laughing around a dinner table at home"
 	/>
 	<section class="band homes" id="homes">
 		<div class="wrap head"><SectionTitle title="See Our" accent="Homes" /></div>
@@ -97,8 +96,8 @@ import Layout from '../layouts/Layout.astro';
 			{ title: 'Affordable Living', text: 'Shared housing options help make supportive living more accessible.' },
 		]}
 		photo={whyPhoto}
-		alt="Four friends, two of them in wheelchairs, laughing around a board game in a living room"
-		position="62% center"
+		alt="A senior woman and a senior man laughing together in a living room"
+		position="75% center"
 	/>
 	<CtaBanner
 		label="Looking for Housing?"
@@ -106,7 +105,7 @@ import Layout from '../layouts/Layout.astro';
 		lead="Contact us"
 		text="to learn about availability and schedule a housing consultation today."
 		photo={ctaPhoto}
-		alt="A bright shared living room with a gray sofa, a dining table and a balcony"
+		alt="A bright living room with a gray sofa that opens to the kitchen"
 		position="center 70%"
 		phonePosition="60% center"
 		top="64px"

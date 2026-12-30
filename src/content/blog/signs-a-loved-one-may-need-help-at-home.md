@@ -3,8 +3,8 @@ title: Signs a Loved One May Need Help at Home
 summary: Small changes around the house can tell you a lot. Here is what to look for, and how to start the conversation.
 topic: Home Care
 order: 1
-photo: ../../assets/photos/light-housekeeping.jpg
-alt: A caregiver and a senior woman washing dishes together in a kitchen
+photo: ../../assets/stock/talking-over-tea.webp
+alt: A young woman and a senior woman talking over tea
 ---
 
 Most people don’t ask for help right away. They say they are fine, and often they believe it. That is why families usually notice small changes first.
