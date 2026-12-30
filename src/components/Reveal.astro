@@ -2,20 +2,22 @@
 interface Props {
 	/** For a photo at the top of the page: plays on load instead of on scroll. */
 	now?: boolean;
+	/** Share of the photo that has to be on screen before it appears. */
+	at?: 0.2 | 0.4;
 	class?: string;
 }
 
-const { now = false, class: className } = Astro.props;
+const { now = false, at = 0.2, class: className } = Astro.props;
 ---
 
-<div class:list={['reveal', now ? 'now' : 'on-scroll', className]}><slot /></div>
+<div class:list={['reveal', now ? 'now' : 'on-scroll', className]} data-at={now ? undefined : at}><slot /></div>
 
 <script>
 	// Photos below the fold wait hidden and uncover once, when they scroll into view.
 	const observer = new IntersectionObserver(
 		(entries) => {
-			for (const { target, isIntersecting, boundingClientRect } of entries) {
-				if (isIntersecting) {
+			for (const { target, intersectionRatio, boundingClientRect } of entries) {
+				if (intersectionRatio >= Number((target as HTMLElement).dataset.at)) {
 					target.classList.remove('wait');
 					observer.unobserve(target);
 				} else if (boundingClientRect.top > innerHeight) {
@@ -23,7 +25,7 @@ const { now = false, class: className } = Astro.props;
 				}
 			}
 		},
-		{ threshold: 0.2 },
+		{ threshold: [0, 0.2, 0.4] },
 	);
 	for (const photo of document.querySelectorAll('.reveal.on-scroll')) observer.observe(photo);
 </script>
