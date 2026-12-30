@@ -1,13 +1,27 @@
 ---
-import { paymentTypes, steps } from '../../data/site';
+import { paymentTypes, steps as homeSteps } from '../../data/site';
 import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+	label?: string;
+	title?: string;
+	accent?: string;
+	/** Text beside the title. */
+	lead?: string;
+	/** Four of them: the path is drawn for four. */
+	steps?: { title: string; text: string }[];
+	/** Shows the ways to pay under the steps. */
+	payment?: boolean;
+}
+
+const { label, title = 'How It', accent = 'Works', lead, steps = homeSteps, payment = false } = Astro.props;
 ---
 
 <section class="band" id="how-it-works">
 	<div class="wrap">
-		<header>
-			<SectionTitle label="From the first call to ongoing support" title="How It" accent="Works" />
-			<p>We’re here to help guide you every step of the way.</p>
+		<header class:list={{ split: lead }}>
+			<SectionTitle label={label} title={title} accent={accent} />
+			{lead && <p>{lead}</p>}
 		</header>
 		<div class="path">
 			{/* Runs past both ends of the page. It goes through the centre of each column, where the numbers sit. */}
@@ -27,20 +41,27 @@ import SectionTitle from './SectionTitle.astro';
 				}
 			</ol>
 		</div>
-		<div class="pay">
-			<h3 class="subhead">Ways to Pay</h3>
-			<ul>{paymentTypes.map((item) => <li>{item}</li>)}</ul>
-		</div>
+		{
+			payment && (
+				<div class="pay">
+					<h3 class="subhead">Ways to Pay</h3>
+					<ul>{paymentTypes.map((item) => <li>{item}</li>)}</ul>
+				</div>
+			)
+		}
 	</div>
 </section>
 
 <style>
 	header {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 16px 48px;
 		align-items: end;
 		margin-bottom: 40px;
+	}
+
+	.split {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	header p {
@@ -143,7 +164,7 @@ import SectionTitle from './SectionTitle.astro';
 	}
 
 	@media (max-width: 900px) {
-		header {
+		.split {
 			grid-template-columns: minmax(0, 1fr);
 		}
 

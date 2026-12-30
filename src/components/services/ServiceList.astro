@@ -1,14 +1,12 @@
 ---
-import { Image } from 'astro:assets';
 import housingPhoto from '../../assets/services/cooking-together.webp';
 import homeCarePhoto from '../../assets/services/cooking-with-caregiver.webp';
 import comfortLinePhoto from '../../assets/services/phone-call-sofa.webp';
 import { services } from '../../data/site';
 import Button from '../Button.astro';
-import Quote from '../about/Quote.astro';
 import CheckList from '../CheckList.astro';
-import Reveal from '../Reveal.astro';
 import SectionTitle from '../home/SectionTitle.astro';
+import FramedPhoto from './FramedPhoto.astro';
 
 const [homeCare, housing, comfortLine] = services;
 
@@ -79,16 +77,8 @@ const rows = [
 					<div class="head">
 						<SectionTitle title={title} accent={accent} />
 					</div>
-					<div class="framed">
-						<div class="mark close">
-							<Quote />
-						</div>
-						<Reveal class="photo">
-							<Image src={photo} alt={alt} widths={[440, 660, 882]} sizes="(max-width: 900px) 80vw, 440px" quality="high" />
-						</Reveal>
-						<div class="mark open">
-							<Quote />
-						</div>
+					<div class="photo">
+						<FramedPhoto photo={photo} alt={alt} side={i % 2 ? 'right' : 'left'} />
 					</div>
 					<div class="details">
 						<p>{text}</p>
@@ -156,61 +146,8 @@ const rows = [
 		margin-bottom: 8px;
 	}
 
-	/* The quote marks stand beside the photo: top right and bottom left. */
-	.framed {
-		display: grid;
+	.photo {
 		grid-area: photo;
-		grid-template-columns: var(--mark) minmax(0, 440px) var(--mark);
-		gap: 10px;
-		justify-content: center;
-		--mark: 42px;
-	}
-
-	.framed :global(.photo) {
-		grid-area: 1 / 2;
-	}
-
-	img {
-		width: 100%;
-	}
-
-	.mark :global(svg) {
-		width: 100%;
-		height: auto;
-	}
-
-	.open {
-		grid-area: 1 / 1;
-		align-self: end;
-	}
-
-	.close {
-		grid-area: 1 / 3;
-		align-self: start;
-		margin-top: 8px;
-		rotate: 180deg;
-	}
-
-	/* The photo comes in from its own side (see Reveal), above the quote marks, which come out from behind it. */
-	.turned {
-		--side: 1;
-	}
-
-	.framed :global(.photo) {
-		z-index: 1;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.mark {
-			transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s, opacity 0.3s 0.75s;
-		}
-
-		/* The closing mark is turned around, so the same move takes both towards the photo. */
-		.framed:has(:global(.wait)) .mark {
-			opacity: 0;
-			transform: translate(130%, -40%) scale(0.4);
-			transition: none;
-		}
 	}
 
 	.details {
@@ -267,11 +204,6 @@ const rows = [
 	@media (max-width: 480px) {
 		.service {
 			font-size: 16px;
-		}
-
-		.framed {
-			--mark: 26px;
-			gap: 7px;
 		}
 
 		.details :global(ul) {

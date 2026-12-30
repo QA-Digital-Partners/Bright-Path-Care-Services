@@ -1,144 +1,187 @@
 ---
-import consultation from '../assets/photos/housing-consultation.jpg';
-import heroImage from '../assets/photos/shared-living.png';
+import ctaPhoto from '../assets/hero/friends-outdoors.jpeg';
+import whyPhoto from '../assets/photos/friends-board-game.webp';
+import bannerPhoto from '../assets/photos/friends-laughing.jpg';
+import introPhoto from '../assets/photos/shared-living.png';
 import Availability from '../components/Availability.astro';
-import BackgroundImage from '../components/BackgroundImage.astro';
 import Button from '../components/Button.astro';
-import CheckList from '../components/CheckList.astro';
+import Contact from '../components/home/Contact.astro';
+import CtaBanner from '../components/home/CtaBanner.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import SectionTitle from '../components/home/SectionTitle.astro';
+import WhyChoose from '../components/home/WhyChoose.astro';
 import HousingGallery from '../components/HousingGallery.astro';
-import PageHero from '../components/PageHero.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Faq from '../components/services/Faq.astro';
+import Intro from '../components/services/Intro.astro';
 import { site } from '../data/site';
 import Layout from '../layouts/Layout.astro';
-
-const benefits = [
-	{ title: 'Community Environment', text: 'Residents enjoy companionship and community support.' },
-	{ title: 'Safe Living Spaces', text: 'Homes are designed to provide comfort, safety, and stability.' },
-	{ title: 'Supportive Structure', text: 'Residents maintain independence while having guidance available when needed.' },
-];
 ---
 
 <Layout title="Shared Independent Living">
-	<PageHero title="Shared Independent Living" image={heroImage} />
-
-	<div class="container intro">
-		<div class="panel text strong">
-			<p>
-				Bright Path Care Services offers shared independent living options for individuals who want the benefits of community living while
-				maintaining independence.
-			</p>
-			<p>Our housing environments provide safety, structure, and support while encouraging residents to live active and fulfilling lives.</p>
-		</div>
-	</div>
-
-	<h2 class="title-display state">Virginia</h2>
-	<HousingGallery state="virginia" label="Virginia homes" />
-	<h2 class="title-display state orange">Missouri</h2>
-	<HousingGallery state="missouri" label="Missouri homes" />
-
-	<div class="container availability-section">
-		<Availability />
-		<p class="apply"><Button href={site.applyHousing}>Apply for housing</Button></p>
-	</div>
-
-	<div class="container grid-2 details">
-		<section class="panel orange">
-			<h2 class="title-display sm">Affordable Living</h2>
-			<p class="text strong">Shared housing options help make supportive living more accessible.</p>
+	<PageBanner
+		photo={bannerPhoto}
+		alt="Five friends, one of them in a wheelchair, laughing together under a tree"
+		title="Independent Living,"
+		accent="With Support Close By"
+		href="#about"
+		position="60% center"
+		phonePosition="55% center"
+	>
+		Bright Path Care Services offers shared independent living for individuals who want the benefits of community living while maintaining their
+		independence.
+	</PageBanner>
+	<Intro
+		label="Shared Independent Living"
+		title="A Home You Share,"
+		accent="A Life You Lead"
+		text="Our housing environments provide safety, structure, and support while encouraging residents to live active and fulfilling lives."
+		lists={[
 			{
-				benefits.map(({ title, text }) => (
-					<article>
-						<h3>{title}</h3>
-						<p>{text}</p>
-					</article>
-				))
-			}
-		</section>
-		<section class="panel green">
-			<h2 class="title-display sm">Who This Is For</h2>
-			<p class="text strong">Shared independent living may be ideal for:</p>
-			<CheckList
-				color="var(--ink)"
-				items={[
+				title: 'Shared independent living may be ideal for:',
+				items: [
 					'Veterans',
 					'Seniors',
-					'Adults with Disabilities',
+					'Adults with disabilities',
 					'Adults seeking supportive community housing',
 					'Individuals needing a structured living environment',
-					'Returning Citizens',
-				]}
-			/>
-		</section>
-	</div>
-
-	<section class="contact">
-		<BackgroundImage src={consultation} overlay="rgb(17 17 17 / 0.7)" />
-		<div class="container">
-			<h2 class="title-display">Contact Us to Learn About Availability</h2>
-			<a href="/contact/">Schedule a housing consultation today.</a>
+					'Returning citizens',
+				],
+			},
+		]}
+		photo={introPhoto}
+		alt="A senior couple sitting on a bench in front of a brick building"
+		position="12% center"
+	/>
+	<section class="band homes" id="homes">
+		<div class="wrap head"><SectionTitle title="See Our" accent="Homes" /></div>
+		<h3 class="wrap subhead">Virginia homes</h3>
+		<HousingGallery state="virginia" label="Virginia homes" />
+		<h3 class="wrap subhead">Missouri homes</h3>
+		<HousingGallery state="missouri" label="Missouri homes" />
+	</section>
+	<section class="band available" id="availability">
+		<div class="wrap search">
+			<div class="head">
+				<SectionTitle title="Check" accent="Availability" />
+				<p>Select a location and house type to view current bed availability.</p>
+				<div class="rates">
+					<p><b>Semi-private:</b> starting at $1,400.</p>
+					<p><b>Private:</b> starting at $2,000.</p>
+				</div>
+				<Button href={site.applyHousing} variant="bright" pill>Apply for Housing</Button>
+			</div>
+			<Availability />
 		</div>
 	</section>
+	<HowItWorks
+		label="Finding Your Place"
+		title="How Shared Living"
+		accent="Works"
+		steps={[
+			{ title: 'Check Availability', text: 'Choose a state, a county, and a house type to see the beds that are open.' },
+			{ title: 'Schedule a Housing Consultation', text: 'Tell us what you are looking for. We talk about the homes, the rates, and your questions.' },
+			{ title: 'Apply for Housing', text: 'Fill out the housing application online.' },
+			{ title: 'Move In', text: 'Settle into your new home and get to know the people you share it with.' },
+		]}
+	/>
+	<WhyChoose
+		accent="Shared Living"
+		reasons={[
+			{ title: 'Community Environment', text: 'Residents enjoy companionship and community support.' },
+			{ title: 'Safe Living Spaces', text: 'Homes are designed to provide comfort, safety, and stability.' },
+			{ title: 'Supportive Structure', text: 'Residents maintain independence while having guidance available when needed.' },
+			{ title: 'Affordable Living', text: 'Shared housing options help make supportive living more accessible.' },
+		]}
+		photo={whyPhoto}
+		alt="Four friends, two of them in wheelchairs, laughing around a board game in a living room"
+		position="62% center"
+	/>
+	<CtaBanner
+		label="Looking for Housing?"
+		title="Find a Place"
+		accent="to Call Home"
+		text="Contact us to learn about availability and schedule a housing consultation today."
+		photo={ctaPhoto}
+		alt="Two friends hugging and smiling outdoors"
+		position="78% 20%"
+		phonePosition="76% 20%"
+	/>
+	<Faq
+		questions={[
+			{ question: 'Where are your homes?', answer: 'Our homes are in Fairfax County, Virginia, and Jackson County, Missouri.' },
+			{
+				question: 'Can I live there with my children?',
+				answer: 'We have house types for men with children and for women with children. Check availability to see what is open now.',
+			},
+			{
+				question: 'What do the rates include?',
+				answer: 'Rates include access to communal living spaces, social engagement opportunities, and supportive services tailored to residents.',
+			},
+			{
+				question: 'Is there help for people with a low income?',
+				answer: 'We partner with non-profit organizations that assist qualifying low-income individuals with supplemental financial assistance.',
+			},
+			{
+				question: 'How can I pay for housing?',
+				answer:
+					'Payment options include private pay, long-term care insurance, Veterans Aid & Attendance benefits, and other financial resources or plans. Contact us to see what may work best for you.',
+			},
+			{
+				question: 'What if I need help with daily activities?',
+				answer: 'We also offer non-medical home care. Ask our team about it during your consultation.',
+			},
+		]}
+	/>
+	<Contact />
 </Layout>
 
 <style>
-	.intro {
-		padding-block: 50px;
+	.head {
+		--title-size: clamp(28px, 3.4vw, 46px);
 	}
 
-	.state {
-		padding: 10px;
-		background: var(--green);
-		color: var(--white);
-		text-align: center;
-	}
-
-	.state.orange {
-		background: var(--orange);
-	}
-
-	.availability-section {
-		padding-block: 32px 50px;
-	}
-
-	.apply {
-		margin-top: 50px;
-		font-family: var(--font-text);
-		text-align: center;
-	}
-
-	.details {
-		padding-bottom: 50px;
-		font-family: var(--font-ui);
-	}
-
-	.details .panel {
-		display: grid;
-		gap: 20px;
-		align-content: start;
-	}
-
-	article {
-		padding: 10px;
-		border-left: 3px solid var(--orange);
-		background: rgb(255 165 114 / 0.25);
-		font-weight: 400;
+	.homes {
+		background: var(--cream);
 	}
 
 	h3 {
-		font: 600 22px/29px var(--font-display);
+		margin-top: 28px;
 	}
 
-	.contact {
-		position: relative;
-		isolation: isolate;
-		padding-block: 135px;
-		color: var(--white);
-		text-align: center;
+	.available {
+		background: #f8f8f8;
 	}
 
-	.contact a {
-		display: inline-block;
-		margin-top: 20px;
-		font: 500 16px/21px var(--font-ui);
-		letter-spacing: 1px;
+	.search {
+		display: grid;
+		grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+		gap: 5%;
+		align-items: center;
+	}
+
+	.head p {
+		margin-top: 16px;
+	}
+
+	.rates {
+		margin-block: 24px 28px;
+		padding-top: 8px;
+		border-top: 1px solid var(--line);
+	}
+
+	.rates p {
+		margin-top: 10px;
+	}
+
+	.rates b {
+		font: 800 22px/1.4 var(--font-title);
+	}
+
+	@media (max-width: 1000px) {
+		.search {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 36px;
+		}
 	}
 </style>

@@ -1,81 +1,145 @@
 ---
-import heroImage from '../assets/photos/home-healthcare.webp';
-import BackgroundImage from '../components/BackgroundImage.astro';
+import bannerPhoto from '../assets/hero/caregiver-wheelchair.jpg';
+import ctaPhoto from '../assets/hero/caregiver-at-the-door.webp';
+import introPhoto from '../assets/hero/caregiver-garden-room.webp';
+import whyPhoto from '../assets/photos/caregiver-senior-home.jpg';
 import Button from '../components/Button.astro';
-import CheckList from '../components/CheckList.astro';
-import CtaBand from '../components/CtaBand.astro';
-import PageHero from '../components/PageHero.astro';
+import Contact from '../components/home/Contact.astro';
+import CtaBanner from '../components/home/CtaBanner.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import SectionTitle from '../components/home/SectionTitle.astro';
+import WhyChoose from '../components/home/WhyChoose.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Faq from '../components/services/Faq.astro';
+import Intro from '../components/services/Intro.astro';
+import NumberedCards from '../components/services/NumberedCards.astro';
 import { care } from '../data/care';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Home Care Services">
-	<PageHero title="Home Care Services" image={heroImage} />
-	<div class="container body">
-		<section class="panel">
-			<h2 class="title-display sm">Non-Medical Home Care Services</h2>
-			<p class="text strong">
-				Bright Path Care Services provides professional non-medical home care services designed to help individuals remain safe, comfortable, and
-				independent in their own homes.
-			</p>
-			<p class="text strong">
-				Our caregivers provide compassionate assistance with daily living activities while respecting each individual’s independence and personal
-				preferences.
-			</p>
-		</section>
-		<div class="grid-4">
+	<PageBanner
+		photo={bannerPhoto}
+		alt="A caregiver in blue scrubs hugging a smiling senior woman in a wheelchair"
+		title="The Help You Need,"
+		accent="In the Home You Love"
+		href="#about"
+		position="30% center"
+		phonePosition="34% center"
+	>
+		Bright Path Care Services provides professional non-medical home care, designed to help individuals remain safe, comfortable, and independent in
+		their own homes.
+	</PageBanner>
+	<Intro
+		label="Home Care Services"
+		title="Non-Medical"
+		accent="Home Care"
+		text="Non-medical care is help with everyday life at home. Our caregivers provide compassionate assistance with daily living activities while respecting your independence and personal preferences."
+		lists={[
 			{
-				care.map(({ title, text, listTitle, items, image }) => (
-					<article>
-						<BackgroundImage src={image} overlay="rgb(17 17 17 / 0.5)" sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 720px" />
-						<h3 class="title-display">{title}</h3>
-						<p class="text strong">{text}</p>
-						<p class="text strong">{listTitle}</p>
-						<CheckList items={items} color="var(--white)" />
-					</article>
-				))
-			}
+				title: 'Home care may be right for:',
+				items: ['Seniors who want to stay in their own home', 'Individuals with disabilities', 'Family caregivers who need a break'],
+			},
+		]}
+		photo={introPhoto}
+		alt="A caregiver holding hands with a senior woman while they talk by a garden window"
+		position="83% center"
+	/>
+	<section class="band types" id="types-of-care">
+		<div class="wrap">
+			<div class="head"><SectionTitle title="Four Types" accent="of Care" /></div>
+			<NumberedCards cards={care} />
+			<div class="price">
+				<p><b>$30 – $60 per hour,</b> depending on the level and complexity of care needed.</p>
+				<Button href="/service-pricing/" variant="bright" pill>See Full Pricing</Button>
+			</div>
 		</div>
-	</div>
-	<CtaBand><Button href="/contact/" variant="white">Contact Us</Button></CtaBand>
+	</section>
+	<HowItWorks
+		label="Getting Started"
+		title="How Home Care"
+		accent="Works"
+		steps={[
+			{ title: 'Tell Us What You Need', text: 'Call, email, or fill out our form. Let us know who needs care and which daily tasks are getting harder.' },
+			{ title: 'Schedule a Consultation', text: 'We talk about your routine, your preferences, and your budget, and answer your questions.' },
+			{ title: 'Get Your Care Plan', text: 'Your plan sets out the type of care, the hours, and the exact price.' },
+			{ title: 'Start Care at Home', text: 'Your caregiver support begins. We stay with you for scheduling, billing, and care coordination.' },
+		]}
+	/>
+	<WhyChoose
+		accent="Home Care"
+		reasons={[
+			{ title: 'Your Home, Your Way', text: 'Caregivers follow your preferences and support your independence.' },
+			{ title: 'Care With Dignity', text: 'We treat every individual with respect and kindness, even in the most personal tasks.' },
+			{ title: 'A Plan Made for You', text: 'We tailor every care plan to individual needs, goals, and budget.' },
+			{ title: 'Support for the Whole Family', text: 'Respite care gives family caregivers time to rest.' },
+		]}
+		photo={whyPhoto}
+		alt="A caregiver hugging a senior woman in a wheelchair at home"
+		position="center"
+	/>
+	<CtaBanner
+		label="Need a Hand at Home?"
+		title="Let’s Plan"
+		accent="the Right Care Together"
+		text="Tell us about your day, and we’ll help you find the support that fits it."
+		photo={ctaPhoto}
+		alt="A senior woman greeting a caregiver at her front door"
+		position="center 30%"
+		phonePosition="center 30%"
+	/>
+	<Faq
+		questions={[
+			{
+				question: 'Do your caregivers provide medical care?',
+				answer: 'No. Our home care is non-medical. We help with daily living activities, companionship, light housekeeping, and respite care.',
+			},
+			{
+				question: 'How many hours of care can I get?',
+				answer: 'It depends on what you need. Care is billed hourly, so you can have a few hours a week or daily support.',
+			},
+			{
+				question: 'Can you help with meals and medication reminders?',
+				answer: 'Yes. Our non-medical services include meal preparation and medication reminders.',
+			},
+			{ question: 'Can my care change over time?', answer: 'Yes. Our care options are flexible and can grow with your needs.' },
+			{
+				question: 'How can I pay for home care?',
+				answer:
+					'We accept private pay, long-term care insurance, Veterans Aid & Attendance benefits, and other financial resources or plans. Our care team can help you see which one may work best for you.',
+			},
+			{ question: 'Are there any hidden fees?', answer: 'No. We give you upfront pricing before care begins.' },
+		]}
+	/>
+	<Contact />
 </Layout>
 
 <style>
-	.body {
-		display: grid;
-		gap: 100px;
-		padding-block: 50px;
+	.types {
+		background: var(--cream);
+		font-size: 16px;
+		line-height: 1.6;
 	}
 
-	.panel h2 {
-		margin-bottom: 20px;
+	.head {
+		--title-size: clamp(28px, 3.4vw, 46px);
+		margin-bottom: 36px;
 	}
 
-	article {
-		position: relative;
-		isolation: isolate;
+	.price {
 		display: flex;
-		flex-direction: column;
-		justify-content: flex-end;
-		min-height: 478px;
-		padding: 20px;
-		color: var(--white);
-		font-family: var(--font-ui);
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px 32px;
+		margin-top: 32px;
+		padding: 22px 30px;
+		border: 1px solid var(--orange-line);
+		border-radius: 14px;
+		background: var(--white);
 	}
 
-	article h3 {
-		margin-bottom: 20px;
-		font-size: 20px;
-		line-height: 24px;
-	}
-
-	article :global(ul) {
-		margin-top: 20px;
-	}
-
-	@media (max-width: 767px) {
-		.body {
-			gap: 50px;
-		}
+	.price b {
+		font: 800 22px/1.4 var(--font-title);
 	}
 </style>

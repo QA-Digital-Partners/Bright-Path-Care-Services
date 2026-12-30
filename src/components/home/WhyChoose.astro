@@ -1,14 +1,37 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import photo from '../../assets/photos/garden-wheelchair-walk.webp';
-import { pricingPromises, reasons } from '../../data/site';
+import gardenWalk from '../../assets/photos/garden-wheelchair-walk.webp';
+import { pricingPromises, reasons as homeReasons } from '../../data/site';
 import SectionTitle from './SectionTitle.astro';
+
+interface Props {
+	title?: string;
+	accent?: string;
+	reasons?: { title: string; text: string }[];
+	photo?: ImageMetadata;
+	alt?: string;
+	/** Part of the photo to keep in view. */
+	position?: string;
+	/** Shows the pricing promises over the photo. Without them, the photo is as tall as the text. */
+	pricing?: boolean;
+}
+
+const {
+	title = 'Bright Path',
+	accent = 'Care Services',
+	reasons = homeReasons,
+	photo = gardenWalk,
+	alt = 'A caregiver and a senior woman in a wheelchair laughing together in a garden',
+	position = '75% 20%',
+	pricing = false,
+} = Astro.props;
 ---
 
 <section class="band" id="why-choose-us">
 	<div class="wrap">
 		<div>
-			<SectionTitle label="Why Choose" title="Bright Path" accent="Care Services" />
+			<SectionTitle label="Why Choose" title={title} accent={accent} />
 			<dl>
 				{
 					reasons.map(({ title, text }) => (
@@ -20,18 +43,26 @@ import SectionTitle from './SectionTitle.astro';
 				}
 			</dl>
 		</div>
-		<div class="side">
+		<div class:list={['side', { tall: !pricing }]} style={`--position: ${position}`}>
 			<Image
 				src={photo}
-				alt="A caregiver and a senior woman in a wheelchair laughing together in a garden"
+				alt={alt}
 				widths={[640, 960, 1360, 2000]}
 				sizes="(max-width: 900px) max(100vw, 610px), 690px"
 			/>
-			<div class="pricing">
-				<h3 class="subhead">Transparent Pricing</h3>
-				<p>At Bright Path Care Services we:</p>
-				<ul>{pricingPromises.map((item) => <li>{item}</li>)}</ul>
-			</div>
+			{
+				pricing && (
+					<div class="pricing">
+						<h3 class="subhead">Transparent Pricing</h3>
+						<p>At Bright Path Care Services we:</p>
+						<ul>
+							{pricingPromises.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</div>
+				)
+			}
 		</div>
 	</div>
 </section>
@@ -65,7 +96,12 @@ import SectionTitle from './SectionTitle.astro';
 		height: 430px;
 		border-radius: 12px;
 		object-fit: cover;
-		object-position: 75% 20%;
+		object-position: var(--position);
+	}
+
+	.tall img {
+		height: 100%;
+		min-height: 430px;
 	}
 
 	.pricing {
@@ -96,8 +132,10 @@ import SectionTitle from './SectionTitle.astro';
 			gap: 40px;
 		}
 
-		img {
+		img,
+		.tall img {
 			height: 380px;
+			min-height: 0;
 		}
 
 		.pricing {

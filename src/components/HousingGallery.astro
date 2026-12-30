@@ -77,7 +77,7 @@ const photos = await Promise.all(
 	.gallery {
 		position: relative;
 		overflow: hidden;
-		padding-block: 60px;
+		padding-block: 20px;
 	}
 
 	.gallery::before,
@@ -92,12 +92,12 @@ const photos = await Promise.all(
 
 	.gallery::before {
 		left: 0;
-		background: linear-gradient(to right, var(--white), transparent);
+		background: linear-gradient(to right, var(--cream), transparent);
 	}
 
 	.gallery::after {
 		right: 0;
-		background: linear-gradient(to left, var(--white), transparent);
+		background: linear-gradient(to left, var(--cream), transparent);
 	}
 
 	.track {

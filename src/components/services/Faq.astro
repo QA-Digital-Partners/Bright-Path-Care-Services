@@ -1,0 +1,147 @@
+---
+import SectionTitle from '../home/SectionTitle.astro';
+
+interface Props {
+	questions: { question: string; answer: string }[];
+}
+
+const { questions } = Astro.props;
+---
+
+<section class="band" id="faq">
+	<div class="wrap">
+		<div class="head">
+			<SectionTitle label="Good to Know" title="Frequently" accent="Asked Questions" />
+		</div>
+		<div class="list">
+			{/* They share a name, so opening one closes the others. */}
+			{
+				questions.map(({ question, answer }, i) => (
+					<details name="faq" open={i === 0}>
+						<summary>
+							<h3>{question}</h3>
+						</summary>
+						<p>{answer}</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.band {
+		background: var(--cream);
+	}
+
+	.wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+		gap: 5%;
+		align-items: start;
+	}
+
+	.head {
+		--title-size: clamp(28px, 3.4vw, 46px);
+	}
+
+	.list {
+		display: grid;
+		gap: 14px;
+	}
+
+	/* Peach and mint take turns, as in the cards. */
+	details {
+		--mark: var(--orange-title);
+		--tone: var(--peach);
+		border-radius: 14px;
+		background: var(--white);
+		transition: background 0.3s;
+		interpolate-size: allow-keywords;
+	}
+
+	details:nth-child(even) {
+		--mark: var(--green);
+		--tone: #dcefe3;
+	}
+
+	details[open] {
+		background: var(--tone);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 18px 24px;
+		border-radius: 14px;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	h3 {
+		font: 700 19px/1.35 var(--font-title);
+	}
+
+	/* A plus sign that loses its upright stroke when the answer is open. */
+	summary::after {
+		content: '';
+		flex: none;
+		width: 18px;
+		height: 18px;
+		background:
+			linear-gradient(var(--mark) 0 0) center / 100% 3px no-repeat,
+			linear-gradient(var(--mark) 0 0) center / 3px 100% no-repeat;
+		transition: background-size 0.3s;
+	}
+
+	details[open] summary::after {
+		background-size: 100% 3px, 3px 0;
+	}
+
+	details::details-content {
+		height: 0;
+		overflow: clip;
+		transition: height 0.35s, content-visibility 0.35s allow-discrete;
+	}
+
+	details[open]::details-content {
+		height: auto;
+	}
+
+	details p {
+		padding: 0 62px 22px 24px;
+	}
+
+	@media (hover: hover) {
+		summary:hover h3 {
+			color: var(--green);
+		}
+	}
+
+	@media (max-width: 900px) {
+		.wrap {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 28px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		summary {
+			padding: 16px 18px;
+		}
+
+		h3 {
+			font-size: 18px;
+		}
+
+		details p {
+			padding: 0 18px 20px;
+		}
+	}
+</style>

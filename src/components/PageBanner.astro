@@ -7,6 +7,8 @@ import Reveal from './Reveal.astro';
 interface Props {
 	photo: ImageMetadata;
 	alt: string;
+	/** Small tag above the title. */
+	label?: string;
 	title: string;
 	/** Last words of the title: on their own line, in orange. */
 	accent: string;
@@ -17,7 +19,7 @@ interface Props {
 	phonePosition?: string;
 }
 
-const { photo, alt, title, accent, href, position = 'center', phonePosition = 'center' } = Astro.props;
+const { photo, alt, label, title, accent, href, position = 'center', phonePosition = 'center' } = Astro.props;
 ---
 
 <section class="banner" style={`--position: ${position}; --phone-position: ${phonePosition}`}>
@@ -36,6 +38,7 @@ const { photo, alt, title, accent, href, position = 'center', phonePosition = 'c
 			</Reveal>
 		</div>
 		<div class="box">
+			{label && <span class="tag">{label}</span>}
 			<h1>{title} <b>{accent}</b></h1>
 			<p><slot /></p>
 			<Button href={href} variant="outline-orange" pill>Read More</Button>
@@ -90,6 +93,16 @@ const { photo, alt, title, accent, href, position = 'center', phonePosition = 'c
 		background: var(--cream);
 	}
 
+	.tag {
+		display: inline-block;
+		margin-bottom: 14px;
+		padding: 4px 16px;
+		border-radius: 20px;
+		background: #dcefe3;
+		color: var(--green);
+		font: 700 14px/1.5 var(--font-title);
+	}
+
 	h1 {
 		margin-bottom: 14px;
 		font: 700 clamp(28px, 3.2vw, 44px) / 1.2 var(--font-title);
@@ -101,6 +114,7 @@ const { photo, alt, title, accent, href, position = 'center', phonePosition = 'c
 		color: var(--orange-title);
 		font-weight: 800;
 		text-transform: uppercase;
+		text-wrap: balance;
 	}
 
 	p {

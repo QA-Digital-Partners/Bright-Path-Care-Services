@@ -1,0 +1,86 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Quote from '../about/Quote.astro';
+import Reveal from '../Reveal.astro';
+
+interface Props {
+	photo: ImageMetadata;
+	alt: string;
+	/** Where the photo comes in from. */
+	side?: 'left' | 'right';
+	/** Part of the photo to keep in view. */
+	position?: string;
+}
+
+const { photo, alt, side = 'left', position = 'center' } = Astro.props;
+---
+
+<div class="framed" style={`--side: ${side === 'left' ? -1 : 1}; --position: ${position}`}>
+	<div class="mark close"><Quote /></div>
+	<Reveal class="photo">
+		<Image src={photo} alt={alt} widths={[440, 660, 882, 1320]} sizes="(max-width: 900px) 80vw, 440px" quality="high" />
+	</Reveal>
+	<div class="mark open"><Quote /></div>
+</div>
+
+<style>
+	/* The quote marks stand beside the photo: top right and bottom left. */
+	.framed {
+		--mark: 42px;
+		display: grid;
+		grid-template-columns: var(--mark) minmax(0, 440px) var(--mark);
+		gap: 10px;
+		justify-content: center;
+	}
+
+	/* Above the marks, which come out from behind it. */
+	.framed :global(.photo) {
+		z-index: 1;
+		grid-area: 1 / 2;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 882 / 1032;
+		object-fit: cover;
+		object-position: var(--position);
+	}
+
+	.mark :global(svg) {
+		width: 100%;
+		height: auto;
+	}
+
+	.open {
+		grid-area: 1 / 1;
+		align-self: end;
+	}
+
+	.close {
+		grid-area: 1 / 3;
+		align-self: start;
+		margin-top: 8px;
+		rotate: 180deg;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.mark {
+			transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s, opacity 0.3s 0.75s;
+		}
+
+		/* The closing mark is turned around, so the same move takes both towards the photo. */
+		.framed:has(:global(.wait)) .mark {
+			opacity: 0;
+			transform: translate(130%, -40%) scale(0.4);
+			transition: none;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.framed {
+			--mark: 26px;
+			gap: 7px;
+		}
+	}
+</style>
