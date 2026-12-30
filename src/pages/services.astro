@@ -1,7 +1,6 @@
 ---
-import photo from '../assets/hero/friends-outdoors.jpeg';
-import PageBanner from '../components/PageBanner.astro';
 import Contact from '../components/home/Contact.astro';
+import Banner from '../components/services/Banner.astro';
 import CareTypes from '../components/services/CareTypes.astro';
 import Pricing from '../components/services/Pricing.astro';
 import ServiceList from '../components/services/ServiceList.astro';
@@ -9,18 +8,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Our Services">
-	<PageBanner
-		photo={photo}
-		alt="Two friends smiling outdoors with their arms around each other"
-		title="Care That Meets You"
-		accent="Where You Are"
-		href="#care-types"
-		position="72% center"
-		phonePosition="72% center"
-	>
-		Some people need a few hours of help at home. Others are looking for a safe place to live, with company and support nearby. Bright Path Care Services
-		offers both in Northern Virginia and Missouri, with peer support coming soon through ComfortLine.
-	</PageBanner>
+	<Banner />
 	<CareTypes />
 	<ServiceList />
 	<Pricing />

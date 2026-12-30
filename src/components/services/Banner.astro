@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import people from '../../assets/services/caregiver-talk.webp';
+import house from '../../assets/services/house.webp';
+import background from '../../assets/services/warm-background.webp';
+import Quote from '../about/Quote.astro';
+import Button from '../Button.astro';
+import Reveal from '../Reveal.astro';
+---
+
+<section class="scene">
+	<Image class="background" src={background} alt="" widths={[1000, 2000]} sizes="100vw" loading="eager" />
+	<div class="wrap">
+		<div class="copy">
+			<h1>Care That Meets You <b>Where You Are</b></h1>
+			<p>
+				Some people need a few hours of help at home. Others are looking for a safe place to live, with company and support nearby. Bright Path Care
+				Services offers both in Northern Virginia and Missouri, with peer support coming soon through ComfortLine.
+			</p>
+			<Button href="#care-types" variant="outline-orange" pill>Read More</Button>
+		</div>
+		<div class="photos">
+			<div class="mark open"><Quote /></div>
+			<div class="house">
+				<Reveal now>
+					<Image
+						src={house}
+						alt="A gray and yellow house with a red door, a porch and a green lawn"
+						widths={[600, 976]}
+						sizes="(max-width: 900px) 72vw, 530px"
+						quality="high"
+						loading="eager"
+						fetchpriority="high"
+					/>
+				</Reveal>
+			</div>
+			<div class="people">
+				<Reveal now>
+					<Image
+						src={people}
+						alt="A caregiver holding hands with a smiling young woman in a wheelchair"
+						widths={[480, 770]}
+						sizes="(max-width: 900px) 56vw, 420px"
+						quality="high"
+						loading="eager"
+						fetchpriority="high"
+					/>
+				</Reveal>
+			</div>
+			<div class="mark close"><Quote /></div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.scene {
+		--header: 112px;
+		position: relative;
+		padding-block: 48px 72px;
+		color: var(--soft-ink);
+		font: 400 16px/1.6 var(--font-copy);
+	}
+
+	/* The background starts at the top of the page, behind the header. */
+	.background {
+		position: absolute;
+		top: calc(-1 * var(--header));
+		left: 0;
+		z-index: -1;
+		width: 100%;
+		height: calc(100% + var(--header));
+		object-fit: cover;
+	}
+
+	:global(body:has(.scene) > header) {
+		background: none;
+	}
+
+	.wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 41fr) minmax(0, 55fr);
+		align-items: center;
+		justify-content: space-between;
+		gap: 4%;
+	}
+
+	h1 {
+		margin-bottom: 16px;
+		font: 700 clamp(28px, 3.4vw, 46px) / 1.2 var(--font-title);
+		letter-spacing: -0.01em;
+	}
+
+	h1 b {
+		display: block;
+		color: var(--orange-title);
+		font-weight: 800;
+		text-transform: uppercase;
+	}
+
+	p {
+		max-width: 480px;
+		margin-bottom: 24px;
+		text-wrap: pretty;
+	}
+
+	/* Every piece is placed in proportion, so the group keeps its shape at any size. */
+	.photos {
+		position: relative;
+		aspect-ratio: 1308 / 1052;
+	}
+
+	.photos > div {
+		position: absolute;
+	}
+
+	.photos :global(.reveal) {
+		border-radius: 0;
+	}
+
+	/* The lower left corner is cut out to make room for the second photo. */
+	.house {
+		inset: 0 0 auto auto;
+		width: 74.62%;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 976 911' preserveAspectRatio='none'%3E%3Cpath d='M30 0H946A30 30 0 0 1 976 30V881A30 30 0 0 1 946 911H509V384A14 14 0 0 0 495 370H0V30A30 30 0 0 1 30 0Z'/%3E%3C/svg%3E")
+			0 0 / 100% 100%;
+	}
+
+	/* Grows from the corner of the cut-out, which stays in place. */
+	.house img {
+		transform-origin: 52% 40.8%;
+	}
+
+	.people {
+		bottom: 0;
+		left: 0;
+		width: 58.87%;
+		overflow: clip;
+		border-radius: clamp(8px, 1.2vw, 16px);
+	}
+
+	.people img {
+		animation-delay: 0.25s;
+	}
+
+	img {
+		width: 100%;
+	}
+
+	.mark {
+		width: 6.42%;
+	}
+
+	.mark :global(svg) {
+		width: 100%;
+		height: auto;
+	}
+
+	.open {
+		top: 2.4%;
+		left: 15%;
+	}
+
+	.close {
+		top: 90.5%;
+		left: 65.3%;
+		rotate: 180deg;
+	}
+
+	@media (max-width: 1160px) {
+		.scene {
+			--header: 104px;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.scene {
+			padding-block: 28px 56px;
+		}
+
+		.wrap {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 32px;
+		}
+
+		.photos {
+			order: -1;
+			width: 100%;
+			max-width: 600px;
+			margin-inline: auto;
+		}
+
+		h1 {
+			font-size: clamp(25px, 7vw, 44px);
+		}
+
+		p {
+			max-width: 600px;
+		}
+	}
+</style>
