@@ -1,25 +1,28 @@
 ---
-import { care } from '../../data/care';
+import { services } from '../../data/site';
 import Button from '../Button.astro';
 import CheckList from '../CheckList.astro';
 import SectionTitle from '../home/SectionTitle.astro';
 ---
 
-<section class="band" id="care-types">
+<section class="band" id="our-services">
 	<div class="wrap">
 		<header>
-			<SectionTitle label="Non-Medical Home Care" title="How We Help" accent="At Home" />
+			<SectionTitle label="Our Services" title="Three Ways" accent="We Can Help" />
 			<Button href="#contact" variant="bright" pill>Contact Us</Button>
 		</header>
-		<ul class="types">
+		<ul class="cards">
 			{
-				care.map(({ title, text, listTitle, items }, i) => (
+				services.map(({ title, text, listTitle, items, cta, href }, i) => (
 					<li>
 						<span class="number" aria-hidden="true">{`0${i + 1}`}</span>
 						<h3>{title}</h3>
 						<p>{text}</p>
 						<h4>{listTitle}</h4>
 						<CheckList items={items} color="var(--mark)" />
+						<Button href={href} variant={i % 2 ? 'green' : 'bright'} pill>
+							{cta === 'Learn more' ? 'Learn More' : cta}
+						</Button>
 					</li>
 				))
 			}
@@ -47,28 +50,31 @@ import SectionTitle from '../home/SectionTitle.astro';
 		flex: 1;
 	}
 
-	.types {
+	.cards {
 		--gap: 24px;
 		isolation: isolate;
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--gap);
 	}
 
 	/* Peach and mint take turns; each number wears a stronger tone of its own card. */
-	.types > li {
+	.cards > li {
 		--mark: var(--orange-title);
 		--tone: #ffcb9a;
 		--figure: #844f2f;
 		--glow: rgb(249 146 83 / 0.6);
 		position: relative;
-		padding: 30px 26px 32px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 30px 30px 34px;
 		border-radius: 20px;
 		background: var(--peach);
 		transition: transform 0.4s, box-shadow 0.4s;
 	}
 
-	.types > li:nth-child(even) {
+	.cards > li:nth-child(even) {
 		--mark: var(--green);
 		--tone: #aedcc0;
 		--figure: var(--green);
@@ -77,7 +83,7 @@ import SectionTitle from '../home/SectionTitle.astro';
 	}
 
 	/* Dashes from one card to the next, level with the numbers. */
-	.types > li + li::before {
+	.cards > li + li::before {
 		content: '';
 		position: absolute;
 		top: 58px;
@@ -109,55 +115,50 @@ import SectionTitle from '../home/SectionTitle.astro';
 		font: 700 16px/1.5 var(--font-title);
 	}
 
-	.types :global(ul) {
+	.cards :global(ul) {
 		display: grid;
 		gap: 4px;
+		margin-bottom: 26px;
+	}
+
+	/* The buttons line up at the bottom of the cards. */
+	.cards > li > :global(a) {
+		margin-top: auto;
 	}
 
 	/* Each card lights up in its own colour. It goes behind the others, so its light does not tint them. */
 	@media (hover: hover) {
-		.types > li:hover {
+		.cards > li:hover {
 			z-index: -1;
 			transform: translateY(-8px);
 			box-shadow: 0 0 34px 6px var(--glow);
 		}
 
 		/* The dashes stay in place while the card goes up. */
-		.types > li + li::before {
+		.cards > li + li::before {
 			transition: transform 0.4s;
 		}
 
-		.types > li + li:hover::before {
+		.cards > li + li:hover::before {
 			transform: translateY(8px);
 		}
 	}
 
-	@media (max-width: 1100px) {
-		.types {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	@media (max-width: 900px) {
+		.cards {
+			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.types > li:nth-child(3)::before {
+		.cards > li + li::before {
 			display: none;
 		}
 	}
 
-	/* On two columns the colours go like a chessboard. */
-	@media (min-width: 601px) and (max-width: 1100px) {
-		.types > li:nth-child(3) {
-			--mark: var(--green);
-			--tone: #aedcc0;
-			--figure: var(--green);
-			--glow: rgb(0 140 75 / 0.45);
-			background: #dcefe3;
-		}
-
-		.types > li:nth-child(4) {
-			--mark: var(--orange-title);
-			--tone: #ffcb9a;
-			--figure: #844f2f;
-			--glow: rgb(249 146 83 / 0.6);
-			background: var(--peach);
+	/* Wide enough for the list in two columns. */
+	@media (min-width: 601px) and (max-width: 900px) {
+		.cards :global(ul) {
+			grid-template-columns: repeat(2, auto);
+			column-gap: 40px;
 		}
 	}
 
@@ -170,14 +171,6 @@ import SectionTitle from '../home/SectionTitle.astro';
 
 		header :global(h2) {
 			width: 100%;
-		}
-
-		.types {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.types > li + li::before {
-			display: none;
 		}
 	}
 </style>

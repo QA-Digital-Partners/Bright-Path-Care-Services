@@ -13,8 +13,8 @@ import SectionTitle from '../home/SectionTitle.astro';
 const [homeCare, housing, comfortLine] = services;
 
 /**
- * Lists and links are the ones of the home page; the texts are longer here.
- * Home care has its own list, because the cards above already name the four kinds of care.
+ * The cards above already say what each service is and what it includes,
+ * so these sections have their own texts and lists. The links are the same.
  */
 const rows = [
 	{
@@ -40,7 +40,9 @@ const rows = [
 		id: 'shared-living',
 		title: 'Shared',
 		accent: 'Independent Living',
-		text: 'Safe, supportive housing for individuals who want the benefits of community living while maintaining their independence. Residents enjoy companionship, with guidance available when they need it.',
+		text: 'Our homes offer safety, structure, and support, and encourage residents to live active and fulfilling lives. You keep your independence, with company around you and guidance available when you need it.',
+		listTitle: 'It may be ideal for:',
+		items: ['Veterans', 'Seniors', 'Adults with disabilities', 'Returning citizens'],
 		rates: [
 			['Semi-private:', 'starting at $1,400.'],
 			['Private:', 'starting at $2,000.'],
@@ -54,7 +56,14 @@ const rows = [
 		id: 'comfortline',
 		title: 'ComfortLine',
 		accent: '(Coming Soon)',
-		text: 'A peer support hotline for anyone who needs someone to talk to. ComfortLine offers understanding, encouragement, and compassionate listening from people with shared experiences. It is not a clinical or crisis line.',
+		text: 'Sometimes it helps to talk with someone who has been there. ComfortLine focuses on shared experiences, emotional connection, and supportive conversation. It is not a clinical or crisis line.',
+		listTitle: 'For anyone who may be:',
+		items: [
+			'Feeling isolated or overwhelmed',
+			'Navigating personal challenges',
+			'Looking for encouragement and support',
+			'Seeking connection with someone who understands',
+		],
 		rates: [['Plans from $79/month', '']],
 		photo: comfortLinePhoto,
 		alt: 'A smiling woman with gray hair talking on the phone on her living room couch',
