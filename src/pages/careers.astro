@@ -6,7 +6,6 @@ import ctaPhoto from '../assets/photos/joined-hands.webp';
 import supportStaff from '../assets/photos/support-staff.jpg';
 import introPhoto from '../assets/services/cooking-with-caregiver.webp';
 import WidePhoto from '../components/banners/WidePhoto.astro';
-import Values from '../components/about/Values.astro';
 import CtaBanner from '../components/home/CtaBanner.astro';
 import SectionTitle from '../components/home/SectionTitle.astro';
 import Intro from '../components/services/Intro.astro';
@@ -41,7 +40,6 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 		photo={introPhoto}
 		alt="A caregiver and a senior woman cooking and preparing meals together in a kitchen"
 	/>
-	<Values />
 	<section class="band" id="positions">
 		<div class="wrap">
 			<header>
@@ -93,6 +91,10 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 </Layout>
 
 <style>
+	#positions {
+		background: var(--cream);
+	}
+
 	header {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
