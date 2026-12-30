@@ -6,6 +6,7 @@ import { pricingPromises, reasons as homeReasons } from '../../data/site';
 import SectionTitle from './SectionTitle.astro';
 
 interface Props {
+	label?: string;
 	title?: string;
 	accent?: string;
 	reasons?: { title: string; text: string }[];
@@ -18,6 +19,7 @@ interface Props {
 }
 
 const {
+	label = 'Why Choose',
 	title = 'Bright Path',
 	accent = 'Care Services',
 	reasons = homeReasons,
@@ -31,7 +33,7 @@ const {
 <section class="band" id="why-choose-us">
 	<div class="wrap">
 		<div>
-			<SectionTitle label="Why Choose" title={title} accent={accent} />
+			<SectionTitle label={label} title={title} accent={accent} />
 			<dl>
 				{
 					reasons.map(({ title, text }) => (

@@ -60,9 +60,9 @@ import Layout from '../layouts/Layout.astro';
 			</header>
 			<NumberedCards
 				cards={[
-					{ title: 'ComfortLine Core', price: ['$79', '/month'], text: 'Includes 2 scheduled calls per month (30 minutes each).' },
-					{ title: 'ComfortLine Plus', price: ['$149', '/month'], text: 'Includes 4 scheduled calls per month (30 minutes each).' },
-					{ title: 'ComfortLine Premium', price: ['$219', '/month'], text: 'Includes 6 scheduled calls per month (30 minutes each).' },
+					{ title: 'ComfortLine Core', prices: [{ amount: '$79', after: '/month' }], text: 'Includes 2 scheduled calls per month (30 minutes each).' },
+					{ title: 'ComfortLine Plus', prices: [{ amount: '$149', after: '/month' }], text: 'Includes 4 scheduled calls per month (30 minutes each).' },
+					{ title: 'ComfortLine Premium', prices: [{ amount: '$219', after: '/month' }], text: 'Includes 6 scheduled calls per month (30 minutes each).' },
 				]}
 			/>
 		</div>

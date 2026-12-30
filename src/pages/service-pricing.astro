@@ -1,151 +1,144 @@
 ---
-import CheckList from '../components/CheckList.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { paymentTypes, pricingPromises } from '../data/site';
+import bannerPhoto from '../assets/photos/garden-wheelchair-walk.webp';
+import ctaPhoto from '../assets/photos/holding-hands.webp';
+import whyPhoto from '../assets/hero/peer-support-talk.webp';
+import SlantedPhoto from '../components/banners/SlantedPhoto.astro';
+import Contact from '../components/home/Contact.astro';
+import CtaBanner from '../components/home/CtaBanner.astro';
+import SectionTitle from '../components/home/SectionTitle.astro';
+import WhyChoose from '../components/home/WhyChoose.astro';
+import Faq from '../components/services/Faq.astro';
+import NumberedCards from '../components/services/NumberedCards.astro';
+import WaysToPay from '../components/services/WaysToPay.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Service Pricing">
-	<div class="container intro">
-		<h1 class="title-display">Cost of Services</h1>
-		<div class="card text">
-			<p>
-				Understanding the cost of care is one of the most common questions families ask — and it’s an important part of planning for long‑term
-				support. At Bright Path Care Services, we believe in transparent, easy‑to‑understand pricing so you can choose the right services for your
-				needs and budget.
-			</p>
-		</div>
-		<h2 class="title-display">How Care Costs Work?</h2>
-		<div class="card text">
-			<p>
-				The cost of care depends on the type of service you choose and the level of support required. Below is a clear breakdown of our pricing so
-				you can compare options and plan accordingly.
-			</p>
-			<p>We recommend contacting us for a personalized care plan and exact quote based on your unique situation.</p>
-		</div>
-	</div>
-
-	<div class="prices">
-		<div class="container grid-2">
-			<section class="card">
-				<h3 class="title">Non‑Medical Services — Personalized Support at Home</h3>
-				<p>Our non‑medical services help with daily living activities, companionship, transportation, meal preparation, medication reminders, and more.</p>
-				<p><strong>Pricing:</strong></p>
-				<CheckList icon="arrow-circle" items={['$30 – $60 per hour']} />
-				<p>depending on the level and complexity of care needed.</p>
-				<p class="note">
-					<strong>Non‑Medical Services are billed hourly and give you flexibility — whether you need a few hours a week or daily support.</strong>
-				</p>
-			</section>
-			<section class="card">
-				<h3 class="title">Shared Independent Living — Supportive Housing Options</h3>
-				<p>
-					Our Shared Independent Living program offers a comfortable, community‑focused living environment with access to support when you need it.
-				</p>
-				<p><strong>Housing Pricing:</strong></p>
-				<CheckList icon="arrow-circle" items={['Semi-private: starting at $1,400', 'Private: starting at $2,000']} />
-				<p>
-					<strong>
-						These rates include access to communal living spaces, social engagement opportunities, and supportive services tailored to residents.
-					</strong>
-				</p>
-				<p class="aid">
-					We do partner with non-profit organizations that will assist with supplemental financial assistance to qualifying low-income individuals.
-				</p>
-			</section>
-		</div>
-	</div>
-
-	<div class="container plans">
-		<h2 class="title-display">ComfortLine — Ongoing Support Plans</h2>
-		<div class="card text">
-			<p>ComfortLine is our subscription‑based support service, designed to provide consistent check‑ins, guidance, and wellbeing support through scheduled calls.</p>
-		</div>
-		<section class="card">
-			<h3 class="title">ComfortLine Plans:</h3>
-			<CheckList
-				icon="arrow-circle"
-				divided
-				items={[
-					'ComfortLine Core — $79/month Includes 2 scheduled calls per month (30 minutes each)',
-					'ComfortLine Plus — $149/month Includes 4 scheduled calls per month (30 minutes each)',
-					'ComfortLine Premium — $219/month Includes 6 scheduled calls per month (30 minutes each)',
-					'Additional 15‑minute call — $20 per call',
+	<SlantedPhoto
+		photo={bannerPhoto}
+		alt="A caregiver and a senior woman in a wheelchair laughing together in a garden"
+		title="Clear Prices,"
+		accent="No Surprises"
+		href="#prices"
+		position="68% 20%"
+	>
+		Understanding the cost of care is an important part of planning for long-term support. We keep our pricing transparent and easy to understand, so
+		you can choose the right services for your needs and budget.
+	</SlantedPhoto>
+	<section class="band" id="prices">
+		<div class="wrap">
+			<header>
+				<SectionTitle label="Service Pricing" title="Cost of" accent="Services" />
+				<p>The cost of care depends on the service you choose and the level of support you need. Compare your options here.</p>
+			</header>
+			<NumberedCards
+				cards={[
+					{
+						title: 'Non-Medical Home Care',
+						prices: [{ amount: '$30 – $60', after: ' per hour' }],
+						text: 'The rate depends on the level and complexity of care needed.',
+						listTitle: 'Can include:',
+						items: ['Daily living activities', 'Companionship', 'Transportation', 'Meal preparation', 'Medication reminders'],
+						button: { label: 'See Home Care', href: '/home-care-services/' },
+					},
+					{
+						title: 'Shared Independent Living',
+						prices: [
+							{ before: 'Semi-private: starting at', amount: '$1,400' },
+							{ before: 'Private: starting at', amount: '$2,000' },
+						],
+						listTitle: 'Rates include:',
+						items: ['Access to communal living spaces', 'Social engagement opportunities', 'Supportive services tailored to residents'],
+						button: { label: 'See Shared Living', href: '/shared-independent-living/' },
+					},
+					{
+						title: 'ComfortLine (Coming Soon)',
+						prices: [{ before: 'From', amount: '$79', after: ' per month' }],
+						listTitle: 'Plans with 30-minute calls:',
+						items: [
+							'Core: 2 calls per month, $79',
+							'Plus: 4 calls per month, $149',
+							'Premium: 6 calls per month, $219',
+							'Additional 15-minute call: $20',
+						],
+						button: { label: 'See ComfortLine', href: '/comfortline-coming-soon/' },
+					},
 				]}
 			/>
-		</section>
-		<div class="card text">
-			<p>
-				ComfortLine plans are ideal for ongoing emotional support, accountability, and connection — whether you’re living independently or need
-				occasional check‑ins.
-			</p>
 		</div>
-		<section class="card">
-			<h3 class="title">Ways to Pay</h3>
-			<p>Bright Path Care Services accepts multiple payment types. Depending on your situation, care may be funded through:</p>
-			<CheckList items={paymentTypes} />
-			<p>Contact our care team to discuss payment options and what may work best for you.</p>
-		</section>
-		<section class="card">
-			<h3 class="title">Why Transparent Pricing Matters?</h3>
-			<p>At Bright Path Care Services we:</p>
-			<CheckList items={pricingPromises} />
-			<p>Our goal is to help you choose the right care confidently.</p>
-		</section>
-	</div>
-
-	<CtaBand>
-		<h2 class="title-display">Ready to Get Started?</h2>
-		<p class="ready">
-			To discuss your care needs and receive a custom care plan with exact pricing, <a href="/contact/">contact us today</a> or{' '}
-			<a href="/appointment/">schedule a consultation</a>. We’re here to help guide you every step of the way.
-		</p>
-	</CtaBand>
+	</section>
+	<WaysToPay />
+	<WhyChoose
+		label="Our Promise"
+		title="Why Transparent"
+		accent="Pricing Matters"
+		reasons={[
+			{ title: 'No Hidden Fees', text: 'We tell you the price upfront, before care begins.' },
+			{ title: 'Room to Change', text: 'Our care options are flexible and grow with your needs.' },
+			{ title: 'Built Around Your Budget', text: 'We tailor services to your goals and to what you can spend.' },
+			{ title: 'Help With the Details', text: 'We support you through scheduling, billing, and care coordination.' },
+		]}
+		photo={whyPhoto}
+		alt="Two women talking on a sofa, one of them with a clipboard"
+		position="50% center"
+	/>
+	<CtaBanner
+		label="Ready to Get Started?"
+		title="Get Your Exact Price"
+		lead="Tell us about your care needs,"
+		text="and we’ll prepare a custom care plan with exact pricing."
+		photo={ctaPhoto}
+		alt="Two hands gently holding the hand of an older person"
+		position="center 52%"
+		phonePosition="center 55%"
+		zoom={1.24}
+		shift={12}
+		top="64px"
+	/>
+	<Faq
+		questions={[
+			{
+				question: 'How do I get an exact quote?',
+				answer: 'Call us or schedule a consultation. We go over your situation and give you a personalized care plan with the exact price.',
+			},
+			{
+				question: 'Why does home care have a price range?',
+				answer: 'Each person needs a different kind of help. The hourly rate depends on how much support you need and how complex the care is.',
+			},
+			{ question: 'Are the housing prices final?', answer: 'They are starting prices. Contact us for the exact rate of the home you are interested in.' },
+			{
+				question: 'Can veterans’ benefits help pay for care?',
+				answer: 'Yes, Veterans Aid & Attendance benefits are one of the payment types we accept. Our care team can talk through your situation with you.',
+			},
+			{
+				question: 'What if I have a limited budget?',
+				answer: 'Tell us the amount you have in mind. We tailor services to your budget and can discuss which payment options may work best for you.',
+			},
+			{
+				question: 'Can I sign up for a ComfortLine plan now?',
+				answer: 'Not yet. ComfortLine is still in development. Join the waitlist and we’ll notify you when it launches.',
+			},
+		]}
+	/>
+	<Contact />
 </Layout>
 
 <style>
-	.intro,
-	.plans {
+	header {
 		display: grid;
-		gap: 20px;
-		padding-block: 50px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 48px;
+		align-items: end;
+		margin-bottom: 40px;
 	}
 
-	.intro > h1,
-	.plans > h2,
-	.intro > h2 {
-		text-align: center;
+	header p {
+		text-wrap: balance;
 	}
 
-	.prices {
-		padding-block: 70px;
-		background: var(--green);
-	}
-
-	h3 {
-		margin-bottom: 10px;
-	}
-
-	strong {
-		font-weight: 700;
-	}
-
-	.card :global(ul) {
-		margin-block: 20px 10px;
-	}
-
-	.ready {
-		margin-top: 10px;
-	}
-
-	.note {
-		margin-top: 25px;
-	}
-
-	.aid {
-		margin-top: 20px;
-		padding: 10px;
-		border-left: 3px solid var(--orange);
-		background: var(--orange-soft);
+	@media (max-width: 900px) {
+		header {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>

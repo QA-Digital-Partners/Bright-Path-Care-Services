@@ -1,0 +1,132 @@
+---
+import Button from '../Button.astro';
+import SectionTitle from '../home/SectionTitle.astro';
+
+/** Line icons drawn on a 24 x 24 grid. */
+const ways = [
+	{ title: 'Private pay', icon: 'M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H4.5M16.5 13.5h.01' },
+	{ title: 'Long-term care insurance', icon: 'M12 3l7.5 2.8v5.4c0 4.6-3.1 8-7.5 9.8-4.4-1.8-7.5-5.2-7.5-9.8V5.8zM8.7 12l2.3 2.3 4.3-4.6' },
+	{ title: 'Veterans Aid & Attendance benefits', icon: 'M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z' },
+	{ title: 'Other financial resources or plans', icon: 'M5 20v-6h3v6M10.5 20V9h3v11M16 20V4h3v16M3 20h18' },
+];
+---
+
+<section class="band" id="ways-to-pay">
+	<div class="wrap">
+		<div class="head">
+			<SectionTitle label="Payment Options" title="Ways" accent="to Pay" />
+			<div class="help">
+				<h3>Help for Low-Income Residents</h3>
+				<p>
+					For shared living, we partner with non-profit organizations that assist qualifying low-income individuals with supplemental financial
+					assistance.
+				</p>
+			</div>
+			<Button href="#contact" variant="bright" pill>Ask About Payment</Button>
+		</div>
+		<div>
+			<p class="lead">Depending on your situation, care may be funded through:</p>
+			<ul>
+				{
+					ways.map(({ title, icon }) => (
+						<li>
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path d={icon} />
+							</svg>
+							{title}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.band {
+		background: #dcefe3;
+	}
+
+	.wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 42fr) minmax(0, 53fr);
+		gap: 5%;
+		align-items: center;
+	}
+
+	/* The usual orange of the titles is too faint on this colour. */
+	.head :global(em) {
+		color: var(--green);
+	}
+
+	.help {
+		margin-block: 26px 28px;
+		padding: 4px 0 4px 22px;
+		border-left: 4px solid var(--orange-line);
+	}
+
+	h3 {
+		margin-bottom: 6px;
+		font: 800 20px/1.4 var(--font-title);
+	}
+
+	.lead {
+		margin-bottom: 18px;
+		font: 800 20px/1.4 var(--font-title);
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	li {
+		padding: 26px 24px;
+		border-radius: 18px;
+		background: var(--white);
+		font: 700 18px/1.4 var(--font-title);
+		text-wrap: balance;
+	}
+
+	svg {
+		display: block;
+		width: 58px;
+		margin-bottom: 16px;
+		padding: 13px;
+		border: 1.5px solid var(--green);
+		border-radius: 50%;
+		background: #aedcc0;
+		fill: none;
+		stroke: var(--green);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.6;
+	}
+
+	@media (max-width: 900px) {
+		.wrap {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 40px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		ul {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 12px;
+		}
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			padding: 16px 18px;
+		}
+
+		svg {
+			flex: none;
+			margin: 0;
+		}
+	}
+</style>

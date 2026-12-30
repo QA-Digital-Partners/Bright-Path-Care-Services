@@ -6,9 +6,9 @@ import CheckList from '../CheckList.astro';
 
 interface Card {
 	title: string;
-	text: string;
-	/** Amount and period, such as ['$79', '/month']. */
-	price?: [string, string];
+	text?: string;
+	/** One line each, with small words before or after the amount. */
+	prices?: { before?: string; amount: string; after?: string }[];
 	listTitle?: string;
 	items?: string[];
 	image?: ImageMetadata;
@@ -29,7 +29,7 @@ const { cards } = Astro.props;
 
 <ul class:list={['cards', { four: cards.length === 4 }]} style={`--columns: ${cards.length}`}>
 	{
-		cards.map(({ title, text, price, listTitle, items, image, alt = '', position, button }, i) => (
+		cards.map(({ title, text, prices = [], listTitle, items, image, alt = '', position, button }, i) => (
 			<li>
 				{image && (
 					<div class="photo">
@@ -38,13 +38,14 @@ const { cards } = Astro.props;
 				)}
 				<span class="number" aria-hidden="true">{`0${i + 1}`}</span>
 				<h3>{title}</h3>
-				{price && (
+				{prices.map(({ before, amount, after }) => (
 					<p class="price">
-						{price[0]}
-						<small>{price[1]}</small>
+						{before && <small class="before">{before} </small>}
+						{amount}
+						{after && <small>{after}</small>}
 					</p>
-				)}
-				<p>{text}</p>
+				))}
+				{text && <p>{text}</p>}
 				{listTitle && <h4>{listTitle}</h4>}
 				{items && <CheckList items={items} color="var(--mark)" />}
 				{button && (
@@ -209,6 +210,11 @@ const { cards } = Astro.props;
 	@media (max-width: 600px) {
 		.four {
 			grid-template-columns: minmax(0, 1fr);
+		}
+
+		/* On its own line, so that every amount starts at the left. */
+		.before {
+			display: block;
 		}
 	}
 </style>
