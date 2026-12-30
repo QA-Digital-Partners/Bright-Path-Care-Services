@@ -1,46 +1,12 @@
 ---
-import companion from '../assets/photos/companion-care.jpg';
 import heroImage from '../assets/photos/home-healthcare.webp';
-import housekeeping from '../assets/photos/light-housekeeping.jpg';
-import personal from '../assets/photos/personal-care.jpg';
-import respite from '../assets/photos/respite-care.jpg';
 import BackgroundImage from '../components/BackgroundImage.astro';
 import Button from '../components/Button.astro';
 import CheckList from '../components/CheckList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PageHero from '../components/PageHero.astro';
+import { care } from '../data/care';
 import Layout from '../layouts/Layout.astro';
-
-const care = [
-	{
-		title: 'Companion Care',
-		text: 'Friendly companionship that helps reduce loneliness and promotes emotional well-being.',
-		listTitle: 'Includes:',
-		items: ['Conversation and companionship', 'Recreational activities', 'Errands and transportation', 'Meal companionship'],
-		image: companion,
-	},
-	{
-		title: 'Personal Care Assistance',
-		text: 'Support with essential daily activities while maintaining dignity and respect.',
-		listTitle: 'Includes:',
-		items: ['Bathing and grooming', 'Dressing assistance', 'Mobility assistance', 'Toileting support'],
-		image: personal,
-	},
-	{
-		title: 'Light Housekeeping',
-		text: 'Maintaining a clean, safe living environment.',
-		listTitle: 'Includes:',
-		items: ['Laundry/folding/ironing', 'Dishwashing', 'Tidying and organization', 'General cleaning and vacuuming', 'Dusting'],
-		image: housekeeping,
-	},
-	{
-		title: 'Respite Care',
-		text: 'Temporary relief for family caregivers.',
-		listTitle: 'Benefits:',
-		items: ['Prevent caregiver burnout', 'Flexible scheduling', 'Peace of mind for families'],
-		image: respite,
-	},
-];
 ---
 
 <Layout title="Home Care Services">

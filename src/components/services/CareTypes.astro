@@ -1,0 +1,186 @@
+---
+import { care } from '../../data/care';
+import Button from '../Button.astro';
+import CheckList from '../CheckList.astro';
+import SectionTitle from '../home/SectionTitle.astro';
+---
+
+<section class="band" id="care-types">
+	<div class="wrap">
+		<header>
+			<SectionTitle label="Non-Medical Home Care" title="How We Help" accent="At Home" />
+			<Button href="#contact" variant="bright" pill>Contact Us</Button>
+		</header>
+		<ul class="types">
+			{
+				care.map(({ title, text, listTitle, items }, i) => (
+					<li>
+						<span class="number" aria-hidden="true">{`0${i + 1}`}</span>
+						<h3>{title}</h3>
+						<p>{text}</p>
+						<h4>{listTitle}</h4>
+						<CheckList items={items} color="var(--mark)" />
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.band {
+		background: var(--white);
+		font-size: 16px;
+		line-height: 1.6;
+	}
+
+	header {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px;
+		margin-bottom: 44px;
+	}
+
+	header :global(h2) {
+		--title-size: clamp(30px, 3.6vw, 50px);
+		flex: 1;
+	}
+
+	.types {
+		--gap: 24px;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--gap);
+	}
+
+	/* Peach and mint take turns; each number wears the colours of the other card. */
+	.types > li {
+		--mark: var(--orange-title);
+		position: relative;
+		padding: 30px 26px 32px;
+		border-radius: 20px;
+		background: var(--peach);
+		transition: transform 0.4s, box-shadow 0.4s;
+	}
+
+	.types > li:nth-child(even) {
+		--mark: var(--green);
+		background: #dcefe3;
+	}
+
+	/* Dashes from one card to the next, level with the numbers. */
+	.types > li + li::before {
+		content: '';
+		position: absolute;
+		top: 58px;
+		right: 100%;
+		width: var(--gap);
+		border-top: 2px dashed var(--line);
+	}
+
+	.number {
+		display: grid;
+		place-items: center;
+		width: 58px;
+		height: 58px;
+		margin-bottom: 22px;
+		border: 1.5px solid var(--green);
+		border-radius: 50%;
+		background: #dcefe3;
+		color: var(--green);
+		font: 800 18px/1 var(--font-title);
+	}
+
+	.types > li:nth-child(even) .number {
+		border-color: var(--orange-title);
+		background: var(--peach);
+		color: #844f2f;
+	}
+
+	h3 {
+		margin-bottom: 8px;
+		font: 700 21px/1.3 var(--font-title);
+	}
+
+	h4 {
+		margin: 14px 0 6px;
+		font: 700 16px/1.5 var(--font-title);
+	}
+
+	.types :global(ul) {
+		display: grid;
+		gap: 4px;
+	}
+
+	@media (hover: hover) {
+		.types > li:hover {
+			transform: translateY(-8px);
+			box-shadow: 0 22px 40px -14px rgb(43 43 43 / 0.28);
+		}
+
+		/* The dashes stay in place while the card goes up. */
+		.types > li + li::before {
+			transition: transform 0.4s;
+		}
+
+		.types > li + li:hover::before {
+			transform: translateY(8px);
+		}
+	}
+
+	@media (max-width: 1100px) {
+		.types {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.types > li:nth-child(3)::before {
+			display: none;
+		}
+	}
+
+	/* On two columns the colours go like a chessboard. */
+	@media (min-width: 601px) and (max-width: 1100px) {
+		.types > li:nth-child(3) {
+			--mark: var(--green);
+			background: #dcefe3;
+		}
+
+		.types > li:nth-child(3) .number {
+			border-color: var(--orange-title);
+			background: var(--peach);
+			color: #844f2f;
+		}
+
+		.types > li:nth-child(4) {
+			--mark: var(--orange-title);
+			background: var(--peach);
+		}
+
+		.types > li:nth-child(4) .number {
+			border-color: var(--green);
+			background: #dcefe3;
+			color: var(--green);
+		}
+	}
+
+	@media (max-width: 600px) {
+		header {
+			flex-direction: column;
+			align-items: flex-start;
+			margin-bottom: 32px;
+		}
+
+		header :global(h2) {
+			width: 100%;
+		}
+
+		.types {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.types > li + li::before {
+			display: none;
+		}
+	}
+</style>
