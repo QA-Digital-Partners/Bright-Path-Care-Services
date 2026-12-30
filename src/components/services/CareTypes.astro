@@ -49,6 +49,7 @@ import SectionTitle from '../home/SectionTitle.astro';
 
 	.types {
 		--gap: 24px;
+		isolation: isolate;
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--gap);
@@ -59,6 +60,7 @@ import SectionTitle from '../home/SectionTitle.astro';
 		--mark: var(--orange-title);
 		--tone: #ffcb9a;
 		--figure: #844f2f;
+		--glow: rgb(249 146 83 / 0.6);
 		position: relative;
 		padding: 30px 26px 32px;
 		border-radius: 20px;
@@ -70,6 +72,7 @@ import SectionTitle from '../home/SectionTitle.astro';
 		--mark: var(--green);
 		--tone: #aedcc0;
 		--figure: var(--green);
+		--glow: rgb(0 140 75 / 0.45);
 		background: #dcefe3;
 	}
 
@@ -111,10 +114,12 @@ import SectionTitle from '../home/SectionTitle.astro';
 		gap: 4px;
 	}
 
+	/* Each card lights up in its own colour. It goes behind the others, so its light does not tint them. */
 	@media (hover: hover) {
 		.types > li:hover {
+			z-index: -1;
 			transform: translateY(-8px);
-			box-shadow: 0 22px 40px -14px rgb(43 43 43 / 0.28);
+			box-shadow: 0 0 34px 6px var(--glow);
 		}
 
 		/* The dashes stay in place while the card goes up. */
@@ -143,6 +148,7 @@ import SectionTitle from '../home/SectionTitle.astro';
 			--mark: var(--green);
 			--tone: #aedcc0;
 			--figure: var(--green);
+			--glow: rgb(0 140 75 / 0.45);
 			background: #dcefe3;
 		}
 
@@ -150,6 +156,7 @@ import SectionTitle from '../home/SectionTitle.astro';
 			--mark: var(--orange-title);
 			--tone: #ffcb9a;
 			--figure: #844f2f;
+			--glow: rgb(249 146 83 / 0.6);
 			background: var(--peach);
 		}
 	}
