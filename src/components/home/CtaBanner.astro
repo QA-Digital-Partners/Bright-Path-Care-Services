@@ -1,34 +1,45 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import Logo from '../../assets/brand/logo-light.svg';
 import highFive from '../../assets/photos/caregiver-high-five.webp';
 import { site } from '../../data/site';
 import Button from '../Button.astro';
-import SectionTitle from './SectionTitle.astro';
+import Icon from '../Icon.astro';
 
 interface Props {
 	label?: string;
 	title?: string;
-	accent?: string;
+	/** First words of the text, in bold. */
+	lead?: string;
 	text?: string;
 	photo?: ImageMetadata;
 	alt?: string;
 	/** Part of the photo to keep in view, on wide and on small screens. */
 	position?: string;
 	phonePosition?: string;
+	/** How much wider than the banner the photo is, to move people out from behind the box. */
+	zoom?: number;
+	/** Moves the photo sideways, in % of the banner. Stay under half of the extra width. */
+	shift?: number;
+	/** Space above the box on wide screens, for photos with faces in the middle. */
+	top?: string;
 	/** The first one is filled, the second one only has a border. */
 	buttons?: { label: string; href: string }[];
 }
 
 const {
 	label = 'Need Support',
-	title = 'for Yourself',
-	accent = 'or a Loved One?',
-	text = 'Contact our team today to learn how Bright Path Care Services can help.',
+	title = 'for Yourself or a Loved One?',
+	lead = 'Contact our team today',
+	text = 'to learn how Bright Path Care Services can help.',
 	photo = highFive,
 	alt = 'A caregiver and a man in a wheelchair high-fiving over a board game',
-	position = 'center 40%',
+	position = 'center 42%',
 	phonePosition = 'center 22%',
+	zoom = 1,
+	shift = 0,
+	top = 'clamp(230px, 18vw, 340px)',
 	buttons = [
 		{ label: 'Call Us Today', href: site.phoneHref },
 		{ label: 'Schedule a Consultation', href: '/appointment/' },
@@ -36,175 +47,165 @@ const {
 } = Astro.props;
 ---
 
-<section class="band" id="get-started">
-	<div class="stage" style={`--position: ${position}; --phone-position: ${phonePosition}`}>
-		<Image class="photo" src={photo} alt={alt} widths={[640, 960, 1360, 2000]} sizes="(max-width: 1000px) max(100vw, 420px), 51vw" />
-		<div class="tint" aria-hidden="true"></div>
-		<div class="fold" aria-hidden="true"></div>
-		<div class="panel-main" aria-hidden="true"></div>
-		<div class="dots" aria-hidden="true"></div>
-		<div class="wrap">
-			<div class="copy">
-				<SectionTitle label={label} title={title} accent={accent} />
-				<p>{text}</p>
-				<div class="actions">
-					{
-						buttons.map((button, i) => (
-							<Button href={button.href} variant={i ? 'outline' : 'green'} pill>
-								{button.label}
-							</Button>
-						))
-					}
-				</div>
-			</div>
+<section
+	class="band"
+	id="get-started"
+	style={`--position: ${position}; --phone-position: ${phonePosition}; --zoom: ${zoom}; --shift: ${shift}%; --top: ${top}`}
+>
+	<div class="photo">
+		<Image src={photo} alt={alt} widths={[640, 960, 1360, 2000, 2560]} sizes={`(max-width: 1000px) max(100vw, 480px), ${Math.round(zoom * 100)}vw`} />
+	</div>
+	<div class="dots" aria-hidden="true"></div>
+	<div class="dots low" aria-hidden="true"></div>
+	<div class="box">
+		<h2><span>{label}</span> {title}</h2>
+		<p><b>{lead}</b> {text}</p>
+		<div class="actions">
+			{
+				buttons.map(({ label, href }, i) => (
+					<Button href={href} variant={i ? 'outline-white' : 'white'} pill>
+						{href.startsWith('tel:') && <Icon name="phone" size={13} />}
+						{label}
+					</Button>
+				))
+			}
 		</div>
 	</div>
+	<Logo class="logo" width={null} height={null} aria-hidden="true" />
 </section>
 
 <style>
-	/* Keeps "or a Loved One?" on one line. */
-	section {
-		--title-size: clamp(26px, 10.2cqi, 50px);
-	}
-
+	/* Full-width photo with a see-through green box in the middle and the logo under it. */
 	.band {
-		padding-top: 0;
-	}
-
-	/*
-	 * Full-width banner made of layers in one grid cell: photo, light base, green fold and mint
-	 * panel with a slanted side. The shapes share their corners, so change them together.
-	 */
-	.stage {
 		position: relative;
 		isolation: isolate;
 		display: grid;
-		min-height: clamp(470px, 31vw, 640px);
-		background: #edf7f0;
+		justify-items: center;
+		padding: var(--top) 24px 36px;
+		color: var(--white);
 	}
 
-	.stage > :global(*) {
-		grid-area: 1 / 1;
-	}
-
-	/* Out of the flow, so its own size never stretches the banner. */
 	.photo {
 		position: absolute;
-		top: 0;
-		right: 0;
-		width: 50.5%;
-		height: 74%;
+		inset: 0;
+		z-index: -1;
+		overflow: clip;
+	}
+
+	img {
+		width: calc(100% * var(--zoom));
+		max-width: none;
+		height: 100%;
+		margin-left: calc(-50% * (var(--zoom) - 1) + var(--shift));
 		object-fit: cover;
 		object-position: var(--position);
 	}
 
-	.tint {
-		background: #c3e2cf;
-		clip-path: polygon(78% 74%, 100% 74%, 100% 100%, 73.5% 100%);
-	}
-
-	/* The panel folding back behind the photo, plus the sliver between both at the top. */
-	.fold {
-		background: var(--green);
-		clip-path: polygon(47% 0, 49.5% 0, 49.5% 74%, 61.5% 74%, 58% 94.5%, 56% 94.5%);
-	}
-
-	.panel-main {
-		background: #dcefe3;
-		clip-path: polygon(0 0, 48% 0, 58% 94.5%, 0 94.5%);
-	}
-
-	/* The clipped shapes sit on their own layer: text and dots go above them. */
-	.dots,
-	.wrap {
-		position: relative;
+	/* Darker at the bottom, so the logo reads well on any photo. */
+	.photo::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(rgb(0 40 22 / 0.12) 45%, rgb(0 40 22 / 0.72));
 	}
 
 	.dots {
-		align-self: end;
-		justify-self: end;
-		width: 96px;
-		height: 44px;
-		margin: 0 10.5% clamp(38px, 3vw, 58px) 0;
-		background: radial-gradient(circle, var(--green) 5px, transparent 5.8px) 0 0 / 24px 22px;
+		position: absolute;
+		top: 48px;
+		right: 10%;
+		width: 110px;
+		height: 60px;
+		background: radial-gradient(circle, var(--white) 4px, transparent 4.7px) 0 0 / 22px 20px;
 	}
 
-	.wrap {
-		align-self: center;
-		/* The panel ends a little above the bottom edge. */
-		padding-bottom: 26px;
+	.low {
+		top: auto;
+		right: auto;
+		bottom: 52px;
+		left: 8%;
 	}
 
-	.copy {
-		width: min(500px, 44%);
+	.box {
+		position: relative;
+		width: min(100%, clamp(440px, 40vw, 560px));
+		padding: 32px 36px 34px;
+		background: rgb(0 104 55 / 0.86);
 	}
 
-	/* Very thin first line, very thick second one. */
-	.copy :global(.big) {
-		font-weight: 200;
+	h2 {
+		font: 800 clamp(25px, 2.3vw, 32px) / 1.2 var(--font-title);
+		text-wrap: balance;
 	}
 
-	/* The usual orange of the titles is too faint on this panel. */
-	.copy :global(em) {
+	h2 span {
 		display: block;
-		color: var(--green);
-		font-weight: 900;
+		margin-bottom: 6px;
+		font-size: 18px;
+		font-weight: 600;
 	}
 
 	p {
-		margin-block: 16px 28px;
-		font-weight: 500;
-		text-wrap: balance;
+		margin-block: 12px 24px;
+		text-wrap: pretty;
 	}
 
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 18px 12px;
 	}
 
-	/* Mint panel on top, photo tucked under its slanted lower edge, light base with the dots below. */
+	.logo {
+		width: auto;
+		height: 84px;
+		margin-top: 28px;
+	}
+
+	.logo :global(path) {
+		fill: var(--white);
+	}
+
+	/* The photo stays on top, and the box covers only its lower edge. */
 	@media (max-width: 1000px) {
-		.stage {
-			grid-template-rows: auto auto 64px;
-			min-height: 0;
+		.band {
+			padding: clamp(210px, 44vw, 400px) 20px 32px;
+			background: var(--green);
 		}
 
-		.wrap {
-			padding-block: 52px 96px;
+		.photo {
+			bottom: auto;
+			height: clamp(260px, 52vw, 470px);
 		}
 
-		.copy {
+		img {
 			width: 100%;
-			max-width: 500px;
-		}
-
-		.panel-main {
-			clip-path: polygon(0 0, 100% 0, 100% calc(100% - 60px), 0 100%);
-		}
-
-		.fold {
-			display: none;
-		}
-
-		.stage > .photo {
-			position: static;
-			grid-area: 2 / 1;
-			width: 100%;
-			height: clamp(280px, 52vw, 420px);
-			margin-top: -61px;
+			margin-left: 0;
 			object-position: var(--phone-position);
 		}
 
-		.stage > .tint {
-			grid-area: 3 / 1;
-			clip-path: polygon(56% 0, 100% 0, 100% 100%, 48% 100%);
+		.photo::after {
+			background: linear-gradient(transparent 50%, var(--green));
 		}
 
-		.stage > .dots {
-			grid-area: 3 / 1;
-			align-self: center;
-			margin: 0 24px 0 0;
+		.box {
+			width: min(100%, 600px);
+			padding: 28px 24px 30px;
+			background: var(--green-deep);
+		}
+
+		.dots {
+			top: 20px;
+			right: 20px;
+			width: 66px;
+			height: 40px;
+		}
+
+		.low {
+			top: auto;
+			right: auto;
+			bottom: 40px;
+			left: 20px;
 		}
 	}
 </style>

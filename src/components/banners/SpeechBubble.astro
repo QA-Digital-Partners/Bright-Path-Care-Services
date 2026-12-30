@@ -1,0 +1,142 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Reveal from '../Reveal.astro';
+import BannerCopy from './BannerCopy.astro';
+
+/** Banner with the photo inside a speech bubble on the left and the text on the right, on mint. */
+interface Props {
+	photo: ImageMetadata;
+	alt: string;
+	label?: string;
+	title: string;
+	accent: string;
+	href: string;
+	/** Part of the photo to keep in view. */
+	position?: string;
+}
+
+const { photo, alt, label, title, accent, href, position = 'center' } = Astro.props;
+---
+
+<section class="banner">
+	<div class="wrap">
+		<div class="bubble" style={`--position: ${position}`}>
+			<Reveal now>
+				<Image
+					src={photo}
+					alt={alt}
+					widths={[640, 960, 1376, 1920]}
+					sizes="(max-width: 900px) 110vw, 860px"
+					quality="high"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</Reveal>
+		</div>
+		<div class="copy">
+			<BannerCopy label={label} title={title} accent={accent} href={href}><slot /></BannerCopy>
+		</div>
+	</div>
+</section>
+
+<style>
+	.banner {
+		padding-block: 40px 64px;
+		background: #dcefe3;
+		color: var(--soft-ink);
+		font: 400 16px/1.6 var(--font-copy);
+	}
+
+	/* The header takes the colour of this banner. */
+	:global(body:has(.bubble) > header) {
+		background: #dcefe3;
+	}
+
+	.wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 55fr) minmax(0, 40fr);
+		align-items: center;
+		justify-content: space-between;
+		gap: 5%;
+	}
+
+	/* The tail hangs from the lower left; a smaller bubble answers from the right. */
+	.bubble {
+		position: relative;
+		margin-bottom: 44px;
+	}
+
+	.bubble :global(.reveal) {
+		border-radius: 56px;
+	}
+
+	.bubble::before {
+		content: '';
+		position: absolute;
+		top: calc(100% - 1px);
+		left: 84px;
+		width: 74px;
+		height: 46px;
+		background: var(--green);
+		clip-path: polygon(0 0, 100% 0, 12% 100%);
+	}
+
+	.bubble::after {
+		content: '';
+		position: absolute;
+		right: -26px;
+		bottom: -30px;
+		width: 128px;
+		height: 74px;
+		border-radius: 37px 37px 37px 6px;
+		background:
+			radial-gradient(circle at 38px, var(--white) 6px, transparent 6.7px),
+			radial-gradient(circle at 64px, var(--white) 6px, transparent 6.7px),
+			radial-gradient(circle at 90px, var(--white) 6px, transparent 6.7px),
+			var(--orange-line);
+	}
+
+	img {
+		width: 100%;
+		height: clamp(420px, 37vw, 520px);
+		object-fit: cover;
+		object-position: var(--position);
+	}
+
+	/* The usual orange of the titles is too faint on this colour. */
+	.copy {
+		--accent: var(--green);
+	}
+
+	@media (max-width: 900px) {
+		.banner {
+			padding-block: 24px 56px;
+		}
+
+		.wrap {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 20px;
+		}
+
+		.bubble :global(.reveal) {
+			border-radius: 36px;
+		}
+
+		.bubble::before {
+			left: 48px;
+			width: 56px;
+			height: 36px;
+		}
+
+		.bubble::after {
+			right: 16px;
+			bottom: -26px;
+			scale: 0.8;
+		}
+
+		img {
+			height: clamp(280px, 60vw, 480px);
+		}
+	}
+</style>

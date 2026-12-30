@@ -1,15 +1,15 @@
 ---
-import ctaPhoto from '../assets/hero/meditation-outdoors.jpeg';
 import bannerPhoto from '../assets/hero/peer-support-talk.webp';
 import whyPhoto from '../assets/photos/community-embrace.jpg';
+import ctaPhoto from '../assets/photos/joined-hands.webp';
 import introPhoto from '../assets/services/phone-call-sofa.webp';
+import SpeechBubble from '../components/banners/SpeechBubble.astro';
 import Button from '../components/Button.astro';
 import Contact from '../components/home/Contact.astro';
 import CtaBanner from '../components/home/CtaBanner.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
 import SectionTitle from '../components/home/SectionTitle.astro';
 import WhyChoose from '../components/home/WhyChoose.astro';
-import PageBanner from '../components/PageBanner.astro';
 import Faq from '../components/services/Faq.astro';
 import Intro from '../components/services/Intro.astro';
 import NumberedCards from '../components/services/NumberedCards.astro';
@@ -18,7 +18,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="ComfortLine (Coming Soon)">
-	<PageBanner
+	<SpeechBubble
 		photo={bannerPhoto}
 		alt="Two women talking and holding hands on a sofa"
 		label="Coming Soon"
@@ -26,10 +26,9 @@ import Layout from '../layouts/Layout.astro';
 		accent="Face It Alone"
 		href="#about"
 		position="45% 30%"
-		phonePosition="50% 30%"
 	>
 		ComfortLine is a peer support hotline designed to provide compassionate listening and encouragement for individuals who need someone to talk to.
-	</PageBanner>
+	</SpeechBubble>
 	<Intro
 		label="ComfortLine (Coming Soon)"
 		title="ComfortLine"
@@ -94,13 +93,16 @@ import Layout from '../layouts/Layout.astro';
 	/>
 	<CtaBanner
 		label="Coming Soon"
-		title="Be the First to Know"
-		accent="When We Launch"
-		text="Join our mailing list and we’ll notify you when ComfortLine is ready."
+		title="Be the First to Know When We Launch"
+		lead="Join our mailing list"
+		text="and we’ll notify you when ComfortLine is ready."
 		photo={ctaPhoto}
-		alt="Two women meditating side by side on the grass"
-		position="60% center"
-		phonePosition="70% center"
+		alt="Several people joining their hands in the center"
+		position="left center"
+		phonePosition="left center"
+		zoom={1.3}
+		shift={-9}
+		top="64px"
 		buttons={[
 			{ label: 'Join the Waitlist', href: '#contact' },
 			{ label: 'Call Us Today', href: site.phoneHref },

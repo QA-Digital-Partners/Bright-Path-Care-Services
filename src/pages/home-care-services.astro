@@ -1,15 +1,15 @@
 ---
 import bannerPhoto from '../assets/hero/caregiver-wheelchair.jpg';
-import ctaPhoto from '../assets/hero/caregiver-at-the-door.webp';
-import introPhoto from '../assets/hero/caregiver-garden-room.webp';
+import introPhoto from '../assets/hero/caregiver-at-the-door.webp';
+import ctaPhoto from '../assets/hero/caregiver-garden-room.webp';
 import whyPhoto from '../assets/photos/caregiver-senior-home.jpg';
+import PhotoCard from '../components/banners/PhotoCard.astro';
 import Button from '../components/Button.astro';
 import Contact from '../components/home/Contact.astro';
 import CtaBanner from '../components/home/CtaBanner.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
 import SectionTitle from '../components/home/SectionTitle.astro';
 import WhyChoose from '../components/home/WhyChoose.astro';
-import PageBanner from '../components/PageBanner.astro';
 import Faq from '../components/services/Faq.astro';
 import Intro from '../components/services/Intro.astro';
 import NumberedCards from '../components/services/NumberedCards.astro';
@@ -18,18 +18,18 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Home Care Services">
-	<PageBanner
+	<PhotoCard
 		photo={bannerPhoto}
 		alt="A caregiver in blue scrubs hugging a smiling senior woman in a wheelchair"
 		title="The Help You Need,"
 		accent="In the Home You Love"
 		href="#about"
-		position="30% center"
+		position="left 20%"
 		phonePosition="34% center"
 	>
 		Bright Path Care Services provides professional non-medical home care, designed to help individuals remain safe, comfortable, and independent in
 		their own homes.
-	</PageBanner>
+	</PhotoCard>
 	<Intro
 		label="Home Care Services"
 		title="Non-Medical"
@@ -42,8 +42,8 @@ import Layout from '../layouts/Layout.astro';
 			},
 		]}
 		photo={introPhoto}
-		alt="A caregiver holding hands with a senior woman while they talk by a garden window"
-		position="83% center"
+		alt="A senior woman greeting a caregiver at her front door"
+		position="72% center"
 	/>
 	<section class="band types" id="types-of-care">
 		<div class="wrap">
@@ -80,13 +80,16 @@ import Layout from '../layouts/Layout.astro';
 	/>
 	<CtaBanner
 		label="Need a Hand at Home?"
-		title="Let’s Plan"
-		accent="the Right Care Together"
-		text="Tell us about your day, and we’ll help you find the support that fits it."
+		title="Let’s Plan the Right Care Together"
+		lead="Tell us about your day,"
+		text="and we’ll help you find the support that fits it."
 		photo={ctaPhoto}
-		alt="A senior woman greeting a caregiver at her front door"
-		position="center 30%"
-		phonePosition="center 30%"
+		alt="A caregiver holding hands with a senior woman while they talk by a garden window"
+		position="center 47%"
+		phonePosition="82% 60%"
+		zoom={1.15}
+		shift={7.5}
+		top="64px"
 	/>
 	<Faq
 		questions={[

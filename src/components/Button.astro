@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 
 interface Props {
 	href: string;
-	variant?: 'green' | 'orange' | 'white' | 'outline' | 'outline-orange' | 'bright' | 'bright-green';
+	variant?: 'green' | 'orange' | 'white' | 'outline' | 'outline-orange' | 'outline-white' | 'bright' | 'bright-green';
 	square?: boolean;
 	/** Slim 158 × 26 button without arrow, used by the redesign. */
 	pill?: boolean;
@@ -33,6 +33,7 @@ const { href, variant = 'green', square = false, pill = false } = Astro.props;
 	.white { background: var(--white); color: var(--ink); }
 	.outline { background: none; box-shadow: inset 0 0 0 1.5px currentColor; color: var(--green); }
 	.outline-orange { background: none; box-shadow: inset 0 0 0 1.5px var(--orange-title); color: var(--soft-ink); }
+	.outline-white { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
 	.square { border-radius: 3px; }
 
 	.pill {
@@ -63,6 +64,9 @@ const { href, variant = 'green', square = false, pill = false } = Astro.props;
 	.btn.pill.outline:is(:hover, :focus-visible) { background: none; box-shadow: inset 0 0 0 1.5px currentColor, var(--green-glow); color: var(--green); }
 	.btn.pill.outline-orange:is(:hover, :focus-visible) { background: none; box-shadow: inset 0 0 0 1.5px var(--orange-title), var(--orange-glow); color: var(--soft-ink); }
 	.btn.pill.green:is(:hover, :focus-visible) { background: var(--green); box-shadow: var(--green-glow); }
+
+	.btn.pill.white:is(:hover, :focus-visible) { background: var(--white); box-shadow: var(--white-glow); color: var(--ink); }
+	.btn.pill.outline-white:is(:hover, :focus-visible) { background: none; box-shadow: inset 0 0 0 1.5px currentColor, var(--white-glow); }
 
 	/* These light up instead of changing colour. */
 	.btn.bright:is(:hover, :focus-visible) { background: var(--orange-lit); box-shadow: var(--orange-glow); }

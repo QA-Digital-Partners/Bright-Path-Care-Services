@@ -1,9 +1,12 @@
 ---
-import ctaPhoto from '../assets/hero/friends-outdoors.jpeg';
+import housePhoto from '../assets/housing/missouri/06.jpeg';
+import ctaPhoto from '../assets/photos/bright-living-room.webp';
 import whyPhoto from '../assets/photos/friends-board-game.webp';
-import bannerPhoto from '../assets/photos/friends-laughing.jpg';
+import laughingPhoto from '../assets/photos/friends-laughing.jpg';
 import introPhoto from '../assets/photos/shared-living.png';
+import cookingPhoto from '../assets/services/cooking-together.webp';
 import Availability from '../components/Availability.astro';
+import PhotoColumns from '../components/banners/PhotoColumns.astro';
 import Button from '../components/Button.astro';
 import Contact from '../components/home/Contact.astro';
 import CtaBanner from '../components/home/CtaBanner.astro';
@@ -11,7 +14,6 @@ import HowItWorks from '../components/home/HowItWorks.astro';
 import SectionTitle from '../components/home/SectionTitle.astro';
 import WhyChoose from '../components/home/WhyChoose.astro';
 import HousingGallery from '../components/HousingGallery.astro';
-import PageBanner from '../components/PageBanner.astro';
 import Faq from '../components/services/Faq.astro';
 import Intro from '../components/services/Intro.astro';
 import { site } from '../data/site';
@@ -19,18 +21,19 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Shared Independent Living">
-	<PageBanner
-		photo={bannerPhoto}
-		alt="Five friends, one of them in a wheelchair, laughing together under a tree"
+	<PhotoColumns
+		photos={[
+			{ photo: cookingPhoto, alt: 'Two friends cooking together, one of them in a wheelchair', position: '40% center' },
+			{ photo: laughingPhoto, alt: 'A group of friends laughing together under a tree', position: '52% center' },
+			{ photo: housePhoto, alt: 'One of our homes in Missouri, with a stone porch and a green lawn' },
+		]}
 		title="Independent Living,"
 		accent="With Support Close By"
 		href="#about"
-		position="60% center"
-		phonePosition="55% center"
 	>
 		Bright Path Care Services offers shared independent living for individuals who want the benefits of community living while maintaining their
 		independence.
-	</PageBanner>
+	</PhotoColumns>
 	<Intro
 		label="Shared Independent Living"
 		title="A Home You Share,"
@@ -99,13 +102,14 @@ import Layout from '../layouts/Layout.astro';
 	/>
 	<CtaBanner
 		label="Looking for Housing?"
-		title="Find a Place"
-		accent="to Call Home"
-		text="Contact us to learn about availability and schedule a housing consultation today."
+		title="Find a Place to Call Home"
+		lead="Contact us"
+		text="to learn about availability and schedule a housing consultation today."
 		photo={ctaPhoto}
-		alt="Two friends hugging and smiling outdoors"
-		position="78% 20%"
-		phonePosition="76% 20%"
+		alt="A bright shared living room with a gray sofa, a dining table and a balcony"
+		position="center 70%"
+		phonePosition="60% center"
+		top="64px"
 	/>
 	<Faq
 		questions={[

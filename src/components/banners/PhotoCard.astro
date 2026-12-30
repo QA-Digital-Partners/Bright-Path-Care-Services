@@ -1,0 +1,110 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Quote from '../about/Quote.astro';
+import Reveal from '../Reveal.astro';
+import BannerCopy from './BannerCopy.astro';
+
+/** Banner with one wide photo and the text in a white card, over the empty side of the photo. */
+interface Props {
+	photo: ImageMetadata;
+	alt: string;
+	title: string;
+	accent: string;
+	href: string;
+	/** Part of the photo to keep in view, on wide and on small screens. */
+	position?: string;
+	phonePosition?: string;
+}
+
+const { photo, alt, title, accent, href, position = 'center', phonePosition = 'center' } = Astro.props;
+---
+
+<section class="banner" style={`--position: ${position}; --phone-position: ${phonePosition}`}>
+	<div class="wrap">
+		<div class="photo">
+			<Reveal now>
+				<Image
+					src={photo}
+					alt={alt}
+					widths={[960, 1376, 2000]}
+					sizes="(max-width: 900px) 160vw, 1240px"
+					quality="high"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</Reveal>
+		</div>
+		<div class="card-text">
+			<div class="mark"><Quote /></div>
+			<BannerCopy title={title} accent={accent} href={href}><slot /></BannerCopy>
+		</div>
+	</div>
+</section>
+
+<style>
+	.banner {
+		padding-block: 32px 72px;
+		background: var(--cream);
+		color: var(--soft-ink);
+		font: 400 16px/1.6 var(--font-copy);
+	}
+
+	.wrap {
+		display: grid;
+	}
+
+	.photo {
+		grid-area: 1 / 1;
+	}
+
+	img {
+		width: 100%;
+		height: clamp(500px, 42vw, 600px);
+		object-fit: cover;
+		object-position: var(--position);
+	}
+
+	/* Hangs a little below the photo. */
+	.card-text {
+		position: relative;
+		grid-area: 1 / 1;
+		align-self: end;
+		justify-self: end;
+		width: min(500px, 42%);
+		margin: 0 40px -32px 0;
+		padding: 44px 40px 36px;
+		border-radius: 20px;
+		background: var(--white);
+		box-shadow: 0 12px 40px rgb(43 43 43 / 0.1);
+	}
+
+	.mark {
+		position: absolute;
+		top: -17px;
+		left: 40px;
+	}
+
+	@media (max-width: 900px) {
+		.banner {
+			padding-block: 24px 48px;
+		}
+
+		img {
+			height: clamp(300px, 60vw, 480px);
+			object-position: var(--phone-position);
+		}
+
+		.card-text {
+			grid-area: 2 / 1;
+			justify-self: center;
+			width: calc(100% - 32px);
+			margin: -48px 0 0;
+			padding: 36px 24px 28px;
+		}
+
+		.mark {
+			left: 24px;
+		}
+	}
+</style>
