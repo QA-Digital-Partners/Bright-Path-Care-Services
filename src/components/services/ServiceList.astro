@@ -83,7 +83,7 @@ const rows = [
 						<div class="mark close">
 							<Quote />
 						</div>
-						<Reveal class="photo" at={0.4}>
+						<Reveal class="photo">
 							<Image src={photo} alt={alt} widths={[440, 660, 882]} sizes="(max-width: 900px) 80vw, 440px" quality="high" />
 						</Reveal>
 						<div class="mark open">
@@ -191,42 +191,16 @@ const rows = [
 		rotate: 180deg;
 	}
 
-	/*
-	 * The photo comes in from its own side while it opens like a window. At the end the quote marks
-	 * come out from behind it. The "wait" class is set by Reveal until the photo is on screen.
-	 */
+	/* The photo comes in from its own side (see Reveal), above the quote marks, which come out from behind it. */
+	.turned {
+		--side: 1;
+	}
+
+	.framed :global(.photo) {
+		z-index: 1;
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
-		.framed {
-			--ease: cubic-bezier(0.22, 0.75, 0.2, 1);
-			--side: -1;
-		}
-
-		.turned .framed {
-			--side: 1;
-		}
-
-		.framed :global(.photo) {
-			z-index: 1;
-			transition: transform 1.5s var(--ease), opacity 0.7s ease-out;
-		}
-
-		.framed :global(.photo.wait) {
-			opacity: 0;
-			transform: translateX(calc(var(--side) * 70px));
-			transition: none;
-		}
-
-		.framed :global(.photo img) {
-			clip-path: inset(0 round 10px);
-			transition: clip-path 1.5s var(--ease), transform 1.5s var(--ease);
-		}
-
-		.framed :global(.photo.wait img) {
-			clip-path: inset(22% 22% round 60px);
-			transform: scale(1.3);
-			transition: none;
-		}
-
 		.mark {
 			transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s, opacity 0.3s 0.75s;
 		}

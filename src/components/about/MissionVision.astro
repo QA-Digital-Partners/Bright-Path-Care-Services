@@ -39,8 +39,8 @@ const blocks = [
 		{
 			blocks.map(({ id, accent, button, photo, alt, text }) => (
 				<div class="row" id={id}>
-					<Reveal class="photo">
-						<Image src={photo} alt={alt} widths={[640, 1024, 1720]} sizes="(max-width: 900px) 100vw, 860px" quality="high" />
+					<Reveal class="photo" at={0.1}>
+						<Image src={photo} alt={alt} widths={[640, 1024, 1720]} sizes="(max-width: 900px) 100vw, 860px" quality="high" loading="eager" fetchpriority="low" />
 					</Reveal>
 					<div class="box">
 						<Quote />
@@ -65,6 +65,13 @@ const blocks = [
 <style>
 	/* White on the left, cream on the right, running into the values below. */
 	.band {
+		/* The photos appear quickly, from the right (see Reveal). */
+		--side: 1;
+		--time: 0.8s;
+		--fade: 0.3s;
+		--closed: 9%;
+		--zoom: 1.12;
+		overflow-x: clip;
 		background: linear-gradient(90deg, var(--white) 69.7%, var(--cream) 0);
 		font-size: 16px;
 		line-height: 1.6;
