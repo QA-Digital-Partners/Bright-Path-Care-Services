@@ -1,11 +1,61 @@
 ---
-import heroImage from '../assets/photos/contact-outdoors.png';
-import ContactSection from '../components/ContactSection.astro';
-import PageHero from '../components/PageHero.astro';
+import photo from '../assets/photos/laughing-together.webp';
+import PageBanner from '../components/PageBanner.astro';
+import Contact from '../components/home/Contact.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Faq from '../components/services/Faq.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Contact">
-	<PageHero title="Contact Us" image={heroImage} />
-	<ContactSection />
+	<PageBanner
+		photo={photo}
+		alt="A caregiver and a senior woman laughing together"
+		title="Let’s Talk About"
+		accent="The Care You Need"
+		href="#contact"
+		position="37% center"
+		phonePosition="55% center"
+	>
+		You don’t need to have everything figured out before you reach out. Tell us what is going on, for yourself or for someone you love, and we’ll help
+		you find the next step.
+	</PageBanner>
+	<Contact />
+	<HowItWorks
+		label="After You Reach Out"
+		title="What Happens"
+		accent="Next"
+		steps={[
+			{ title: 'We Listen', text: 'Tell us who needs care and what kind of support you are looking for.' },
+			{ title: 'We Meet', text: 'In a consultation, we go over your needs, goals, and budget.' },
+			{ title: 'We Plan', text: 'You receive a personalized care plan with the exact price.' },
+			{ title: 'We Begin', text: 'We help you with scheduling, billing, and care coordination.' },
+		]}
+	/>
+	<Faq
+		questions={[
+			{
+				question: 'Which areas do you serve?',
+				answer:
+					'In Northern Virginia, we serve Fairfax, Arlington, Loudoun, and Prince William Counties, and the Cities of Manassas and Alexandria. In Missouri, we serve Jackson, Clay, and Cass Counties.',
+			},
+			{
+				question: 'Can I contact you for someone else?',
+				answer: 'Yes. Many people write to us about a parent, a spouse, or someone else they care for. Choose the right option at the top of the form.',
+			},
+			{
+				question: 'What should I have ready when I call?',
+				answer:
+					'It helps to know who needs care, where they live now, how soon you need support, and your monthly budget. If you don’t have all the answers yet, call us anyway.',
+			},
+			{
+				question: 'I’m looking for a job. Where do I apply?',
+				answer: 'Visit our Careers page, choose a position, and fill out the online application.',
+			},
+			{
+				question: 'What should I do in an emergency?',
+				answer: 'Call 911. We are not an emergency service. If you are in emotional crisis or thinking about suicide, call or text 988 at any time.',
+			},
+		]}
+	/>
 </Layout>

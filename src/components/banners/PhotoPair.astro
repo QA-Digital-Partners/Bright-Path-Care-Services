@@ -1,32 +1,49 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import people from '../../assets/services/caregiver-talk.webp';
-import house from '../../assets/services/house.webp';
 import Quote from '../about/Quote.astro';
 import Button from '../Button.astro';
 import Reveal from '../Reveal.astro';
 import WarmBackground from '../WarmBackground.astro';
+
+interface Photo {
+	src: ImageMetadata;
+	alt: string;
+	/** Part of the photo to keep in view. */
+	position?: string;
+}
+
+/** Banner with a large photo and a smaller one that fits into its corner. */
+interface Props {
+	title: string;
+	/** Last words of the title: on their own line, in orange. */
+	accent: string;
+	/** Where "Read More" goes. */
+	href: string;
+	large: Photo;
+	small: Photo;
+}
+
+const { title, accent, href, large, small } = Astro.props;
 ---
 
 <section class="scene">
 	<WarmBackground />
 	<div class="wrap">
 		<div class="copy">
-			<h1>Care That Meets You <b>Where You Are</b></h1>
-			<p>
-				Some people need a few hours of help at home. Others are looking for a safe place to live, with company and support nearby. Bright Path Care
-				Services offers both in Northern Virginia and Missouri, with peer support coming soon through ComfortLine.
-			</p>
-			<Button href="#our-services" variant="outline-orange" pill>Read More</Button>
+			<h1>{title} <b>{accent}</b></h1>
+			<p><slot /></p>
+			<Button href={href} variant="outline-orange" pill>Read More</Button>
 		</div>
 		<div class="photos">
 			<div class="mark open"><Quote /></div>
-			<div class="house">
+			<div class="large">
 				<Reveal now>
 					<Image
-						src={house}
-						alt="A gray and yellow house with a red door, a porch and a green lawn"
-						widths={[600, 976]}
+						src={large.src}
+						alt={large.alt}
+						style={large.position && `object-position: ${large.position}`}
+						widths={[600, 976, 1600]}
 						sizes="(max-width: 900px) 72vw, 530px"
 						quality="high"
 						loading="eager"
@@ -34,12 +51,13 @@ import WarmBackground from '../WarmBackground.astro';
 					/>
 				</Reveal>
 			</div>
-			<div class="people">
+			<div class="small">
 				<Reveal now>
 					<Image
-						src={people}
-						alt="A caregiver holding hands with a smiling young woman in a wheelchair"
-						widths={[480, 770]}
+						src={small.src}
+						alt={small.alt}
+						style={small.position && `object-position: ${small.position}`}
+						widths={[480, 770, 1200]}
 						sizes="(max-width: 900px) 56vw, 420px"
 						quality="high"
 						loading="eager"
@@ -102,7 +120,7 @@ import WarmBackground from '../WarmBackground.astro';
 	}
 
 	/* The lower left corner is cut out to make room for the second photo. */
-	.house {
+	.large {
 		inset: 0 0 auto auto;
 		width: 74.62%;
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 976 911' preserveAspectRatio='none'%3E%3Cpath d='M30 0H946A30 30 0 0 1 976 30V881A30 30 0 0 1 946 911H509V384A14 14 0 0 0 495 370H0V30A30 30 0 0 1 30 0Z'/%3E%3C/svg%3E")
@@ -110,11 +128,12 @@ import WarmBackground from '../WarmBackground.astro';
 	}
 
 	/* Grows from the corner of the cut-out, which stays in place. */
-	.house img {
+	.large img {
+		aspect-ratio: 976 / 911;
 		transform-origin: 52% 40.8%;
 	}
 
-	.people {
+	.small {
 		bottom: 0;
 		left: 0;
 		width: 58.87%;
@@ -122,12 +141,14 @@ import WarmBackground from '../WarmBackground.astro';
 		border-radius: clamp(8px, 1.2vw, 16px);
 	}
 
-	.people img {
+	.small img {
+		aspect-ratio: 770 / 620;
 		animation-delay: 0.25s;
 	}
 
 	img {
 		width: 100%;
+		object-fit: cover;
 	}
 
 	.mark {

@@ -32,7 +32,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 						</li>
 					))
 				}
-				<li><a href="/blog/">Our Blogs</a></li>
+				<li><a href="/blog/" class:list={{ active: path.startsWith('/blog/') }} aria-current={path === '/blog/' ? 'page' : undefined}>Our Blogs</a></li>
 			</ul>
 		</nav>
 		<a class="logo" href="/"><img src={logo.src} alt={site.name} width="374" height="334" /></a>

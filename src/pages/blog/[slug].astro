@@ -1,0 +1,160 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import PostCards from '../../components/blog/PostCards.astro';
+import CtaBanner from '../../components/home/CtaBanner.astro';
+import SectionTitle from '../../components/home/SectionTitle.astro';
+import { getPosts } from '../../data/posts';
+import Layout from '../../layouts/Layout.astro';
+
+export const getStaticPaths = async () => {
+	const posts = await getPosts();
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post, others: posts.filter(({ id }) => id !== post.id).slice(0, 2) },
+	}));
+};
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { post, others } = Astro.props;
+const { title, summary, topic, photo, alt, position } = post.data;
+const { Content } = await render(post);
+---
+
+<Layout title={title} description={summary}>
+	<article class="band">
+		<div class="wrap">
+			<header>
+				<nav aria-label="Breadcrumb"><a href="/blog/">Our Blog</a> / <span>{topic}</span></nav>
+				<h1>{title}</h1>
+				<p>{summary}</p>
+			</header>
+			<Image
+				src={photo}
+				alt={alt}
+				widths={[640, 1000, 1600, 2000]}
+				sizes="(max-width: 1050px) 100vw, 1000px"
+				quality="high"
+				loading="eager"
+				fetchpriority="high"
+				style={position && `object-position: ${position}`}
+			/>
+			<div class="copy"><Content /></div>
+		</div>
+	</article>
+	<section class="band more">
+		<div class="wrap">
+			<div class="head">
+				<SectionTitle label="Our Blog" title="Keep" accent="Reading" />
+			</div>
+			<PostCards posts={others} />
+		</div>
+	</section>
+	<CtaBanner />
+</Layout>
+
+<style>
+	article {
+		padding-top: 0;
+	}
+
+	/* Cream behind the title, which ends in the middle of the photo. */
+	article .wrap {
+		display: grid;
+		justify-items: center;
+	}
+
+	header {
+		width: 100%;
+		max-width: 820px;
+		padding-block: 48px 36px;
+		text-align: center;
+	}
+
+	article {
+		background: linear-gradient(var(--cream) 420px, var(--white) 0);
+	}
+
+	nav {
+		margin-bottom: 14px;
+		color: var(--green);
+		font: 700 16px/1.5 var(--font-title);
+	}
+
+	nav a {
+		text-underline-offset: 4px;
+	}
+
+	h1 {
+		margin-bottom: 14px;
+		font: 800 clamp(28px, 3.6vw, 48px) / 1.15 var(--font-title);
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+
+	header p {
+		text-wrap: balance;
+	}
+
+	article img {
+		width: 100%;
+		max-width: 1000px;
+		aspect-ratio: 2 / 1;
+		border-radius: 12px;
+		object-fit: cover;
+	}
+
+	.copy {
+		width: 100%;
+		max-width: 720px;
+		margin-top: 40px;
+	}
+
+	.copy :global(:is(p, ul)) {
+		margin-bottom: 18px;
+	}
+
+	.copy :global(> :last-child) {
+		margin-bottom: 0;
+	}
+
+	.copy :global(h2) {
+		margin: 36px 0 12px;
+		color: var(--green);
+		font: 800 26px/1.3 var(--font-title);
+	}
+
+	.copy :global(li) {
+		padding-left: 28px;
+		background: radial-gradient(circle at 8px 14px, transparent 3px, var(--orange-line) 4px 8px, transparent 9px) no-repeat;
+	}
+
+	.copy :global(li + li) {
+		margin-top: 8px;
+	}
+
+	.more {
+		background: var(--cream);
+	}
+
+	.head {
+		margin-bottom: 36px;
+	}
+
+	@media (max-width: 700px) {
+		header {
+			padding-block: 32px 28px;
+			text-align: left;
+		}
+
+		header p {
+			text-wrap: pretty;
+		}
+
+		article img {
+			aspect-ratio: 3 / 2;
+		}
+	}
+</style>

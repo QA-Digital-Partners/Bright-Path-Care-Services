@@ -1,0 +1,51 @@
+/** Public organizations that help older adults, people with disabilities, veterans, and caregivers. */
+export const helpLines = [
+	{
+		area: 'Nationwide',
+		name: 'Eldercare Locator',
+		text: 'A public service that connects older adults and their caregivers with help in their own community.',
+		phone: '1-800-677-1116',
+		href: 'tel:+18006771116',
+		website: 'https://eldercare.acl.gov/',
+	},
+	{
+		area: 'Nationwide',
+		name: '2-1-1',
+		text: 'A free, confidential line that helps you find local support, such as food, housing, and help with bills.',
+		phone: 'Dial 2-1-1',
+		href: 'tel:211',
+		website: 'https://www.211.org/',
+	},
+	{
+		area: 'Veterans',
+		name: 'VA Aid & Attendance',
+		text: 'An additional monthly payment for veterans and survivors who get a VA pension and need help with daily activities.',
+		phone: '1-800-698-2411',
+		href: 'tel:+18006982411',
+		website: 'https://www.va.gov/pension/aid-attendance-housebound/',
+	},
+	{
+		area: 'Fairfax, Virginia',
+		name: 'Aging, Disability & Caregiver Resource Line',
+		text: 'The Fairfax Area Agency on Aging answers questions from older adults, adults with disabilities, and family caregivers.',
+		phone: '703-324-7948',
+		href: 'tel:+17033247948',
+		website: 'https://www.fairfaxcounty.gov/familyservices/older-adults',
+	},
+	{
+		area: 'Jackson, Clay & Cass, Missouri',
+		name: 'MARC Aging & Adult Services',
+		text: 'The Area Agency on Aging for the Kansas City region, with information and services for older adults and caregivers.',
+		phone: '816-421-4980',
+		href: 'tel:+18164214980',
+		website: 'https://www.marc.org/aging-and-adult-services',
+	},
+	{
+		area: 'Emotional crisis',
+		name: '988 Suicide & Crisis Lifeline',
+		text: 'Call or text 988 at any time if you or someone you know is in emotional crisis or thinking about suicide.',
+		phone: 'Call or text 988',
+		href: 'tel:988',
+		website: 'https://988lifeline.org/',
+	},
+];

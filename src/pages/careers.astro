@@ -1,77 +1,113 @@
 ---
-import { Image } from 'astro:assets';
+import bannerPhoto from '../assets/photos/careers-team.jpg';
 import caregivers from '../assets/photos/caregivers.jpg';
-import heroImage from '../assets/photos/careers-team.jpg';
-import peerSupport from '../assets/photos/peer-support.jpg';
+import peerSupport from '../assets/photos/community-embrace.jpg';
+import ctaPhoto from '../assets/photos/joined-hands.webp';
 import supportStaff from '../assets/photos/support-staff.jpg';
-import Button from '../components/Button.astro';
-import PageHero from '../components/PageHero.astro';
+import introPhoto from '../assets/services/cooking-with-caregiver.webp';
+import WidePhoto from '../components/banners/WidePhoto.astro';
+import Values from '../components/about/Values.astro';
+import CtaBanner from '../components/home/CtaBanner.astro';
+import SectionTitle from '../components/home/SectionTitle.astro';
+import Intro from '../components/services/Intro.astro';
+import NumberedCards from '../components/services/NumberedCards.astro';
 import { site } from '../data/site';
 import Layout from '../layouts/Layout.astro';
 
-const positions = [
-	{ title: 'Caregivers', image: caregivers },
-	{ title: 'Support staff', image: supportStaff },
-	{ title: 'Peer support specialists (ComfortLine)', image: peerSupport },
-];
+const apply = { label: 'Apply Today', href: site.applyJob };
 ---
 
 <Layout title="Careers">
-	<PageHero title="Join Our Team" crumb="Careers" image={heroImage} position="top" />
-	<section class="container">
-		<p>Bright Path Care Services is always looking for compassionate, dependable individuals who are passionate about helping others.</p>
-		<p><strong>Positions may include:</strong></p>
-		<div class="grid-3">
-			{
-				positions.map(({ title, image }) => (
-					<article>
-						<Image src={image} alt="" widths={[480, 900]} sizes="(max-width: 767px) 100vw, 420px" />
-						<h2 class="title">{title}</h2>
-					</article>
-				))
-			}
+	<WidePhoto
+		photo={bannerPhoto}
+		alt="Four smiling caregivers in blue uniforms standing side by side with their arms crossed"
+		title="Do Work That Matters."
+		accent="Join Our Team"
+		href="#about"
+		position="center 22%"
+		phonePosition="center 25%"
+	>
+		Bright Path Care Services is always looking for compassionate, dependable individuals who are passionate about helping others.
+	</WidePhoto>
+	<Intro
+		label="Who We Look For"
+		title="People Who"
+		accent="Truly Care"
+		text="Our team helps seniors, individuals with disabilities, and their families live with dignity, independence, and connection. If that is the kind of work you want to do, we would like to hear from you."
+		lists={[
+			{ title: 'You are:', items: ['Compassionate', 'Dependable', 'Passionate about helping others'] },
+			{ title: 'Where we serve:', items: ['Northern Virginia', 'Jackson, Clay, and Cass Counties, Missouri'] },
+		]}
+		photo={introPhoto}
+		alt="A caregiver and a senior woman cooking and preparing meals together in a kitchen"
+	/>
+	<Values />
+	<section class="band" id="positions">
+		<div class="wrap">
+			<header>
+				<SectionTitle label="Careers" title="Open" accent="Positions" />
+				<p>Positions may include the ones below. Choose the one that fits you and fill out our online application.</p>
+			</header>
+			<NumberedCards
+				cards={[
+					{
+						title: 'Caregivers',
+						text: 'Help people at home with companionship, personal care, light housekeeping, and respite for their families.',
+						image: caregivers,
+						alt: 'A caregiver smiling at a senior man who holds a cane',
+						button: apply,
+					},
+					{
+						title: 'Support Staff',
+						text: 'Support our clients, residents, and care team in their day-to-day needs.',
+						image: supportStaff,
+						alt: 'A smiling woman with a tablet talking with two seniors',
+						button: apply,
+					},
+					{
+						title: 'Peer Support Specialists',
+						text: 'Offer understanding and encouragement from your own experience through ComfortLine, our upcoming peer support hotline.',
+						image: peerSupport,
+						alt: 'A row of people seen from behind with their arms around each other',
+						position: 'center bottom',
+						button: apply,
+					},
+				]}
+			/>
 		</div>
-		<p class="apply"><Button href={site.applyJob} square>Apply Today</Button></p>
 	</section>
+	<CtaBanner
+		label="Ready to Apply?"
+		title="Start Your Application"
+		lead="Fill out our online form"
+		text="and tell us about yourself. If you have questions first, give us a call."
+		photo={ctaPhoto}
+		alt="Several people joining their hands in the center"
+		position="left center"
+		phonePosition="left center"
+		zoom={1.3}
+		shift={-9}
+		top="64px"
+		buttons={[apply, { label: 'Call Us Today', href: site.phoneHref }]}
+	/>
 </Layout>
 
 <style>
-	section {
-		padding: 80px 33px 50px;
-		font-weight: 400;
+	header {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 48px;
+		align-items: end;
+		margin-bottom: 40px;
 	}
 
-	.grid-3 {
-		margin-block: 20px;
+	header p {
+		text-wrap: balance;
 	}
 
-	article {
-		display: flex;
-		flex-direction: column;
-		padding-bottom: 35px;
-		border: 1px solid var(--border);
-	}
-
-	img {
-		width: 100%;
-		height: 250px;
-		object-fit: cover;
-	}
-
-	h2 {
-		margin: 20px 30px 0;
-		padding: 16px;
-		border: 1px solid var(--border);
-		text-align: center;
-	}
-
-	.apply {
-		text-align: center;
-	}
-
-	@media (max-width: 767px) {
-		section {
-			padding: 50px 20px;
+	@media (max-width: 900px) {
+		header {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

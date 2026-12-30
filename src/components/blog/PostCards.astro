@@ -1,0 +1,106 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul>
+	{
+		posts.map(({ id, data: { title, summary, topic, photo, alt, position } }, i) => (
+			<li>
+				<div class="photo">
+					<Image
+						src={photo}
+						alt={alt}
+						widths={[420, 640, 900, 1200]}
+						sizes="(max-width: 900px) 100vw, 420px"
+						style={position && `object-position: ${position}`}
+					/>
+				</div>
+				<span class="topic">{topic}</span>
+				<h3>{title}</h3>
+				<p>{summary}</p>
+				<div class="action">
+					<Button href={`/blog/${id}/`} variant={i % 2 ? 'green' : 'bright'} pill>
+						Read Article<span class="visually-hidden">: {title}</span>
+					</Button>
+				</div>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+		gap: 24px;
+	}
+
+	/* Peach and mint take turns, like the cards of the services. */
+	li {
+		--tone: #ffcb9a;
+		--figure: #844f2f;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		overflow: clip;
+		padding: 0 30px 34px;
+		border-radius: 20px;
+		background: var(--peach);
+	}
+
+	li:nth-child(even) {
+		--tone: #aedcc0;
+		--figure: var(--green);
+		background: #dcefe3;
+	}
+
+	.photo {
+		align-self: stretch;
+		overflow: clip;
+		margin-inline: -30px;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		transition: scale 0.6s;
+	}
+
+	/* The topic lies on the lower edge of the photo. */
+	.topic {
+		position: relative;
+		margin: -16px 0 18px;
+		padding: 5px 16px;
+		border-radius: 20px;
+		background: var(--tone);
+		color: var(--figure);
+		font: 700 14px/1.5 var(--font-title);
+	}
+
+	h3 {
+		margin-bottom: 8px;
+		font: 700 22px/1.3 var(--font-title);
+		text-wrap: balance;
+	}
+
+	/* The buttons line up at the bottom of the cards. */
+	.action {
+		margin-top: auto;
+		padding-top: 24px;
+	}
+
+	@media (hover: hover) {
+		li:hover img {
+			scale: 1.05;
+		}
+	}
+</style>

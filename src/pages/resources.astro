@@ -1,21 +1,25 @@
 ---
+import smallPhoto from '../assets/photos/caregiver-senior-home.jpg';
+import largePhoto from '../assets/photos/friends-board-game.webp';
+import PhotoPair from '../components/banners/PhotoPair.astro';
+import Contact from '../components/home/Contact.astro';
+import Guides from '../components/resources/Guides.astro';
+import HelpLines from '../components/resources/HelpLines.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Resources">
-	<!-- The original page has no content yet. -->
-	<div class="container"><h1>Resources</h1></div>
+	<PhotoPair
+		title="Helpful Resources"
+		accent="For Every Step"
+		href="#help-lines"
+		large={{ src: largePhoto, alt: 'Friends, one of them in a wheelchair, laughing around a board game in a living room', position: 'right center' }}
+		small={{ src: smallPhoto, alt: 'A caregiver hugging a smiling senior woman in a wheelchair' }}
+	>
+		Finding the right support can feel like a lot. Here you will find trusted organizations that can help seniors, individuals with disabilities,
+		veterans, and family caregivers in Northern Virginia and Missouri.
+	</PhotoPair>
+	<HelpLines />
+	<Guides />
+	<Contact />
 </Layout>
-
-<style>
-	div {
-		min-height: 320px;
-		padding-block: 60px;
-	}
-
-	h1 {
-		font-size: 32px;
-		font-weight: 600;
-		line-height: 38px;
-	}
-</style>

@@ -1,0 +1,133 @@
+---
+import DottedTitle from '../DottedTitle.astro';
+
+const guides = [
+	{ title: 'Compare Prices', text: 'See what each service costs and what the price includes.', href: '/service-pricing/' },
+	{ title: 'Find Ways to Pay', text: 'Learn which payment options may work for your situation.', href: '/service-pricing/#ways-to-pay' },
+	{ title: 'Look for a Home', text: 'Check the beds available in our shared homes.', href: '/shared-independent-living/#availability' },
+	{ title: 'Read Our Blog', text: 'Get simple advice about care at home and shared living.', href: '/blog/' },
+];
+---
+
+<section class="band" id="guides">
+	<div class="wrap">
+		<div class="top">
+			<DottedTitle title="Plan Your" accent="Next Step" />
+			<p>Use these pages of our site to prepare before you call us.</p>
+		</div>
+		<ul>
+			{
+				guides.map(({ title, text, href }) => (
+					<li>
+						<h3>
+							<a href={href}>{title}</a>
+						</h3>
+						<p>{text}</p>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M4 12h15M13 6l6 6-6 6" />
+						</svg>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.band {
+		background: var(--cream);
+	}
+
+	.top {
+		text-align: center;
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 20px;
+		margin-top: 40px;
+	}
+
+	li {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		padding: 28px 26px;
+		border-radius: 18px;
+		background: var(--white);
+	}
+
+	h3 {
+		margin-bottom: 8px;
+		font: 700 21px/1.3 var(--font-title);
+	}
+
+	li p {
+		margin-bottom: 20px;
+		font-size: 16px;
+		line-height: 1.55;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	/* The whole card can be clicked. */
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 18px;
+	}
+
+	a:focus-visible {
+		outline: 0;
+	}
+
+	a:focus-visible::after {
+		outline: 3px solid var(--orange);
+		outline-offset: 2px;
+	}
+
+	svg {
+		width: 44px;
+		margin-top: auto;
+		padding: 10px;
+		border-radius: 50%;
+		background: #dcefe3;
+		fill: none;
+		stroke: var(--green);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 2;
+		transition: translate 0.3s;
+	}
+
+	li:nth-child(odd) svg {
+		background: var(--peach);
+		stroke: #844f2f;
+	}
+
+	@media (hover: hover) {
+		li:hover a {
+			color: var(--green);
+		}
+
+		li:hover svg {
+			translate: 8px;
+		}
+	}
+
+	@media (max-width: 1000px) {
+		ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 560px) {
+		ul {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

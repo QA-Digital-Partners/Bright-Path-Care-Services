@@ -1,6 +1,8 @@
 ---
+import people from '../assets/services/caregiver-talk.webp';
+import house from '../assets/services/house.webp';
+import PhotoPair from '../components/banners/PhotoPair.astro';
 import Contact from '../components/home/Contact.astro';
-import Banner from '../components/services/Banner.astro';
 import Pricing from '../components/services/Pricing.astro';
 import ServiceCards from '../components/services/ServiceCards.astro';
 import ServiceList from '../components/services/ServiceList.astro';
@@ -8,7 +10,16 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Our Services">
-	<Banner />
+	<PhotoPair
+		title="Care That Meets You"
+		accent="Where You Are"
+		href="#our-services"
+		large={{ src: house, alt: 'A gray and yellow house with a red door, a porch and a green lawn' }}
+		small={{ src: people, alt: 'A caregiver holding hands with a smiling young woman in a wheelchair' }}
+	>
+		Some people need a few hours of help at home. Others are looking for a safe place to live, with company and support nearby. Bright Path Care
+		Services offers both in Northern Virginia and Missouri, with peer support coming soon through ComfortLine.
+	</PhotoPair>
 	<ServiceCards />
 	<ServiceList />
 	<Pricing />

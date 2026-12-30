@@ -1,8 +1,9 @@
 ---
-import bannerPhoto from '../assets/photos/garden-wheelchair-walk.webp';
+import talkPhoto from '../assets/photos/caregiver-conversation.jpg';
+import gardenPhoto from '../assets/photos/garden-wheelchair-walk.webp';
 import ctaPhoto from '../assets/photos/holding-hands.webp';
 import whyPhoto from '../assets/hero/peer-support-talk.webp';
-import SlantedPhoto from '../components/banners/SlantedPhoto.astro';
+import PhotoPair from '../components/banners/PhotoPair.astro';
 import Contact from '../components/home/Contact.astro';
 import CtaBanner from '../components/home/CtaBanner.astro';
 import SectionTitle from '../components/home/SectionTitle.astro';
@@ -14,17 +15,20 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Service Pricing">
-	<SlantedPhoto
-		photo={bannerPhoto}
-		alt="A caregiver and a senior woman in a wheelchair laughing together in a garden"
+	<PhotoPair
 		title="Clear Prices,"
 		accent="No Surprises"
 		href="#prices"
-		position="68% 20%"
+		large={{
+			src: gardenPhoto,
+			alt: 'A caregiver and a senior woman in a wheelchair laughing together in a garden',
+			position: '62% center',
+		}}
+		small={{ src: talkPhoto, alt: 'Two women talking and smiling on a sofa, one holding the other’s arm', position: '55% center' }}
 	>
 		Understanding the cost of care is an important part of planning for long-term support. We keep our pricing transparent and easy to understand, so
 		you can choose the right services for your needs and budget.
-	</SlantedPhoto>
+	</PhotoPair>
 	<section class="band" id="prices">
 		<div class="wrap">
 			<header>
