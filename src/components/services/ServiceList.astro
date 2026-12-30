@@ -11,14 +11,24 @@ import SectionTitle from '../home/SectionTitle.astro';
 
 const [homeCare, housing, comfortLine] = services;
 
-/** Lists and links are the ones of the home page; the texts are longer here. */
+/**
+ * Lists and links are the ones of the home page; the texts are longer here.
+ * Home care has its own list, because the cards above already name the four kinds of care.
+ */
 const rows = [
 	{
 		...homeCare,
 		id: 'home-care',
 		title: 'Home Care',
 		accent: 'Services',
-		text: 'Personalized, non-medical support that helps individuals remain safe, comfortable, and independent in their own homes. Our caregivers assist with daily living while respecting each person’s independence and preferences.',
+		text: 'Every home and every routine is different. We start by learning what you need, then shape the care around your day, so you can stay safe, comfortable, and independent in your own home.',
+		listTitle: 'Care that fits your life:',
+		items: [
+			'A few hours a week or daily support',
+			'A personalized care plan',
+			'Help with meals and medication reminders',
+			'Caregivers who respect your preferences',
+		],
 		rates: [['$30 – $60 per hour,', 'depending on the level and complexity of care needed.']],
 		photo: homeCarePhoto,
 		position: '15% center',
