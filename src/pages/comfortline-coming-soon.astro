@@ -1,8 +1,8 @@
 ---
-import bannerPhoto from '../assets/stock/peer-conversation.webp';
-import whyPhoto from '../assets/stock/support-circle.webp';
-import ctaPhoto from '../assets/stock/man-on-the-phone.webp';
-import introPhoto from '../assets/stock/woman-on-the-phone.webp';
+import bannerPhoto from '../assets/stock/listening-to-a-friend.webp';
+import whyPhoto from '../assets/stock/phone-chat-at-home.webp';
+import ctaPhoto from '../assets/stock/relaxed-phone-call.webp';
+import introPhoto from '../assets/stock/smiling-on-a-call.webp';
 import SpeechBubble from '../components/banners/SpeechBubble.astro';
 import Button from '../components/Button.astro';
 import Contact from '../components/home/Contact.astro';
@@ -20,12 +20,12 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="ComfortLine (Coming Soon)">
 	<SpeechBubble
 		photo={bannerPhoto}
-		alt="A man talking with a woman who listens to him on a sofa"
+		alt="A woman sitting next to her friend on a sofa and comforting her"
 		label="Coming Soon"
 		title="You Don’t Have to"
 		accent="Face It Alone"
 		href="#about"
-		position="45% 30%"
+		position="center 30%"
 	>
 		ComfortLine is a peer support hotline designed to provide compassionate listening and encouragement for individuals who need someone to talk to.
 	</SpeechBubble>
@@ -50,7 +50,7 @@ import Layout from '../layouts/Layout.astro';
 			},
 		]}
 		photo={introPhoto}
-		alt="A woman talking on the phone on her sofa"
+		alt="A smiling woman talking on the phone at home"
 	/>
 	<section class="band plans" id="plans">
 		<div class="wrap">
@@ -88,8 +88,8 @@ import Layout from '../layouts/Layout.astro';
 			{ title: 'Clear Monthly Plans', text: 'You know the price and the number of calls from the start.' },
 		]}
 		photo={whyPhoto}
-		alt="People sitting in a circle and holding hands in a support group"
-		position="10% center"
+		alt="An older man relaxing on his sofa while he talks on the phone"
+		position="center 12%"
 	/>
 	<CtaBanner
 		label="Coming Soon"
@@ -97,11 +97,9 @@ import Layout from '../layouts/Layout.astro';
 		lead="Join our mailing list"
 		text="and we’ll notify you when ComfortLine is ready."
 		photo={ctaPhoto}
-		alt="An older man smiling while he talks on the phone"
-		position="center 38%"
-		zoom={1.18}
-		shift={8.5}
-		phonePosition="85% center"
+		alt="A smiling man talking on the phone on the sofa of a bright living room"
+		position="center 40%"
+		phonePosition="left center"
 		top="64px"
 		buttons={[
 			{ label: 'Join the Waitlist', href: '#contact' },
