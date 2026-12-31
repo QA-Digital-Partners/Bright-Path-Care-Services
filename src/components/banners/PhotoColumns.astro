@@ -59,7 +59,7 @@ const { photos, title, accent, href } = Astro.props;
 		gap: 4%;
 	}
 
-	/* Green blocks fill what the photos leave free, above the first one and below the last one. */
+	/* Plain blocks fill what the photos leave free, above the first one and below the last one. */
 	.photos {
 		position: relative;
 		display: grid;
@@ -97,7 +97,7 @@ const { photos, title, accent, href } = Astro.props;
 	}
 
 	.column:last-child::after {
-		background: radial-gradient(circle, var(--white) 5px, transparent 5.6px) 0 0 / 24px 22px round, var(--orange-line);
+		background: var(--orange-line);
 	}
 
 	@media (max-width: 900px) {
