@@ -11,6 +11,7 @@ export const site = {
 	phoneHref: 'tel:+18556127227',
 	email: 'info@brightpathcares.net',
 	address: '3060 Williams Dr STE 300 Fairfax, VA 22031',
+	directions: 'https://www.google.com/maps/dir/?api=1&destination=3060%20Williams%20Dr%20STE%20300%20Fairfax%2C%20VA%2022031',
 	mapEmbed:
 		'https://maps.google.com/maps?q=3060%20Williams%20Dr%20STE%20300%20Fairfax%2C%20VA%2022031&t=m&z=15&output=embed&iwloc=near',
 	social: [

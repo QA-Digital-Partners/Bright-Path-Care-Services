@@ -40,13 +40,12 @@ const address = site.address.replace(/(STE|VA) /g, '$1\u00a0');
 				<ul class="contact">
 					<li><PhoneIcon aria-hidden="true" /><a href={site.phoneHref}>{site.phone}</a></li>
 					<li><EmailIcon aria-hidden="true" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
-					<li><AddressIcon aria-hidden="true" /><span>{address}</span></li>
+					<li><AddressIcon aria-hidden="true" /><a href={site.directions}>{address}</a></li>
 				</ul>
 				<ul class="social">
 					{site.social.map(({ icon, label, href }) => <li><a href={href} aria-label={label}><Icon name={icon} size={20} /></a></li>)}
 				</ul>
 			</div>
-			<iframe src={site.mapEmbed} title={`Map: ${site.address}`} loading="lazy"></iframe>
 		</div>
 
 		<div class="bottom">
@@ -84,7 +83,7 @@ const address = site.address.replace(/(STE|VA) /g, '$1\u00a0');
 	/* The logo column is the widest one. */
 	.columns {
 		display: grid;
-		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
 		gap: 48px 56px;
 		padding-block: 60px 56px;
 	}
@@ -131,7 +130,7 @@ const address = site.address.replace(/(STE|VA) /g, '$1\u00a0');
 		gap: 10px;
 	}
 
-	.contact span {
+	.contact a {
 		text-wrap: balance;
 	}
 
@@ -171,15 +170,6 @@ const address = site.address.replace(/(STE|VA) /g, '$1\u00a0');
 	.social a:hover {
 		background: var(--orange-line);
 		color: var(--ink);
-	}
-
-	iframe {
-		width: 100%;
-		height: 100%;
-		min-height: 220px;
-		border: 0;
-		border-radius: 12px;
-		background: var(--white);
 	}
 
 	.bottom {

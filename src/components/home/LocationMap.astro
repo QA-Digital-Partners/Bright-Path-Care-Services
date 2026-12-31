@@ -1,0 +1,102 @@
+---
+import { site } from '../../data/site';
+import Button from '../Button.astro';
+import SectionTitle from './SectionTitle.astro';
+---
+
+<div class="location">
+	<div class="place">
+		<SectionTitle label="Our Location" title="Find Us in" accent="Fairfax, Virginia" />
+		<Button href={site.directions} variant="bright" pill>Get Directions</Button>
+	</div>
+	<iframe src={site.mapEmbed} title={`Map: ${site.address}`} loading="lazy"></iframe>
+</div>
+
+<style>
+	/* Same mint and same speech bubble tip as the contact board above. */
+	.location {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+		margin-top: 28px;
+		border-radius: 12px;
+		overflow: clip;
+		background: #dcefe3;
+	}
+
+	.place {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: 28px;
+		padding: 40px 32px 40px 64px;
+	}
+
+	/* Points at the map. */
+	.place::after {
+		content: '';
+		position: absolute;
+		top: calc(50% - 36px);
+		left: calc(100% - 1px);
+		width: 44px;
+		height: 72px;
+		background: #dcefe3;
+		clip-path: polygon(0 0, 94% 44%, 98% 50%, 94% 56%, 0 100%);
+	}
+
+	/* The title measures its own column. */
+	.place :global(h2) {
+		justify-self: stretch;
+	}
+
+	.place :global(em) {
+		color: var(--green);
+	}
+
+	iframe {
+		display: block;
+		width: 100%;
+		height: 440px;
+		border: 0;
+	}
+
+	@media (max-width: 1180px) {
+		.place {
+			padding-left: 32px;
+		}
+	}
+
+	@media (max-width: 860px) {
+		.location {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.place {
+			gap: 20px;
+			padding-block: 36px;
+		}
+
+		.place::after {
+			top: calc(100% - 1px);
+			left: 40px;
+			width: 64px;
+			height: 36px;
+			clip-path: polygon(0 0, 44% 94%, 50% 98%, 56% 94%, 100% 0);
+		}
+
+		iframe {
+			height: 380px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.location {
+			margin: 20px -8px 0;
+		}
+
+		.place {
+			padding: 32px 16px 28px;
+		}
+	}
+</style>
