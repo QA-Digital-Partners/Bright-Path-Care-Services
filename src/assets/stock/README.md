@@ -24,6 +24,7 @@ Están recortadas y reducidas a partir del original.
 | `listening-to-a-friend.webp` | https://www.pexels.com/photo/6134911/ |
 | `phone-chat-at-home.webp` | https://www.pexels.com/photo/10223594/ |
 | `planning-care-together.webp` | https://www.pexels.com/photo/8439646/ |
+| `reading-over-coffee.webp` | https://www.pexels.com/photo/6975187/ |
 | `reading-together.webp` | https://www.pexels.com/photo/7232043/ |
 | `relaxed-phone-call.webp` | https://www.pexels.com/photo/10376182/ |
 | `reviewing-the-details.webp` | https://www.pexels.com/photo/8439692/ |
@@ -36,6 +37,5 @@ Están recortadas y reducidas a partir del original.
 | `talking-over-tea.webp` | https://www.pexels.com/photo/5585289/ |
 | `team-outdoors.webp` | https://www.pexels.com/photo/7551442/ |
 | `vacuuming-the-living-room.webp` | https://www.pexels.com/photo/8055198/ |
-| `warm-hug.webp` | https://www.pexels.com/photo/16125359/ |
 | `woman-with-tablet.webp` | https://www.pexels.com/photo/6248437/ |
 | `writing-a-list.webp` | https://www.pexels.com/photo/7260633/ |
