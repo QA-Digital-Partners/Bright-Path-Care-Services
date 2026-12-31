@@ -1,10 +1,10 @@
 ---
 import bannerPhoto from '../assets/stock/team-outdoors.webp';
-import caregivers from '../assets/stock/caregiver-with-groceries.webp';
-import peerSupport from '../assets/stock/peer-group.webp';
-import ctaPhoto from '../assets/stock/team-hands.webp';
+import caregivers from '../assets/stock/sharing-a-laugh.webp';
+import peerSupport from '../assets/stock/listening-over-coffee.webp';
+import ctaPhoto from '../assets/stock/applying-online.webp';
 import supportStaff from '../assets/stock/support-staff-headset.webp';
-import introPhoto from '../assets/stock/smiling-caregiver.webp';
+import introPhoto from '../assets/stock/smiling-at-the-camera.webp';
 import WidePhoto from '../components/banners/WidePhoto.astro';
 import CtaBanner from '../components/home/CtaBanner.astro';
 import SectionTitle from '../components/home/SectionTitle.astro';
@@ -38,7 +38,7 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 			{ title: 'Where we serve:', items: ['Northern Virginia', 'Jackson, Clay, and Cass Counties, Missouri'] },
 		]}
 		photo={introPhoto}
-		alt="A smiling caregiver, with a colleague helping a senior man behind her"
+		alt="A young man smiling at the camera in a bright living room"
 	/>
 	<section class="band" id="positions">
 		<div class="wrap">
@@ -52,7 +52,7 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 						title: 'Caregivers',
 						text: 'Help people at home with companionship, personal care, light housekeeping, and respite for their families.',
 						image: caregivers,
-						alt: 'A smiling caregiver carrying a crate of fresh groceries into a home',
+						alt: 'A man and a senior woman laughing together at home',
 						button: apply,
 					},
 					{
@@ -66,7 +66,7 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 						title: 'Peer Support Specialists',
 						text: 'Offer understanding and encouragement from your own experience through ComfortLine, our upcoming peer support hotline.',
 						image: peerSupport,
-						alt: 'People sitting in a circle and talking in a support group',
+						alt: 'Two women listening to each other over a cup of coffee',
 						button: apply,
 					},
 				]}
@@ -79,11 +79,9 @@ const apply = { label: 'Apply Today', href: site.applyJob };
 		lead="Fill out our online form"
 		text="and tell us about yourself. If you have questions first, give us a call."
 		photo={ctaPhoto}
-		alt="Several people joining their hands in the center"
-		position="center 62%"
-		phonePosition="45% center"
-		zoom={1.36}
-		shift={-17}
+		alt="A smiling woman sitting on a sofa next to her laptop"
+		position="center 12%"
+		phonePosition="85% center"
 		top="64px"
 		buttons={[apply, { label: 'Call Us Today', href: site.phoneHref }]}
 	/>

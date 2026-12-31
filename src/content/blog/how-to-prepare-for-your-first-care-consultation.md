@@ -3,8 +3,8 @@ title: How to Prepare for Your First Care Consultation
 summary: A few notes before you call can save time and lead to a better care plan. Use this short checklist.
 topic: Planning Ahead
 order: 3
-photo: ../../assets/stock/writing-notes.webp
-alt: A senior man writing notes on a clipboard next to a caregiver
+photo: ../../assets/stock/writing-a-list.webp
+alt: A smiling woman writing in a notebook at a table
 ---
 
 A consultation is a conversation, not a test. Still, a little preparation helps everyone understand what kind of support would make the biggest difference.
