@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import caregivers from '../assets/photos/caregivers.jpg';
-import peerSupport from '../assets/photos/peer-support.jpg';
+import phoneCall from '../assets/stock/happy-phone-call.webp';
 import sharedLiving from '../assets/photos/shared-living.png';
 
 export const site = {
@@ -91,7 +91,7 @@ export const services: Service[] = [
 		listTitle: 'Focus areas include:',
 		items: ['Emotional support', 'Peer connection', 'Encouragement and guidance', 'Non-clinical support'],
 		prices: ['From $79/Month'],
-		image: peerSupport,
+		image: phoneCall,
 		cta: 'Join the Waitlist',
 		href: '/comfortline-coming-soon/',
 	},

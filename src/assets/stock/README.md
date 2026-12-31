@@ -18,6 +18,7 @@ Están recortadas y reducidas a partir del original.
 | `friends-on-the-sofa.webp` | https://www.pexels.com/photo/8087553/ |
 | `grandmother-hug.webp` | https://www.pexels.com/photo/32058716/ |
 | `handshake.webp` | https://www.pexels.com/photo/8439706/ |
+| `happy-phone-call.webp` | https://www.pexels.com/photo/3764486/ |
 | `hug-by-the-sea.webp` | https://www.pexels.com/photo/8829202/ |
 | `laughing-over-a-game.webp` | https://www.pexels.com/photo/8899972/ |
 | `listening-over-coffee.webp` | https://www.pexels.com/photo/9051438/ |
