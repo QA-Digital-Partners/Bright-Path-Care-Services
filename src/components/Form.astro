@@ -8,16 +8,15 @@ interface Props {
 	label: string;
 	fields: Field[];
 	submit?: string;
-	outlined?: boolean;
 	/** Bigger labels and fields, two per row. Used by the redesign. */
 	roomy?: boolean;
 }
 
-const { id, label, fields, submit = 'Submit', outlined = false, roomy = false } = Astro.props;
+const { id, label, fields, submit = 'Submit', roomy = false } = Astro.props;
 const connected = Boolean(site.formEndpoint);
 ---
 
-<form id={id} aria-label={label} method="post" action={site.formEndpoint || undefined} data-connected={connected ? '' : undefined} class:list={{ outlined, roomy }}>
+<form id={id} aria-label={label} method="post" action={site.formEndpoint || undefined} data-connected={connected ? '' : undefined} class:list={{ roomy }}>
 	<input type="hidden" name="form" value={id} />
 	<input type="hidden" name="_subject" value={`${label} - ${site.name} website`} />
 	{/* Spam trap: people never see it, and Formspree drops any message that has it filled in. */}
@@ -148,10 +147,6 @@ const connected = Boolean(site.formEndpoint);
 		background-position: right 14px center;
 		background-size: 12px;
 		background-repeat: no-repeat;
-	}
-
-	.outlined .field input {
-		border: 2px solid var(--orange);
 	}
 
 	fieldset {

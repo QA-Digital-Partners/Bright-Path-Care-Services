@@ -6,7 +6,7 @@ export interface Field {
 	placeholder?: string;
 	options?: string[];
 	/** Columns taken out of 4. Defaults to the full row. */
-	span?: 1 | 2;
+	span?: 2;
 }
 
 export const intakeFields: Field[] = [
@@ -23,20 +23,6 @@ export const intakeFields: Field[] = [
 	{ name: 'payment', label: 'How will service be paid for?', type: 'radio', options: ['Private Funds', 'Family Contributions', 'Long-Term Care Insurance', 'Other (SSI/SSDI/ Reverse Mortgage/ VA Aid and Attendance, etc)'] },
 	{ name: 'budget', label: 'Budget (Monthly)', type: 'number' },
 	{ name: 'location', label: 'Location where service is needed' },
-];
-
-export const requestCareFields: Field[] = [
-	{ name: 'first-name', label: 'First Name', required: true, placeholder: 'E.g. John', span: 1 },
-	{ name: 'last-name', label: 'Last Name', placeholder: 'E.g. Doe', span: 1 },
-	{ name: 'email', label: 'Email Address', type: 'email', required: true, span: 2 },
-	{ name: 'phone', label: 'Phone Number', type: 'tel', required: true },
-	{ name: 'street', label: 'Street Address', required: true },
-	{ name: 'apartment', label: 'Apartment, suite, etc' },
-	{ name: 'city', label: 'City', span: 2 },
-	{ name: 'state', label: 'State/Province', span: 2 },
-	{ name: 'zip', label: 'ZIP / Postal Code' },
-	{ name: 'relationship', label: 'Relationship to Person Needing Care', required: true },
-	{ name: 'service-type', label: 'Service Type', required: true },
 ];
 
 export const newsletterFields: Field[] = [
